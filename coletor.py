@@ -205,7 +205,6 @@ def _observacoes_superbid(desc_limpa):
     if not texto:
         return ""
 
-    # Se houver "OBSERVAÇÕES:", extrai o conteúdo a partir desse bloco (ou após o rótulo)
     m_obs = re.search(
         r"\bOBSERVA[ÇC][ÕO]ES?\s*:?\s*(.+)$",
         texto,
@@ -213,11 +212,14 @@ def _observacoes_superbid(desc_limpa):
     )
     if m_obs:
         trecho_obs = m_obs.group(1).strip(" :-")
-        # Remove trechos finais administrativos se houver (ex.: BENEFÍCIO TRIBUTÁRIO)
-        trecho_obs = re.split(r"\bBENEF[ÍI]CIO\s+TRIBUT[ÁA]RIO\b", trecho_obs, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+        trecho_obs = re.split(
+            r"\bBENEF[ÍI]CIO\s+TRIBUT[ÁA]RIO\b",
+            trecho_obs,
+            maxsplit=1,
+            flags=re.IGNORECASE,
+        )[0].strip()
         return trecho_obs[:320]
 
-    # Caso não haja rótulo "OBSERVAÇÕES:", remove cabeçalho repetido do início
     sem_cabecalho = re.sub(
         r"^(?:LOTE\s*:\s*\S+\s+)?.*?(?=\b(?:D[ÉE]BITOS?|AVARIAS?|PRAZO|RETIRADA|VISITA[ÇC][ÃA]O|MULTAS?|LICENCIAMENTO|IPVA)\b)",
         "",
@@ -234,6 +236,24 @@ def _observacoes_superbid(desc_limpa):
         flags=re.IGNORECASE,
     ).strip(" :-")
     return (sem_ficha or texto)[:320]
+
+
+def _documento_superbid(offer):
+    product = offer.get("product") or {}
+    attachments = product.get("attachments") or []
+    for item in attachments:
+        if not isinstance(item, dict):
+            continue
+        link = str(item.get("link") or "").strip()
+        if not link:
+            continue
+        nome = str(
+            item.get("originalFileName")
+            or item.get("fileName")
+            or "documento.pdf"
+        ).strip()
+        return link, nome
+    return "", ""
 
 
 def _slug_superbid(titulo):
@@ -280,7 +300,6 @@ def _local_superbid(offer, texto_analise):
         or ""
     ).strip()
 
-    # 1. Busca UF nos campos estruturados da oferta
     uf = ""
     for fonte in (location, seller, auction):
         for campo in ("state", "uf", "stateCode", "region"):
@@ -290,7 +309,6 @@ def _local_superbid(offer, texto_analise):
         if uf:
             break
 
-    # 2. Tenta extrair "Cidade/UF" ou "Cidade - UF" limpo no texto (sem endereço/bairro)
     for m_cid_uf in re.finditer(
         rf"\b([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s\']{{2,32}}?)\s*(?:/|-|–)\s*({ESTADOS_BR})(?=$|[\s,.;:)\]])",
         texto,
@@ -305,11 +323,9 @@ def _local_superbid(offer, texto_analise):
         ):
             return f"{cid.title()} - {uf_texto}"
 
-    # 3. Se temos a cidade da API, resolve UF pelo mapa direto
     if not uf and cidade:
         uf = CIDADE_SEM_UF_PARA_UF.get(_normalizar_sem_acento(cidade), "")
 
-    # 4. Caso específico de "- BH - MG" ou sigla de estado no texto
     if not uf and re.search(r"\bBH\s*-\s*MG\b", texto, re.IGNORECASE):
         return "Belo Horizonte - MG"
 
@@ -410,6 +426,7 @@ def adaptador_superbid(max_paginas=15, page_size=30):
             auction_desc = ((o.get("auction") or {}).get("desc") or "Superbid").strip()
             seller_name = ((o.get("seller") or {}).get("name") or auction_desc).strip()
             observacoes_final = _observacoes_superbid(desc_limpa)
+            doc_url, doc_nome = _documento_superbid(o)
 
             lotes.append({
                 "leiloeiro": "Superbid",
@@ -426,6 +443,8 @@ def adaptador_superbid(max_paginas=15, page_size=30):
                 "data_encerramento": encerramento_br,
                 "data_leilao": end_raw[:10],
                 "url": f"https://www.superbid.net/oferta/{_slug_superbid(titulo)}-{offer_id}",
+                "doc_url": doc_url,
+                "doc_nome": doc_nome,
             })
 
         total = int(payload.get("total") or 0)
