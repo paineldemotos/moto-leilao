@@ -500,6 +500,29 @@ def _primeiro_campo(dicionario, chaves):
     return ""
 
 
+def _documento_copart(c, detalhes=None):
+    for fonte in (detalhes, c):
+        if not isinstance(fonte, dict):
+            continue
+        url_doc = _primeiro_campo(
+            fonte,
+            [
+                "trl",
+                "tnc",
+                "termsUrl",
+                "termsAndConditionsUrl",
+                "specialConditionsUrl",
+                "docUrl",
+                "documentUrl",
+            ],
+        )
+        if url_doc:
+            if url_doc.startswith("/"):
+                url_doc = "https://www.copart.com.br" + url_doc
+            return url_doc, "Condições Específicas.pdf"
+    return "", ""
+
+
 def _montar_descricao_copart(c, detalhes=None):
     det = detalhes if isinstance(detalhes, dict) else {}
 
@@ -545,6 +568,7 @@ def converter_lote_copart(c, detalhes=None):
     ad=data do leilão."""
     ano = str(c.get("lcy") or "")
     num = str(c.get("lotNumberStr") or "")
+    doc_url, doc_nome = _documento_copart(c, detalhes)
     return {
         "leiloeiro": "Copart",
         "lote": num,
@@ -558,6 +582,8 @@ def converter_lote_copart(c, detalhes=None):
         "local": c.get("yn") or c.get("syn") or "",
         "data_leilao": (c.get("ad") or "")[:10],
         "url": "https://www.copart.com.br/lot/" + num,
+        "doc_url": doc_url,
+        "doc_nome": doc_nome,
     }
 
 
