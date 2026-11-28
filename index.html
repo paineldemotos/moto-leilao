@@ -56,6 +56,7 @@
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 99px; font-weight: 600; text-transform: uppercase; }
     .badge.financiamento { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+    .badge.frota, .badge.uso-normal { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
     .badge.sinistro { background: rgba(239, 68, 68, 0.15); color: var(--red); }
     .badge.indefinida { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
     .nota { background: var(--bg); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; color: var(--accent); }
@@ -136,6 +137,12 @@
             </select>
           </div>
           <div class="campo">
+            <label for="filtro-condicao">Condição</label>
+            <select id="filtro-condicao" onchange="renderizar()">
+              <option value="">Todas as condições</option>
+            </select>
+          </div>
+          <div class="campo">
             <label for="filtro-estado">Estado</label>
             <select id="filtro-estado" onchange="renderizar()">
               <option value="">Todos os estados</option>
@@ -158,7 +165,6 @@
             <input type="text" id="busca" placeholder="Lote, banco, pátio..." oninput="renderizar()" />
           </div>
           <div class="filtros-check">
-            <label><input type="checkbox" id="so-financiamento" checked onchange="renderizar()" /> Apenas financiamento</label>
             <label><input type="checkbox" id="so-historico" onchange="renderizar()" /> Histórico conferido</label>
             <label><input type="checkbox" id="so-seguro" onchange="renderizar()" /> Seguro aceito</label>
           </div>
@@ -259,8 +265,29 @@
       if (e.key === "ArrowRight") navegarModal(1);
     });
 
+    function extrairCondicao(l) {
+      if (l.condicao && String(l.condicao).trim()) {
+        return String(l.condicao).trim().toUpperCase();
+      }
+      const desc = String(l.descricao || "");
+      const m = desc.match(/Condi[cç][aã]o:\s*([^.(\n]+)/i);
+      if (m && m[1].trim()) return m[1].trim().toUpperCase();
+      const orig = String(l.origem || "").trim().toUpperCase();
+      return orig || "";
+    }
+
     function extrairUF(l) {
-      const texto = `${l.local || ""} ${l.descricao || ""} ${l.titulo || ""}`;
+      const localStr = String(l.local || "");
+      const mLocal = localStr.match(/(?:^|[\s/–-])([A-Z]{2})$/i) ||
+                     localStr.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/i);
+      if (mLocal) return mLocal[1].toUpperCase();
+
+      const localNorm = localStr.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+      if (/\b(EMBU|ITAQUAQUECETUBA|OSASCO|BARUERI|SAO PAULO|CAMPINAS|SOROCABA)\b/.test(localNorm)) {
+        return "SP";
+      }
+
+      const texto = `${l.local || ""} ${l.descricao || ""}`;
       const m = texto.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/i);
       return m ? m[1].toUpperCase() : "";
     }
@@ -304,6 +331,7 @@
 
     function popularFiltros() {
       const leiloes = [...new Set(lotes.map(l => l.leiloeiro).filter(Boolean))].sort();
+      const condicoes = [...new Set(lotes.map(extrairCondicao).filter(Boolean))].sort();
       const estados = [...new Set(lotes.map(extrairUF).filter(Boolean))].sort();
       const modelos = [...new Set(lotes.map(extrairModeloBase).filter(Boolean))].sort();
       const datas = [...new Set(lotes.map(l => l.data_leilao).filter(Boolean))].sort();
@@ -317,6 +345,7 @@
       };
 
       fill("filtro-leilao", leiloes, "Todos os leilões");
+      fill("filtro-condicao", condicoes, "Todas as condições");
       fill("filtro-estado", estados, "Todos os estados");
       fill("filtro-modelo", modelos, "Todos os modelos");
       fill("filtro-data", datas, "Todas as datas");
@@ -324,11 +353,11 @@
 
     function limparFiltros() {
       document.getElementById("filtro-leilao").value = "";
+      document.getElementById("filtro-condicao").value = "";
       document.getElementById("filtro-estado").value = "";
       document.getElementById("filtro-modelo").value = "";
       document.getElementById("filtro-data").value = "";
       document.getElementById("busca").value = "";
-      document.getElementById("so-financiamento").checked = true;
       document.getElementById("so-historico").checked = false;
       document.getElementById("so-seguro").checked = false;
       renderizar();
@@ -336,7 +365,7 @@
 
     function detectarOrigem(l) {
       if (l.origem) return l.origem;
-      const texto = `${l.comitente || ""} ${l.descricao || ""} ${l.titulo || ""}`.toLowerCase();
+      const texto = `${l.condicao || ""} ${l.comitente || ""} ${l.descricao || ""} ${l.titulo || ""}`.toLowerCase();
       if (/sinistro|colis[aã]o|roubo|furto|enchente|pequena monta|m[eé]dia monta|grande monta|sucata/.test(texto)) {
         return "sinistro";
       }
@@ -419,28 +448,38 @@
       reader.readAsText(file);
     }
 
+    function badgeClasse(condicao, origem) {
+      const c = (condicao || "").toLowerCase();
+      if (c.includes("financiamento") || origem === "financiamento") return "financiamento";
+      if (c.includes("frota")) return "frota";
+      if (c.includes("uso normal")) return "uso-normal";
+      if (origem === "sinistro") return "sinistro";
+      return origem || "indefinida";
+    }
+
     function renderizar() {
       const leilaoSel = document.getElementById("filtro-leilao").value;
+      const condicaoSel = document.getElementById("filtro-condicao").value;
       const estadoSel = document.getElementById("filtro-estado").value;
       const modeloSel = document.getElementById("filtro-modelo").value;
       const dataSel = document.getElementById("filtro-data").value;
       const texto = document.getElementById("busca").value.toLowerCase().trim();
-      const soFin = document.getElementById("so-financiamento").checked;
       const soHist = document.getElementById("so-historico").checked;
       const soSeg = document.getElementById("so-seguro").checked;
 
       const filtrados = lotes.filter(l => {
         const ch = chaveLote(l);
         const m = marcacoes[ch] || {};
-        if (soFin && l.origem !== "financiamento") return false;
+        const cond = extrairCondicao(l);
         if (soHist && !m.historico) return false;
         if (soSeg && !m.seguro) return false;
         if (leilaoSel && l.leiloeiro !== leilaoSel) return false;
+        if (condicaoSel && cond !== condicaoSel) return false;
         if (estadoSel && extrairUF(l) !== estadoSel) return false;
         if (modeloSel && extrairModeloBase(l) !== modeloSel) return false;
         if (dataSel && l.data_leilao !== dataSel) return false;
         if (texto) {
-          const alvo = `${l.titulo} ${l.local} ${l.comitente} ${l.descricao} ${l.leiloeiro} ${l.lote}`.toLowerCase();
+          const alvo = `${l.titulo} ${l.local} ${l.comitente} ${l.descricao} ${l.leiloeiro} ${l.lote} ${cond}`.toLowerCase();
           if (!alvo.includes(texto)) return false;
         }
         return true;
@@ -457,6 +496,8 @@
       grid.innerHTML = filtrados.map(l => {
         const ch = chaveLote(l);
         const m = marcacoes[ch] || {};
+        const condRotulo = extrairCondicao(l) || l.origem;
+        const classeBadge = badgeClasse(condRotulo, l.origem);
         const descFipe = (l.fipe > 0 && l.lance > 0 && l.lance < l.fipe)
           ? ` (-${Math.round(((l.fipe - l.lance) / l.fipe) * 100)}%)`
           : "";
@@ -489,7 +530,7 @@
           <div class="card">
             <div>
               <div class="card-top">
-                <span class="badge ${l.origem}">${l.origem}</span>
+                <span class="badge ${classeBadge}">${condRotulo}</span>
                 <span class="nota">Nota ${l.nota}</span>
               </div>
               <div class="titulo">${tituloExibicao}</div>
