@@ -488,13 +488,61 @@ def url_copart(nome, numero):
     )
 
 
-def converter_lote_copart(c):
+def _primeiro_campo(dicionario, chaves):
+    if not isinstance(dicionario, dict):
+        return ""
+    for chave in chaves:
+        val = dicionario.get(chave)
+        if val is not None:
+            s = str(val).strip()
+            if s and s.lower() not in ("null", "none", "n/a", "na", "-"):
+                return s
+    return ""
+
+
+def _montar_descricao_copart(c, detalhes=None):
+    det = detalhes if isinstance(detalhes, dict) else {}
+
+    perda = (_primeiro_campo(det, ["lt", "lossType"]) or str(c.get("lossType") or "")).upper()
+    dica = " (sinistro)" if perda in SINISTRO else ""
+    doc = _primeiro_campo(det, ["td", "documentType", "docType"]) or str(c.get("td") or "").strip()
+    dano = _primeiro_campo(det, ["damageClassification", "dd", "damageDesc"]) or str(c.get("damageClassification") or "").strip()
+    func = _primeiro_campo(det, ["drvr", "drivabilityRating"]) or str(c.get("drivabilityRating") or "").strip()
+
+    complemento = _primeiro_campo(det, ["cmmnts", "comments", "complement", "complemento", "lotComments"])
+    final_placa = _primeiro_campo(det, ["ldlp", "licensePlateLastDigit", "plateLastDigit", "finalPlaca"])
+    chave = _primeiro_campo(det, ["hk", "hasKey", "key", "chave"])
+    combustivel = _primeiro_campo(det, ["ft", "fuelType", "fuel", "combustivel"])
+    notas = _primeiro_campo(det, ["notes", "lotNotes", "observations", "obs"])
+
+    partes = []
+    if perda:
+        partes.append(f"Condição: {perda}{dica}.")
+    if doc:
+        partes.append(f"Documento: {doc}.")
+    if dano:
+        partes.append(f"Dano: {dano}.")
+    if func:
+        partes.append(f"Funcionamento: {func}.")
+    if complemento:
+        partes.append(f"Complemento: {complemento}.")
+    if final_placa:
+        partes.append(f"Final de placa: {final_placa}.")
+    if chave:
+        partes.append(f"Chave: {chave}.")
+    if combustivel:
+        partes.append(f"Combustível: {combustivel}.")
+    if notas:
+        partes.append(f"Notas: {notas}.")
+
+    return " ".join(partes).strip()
+
+
+def converter_lote_copart(c, detalhes=None):
     """Converte um lote da Copart para o formato do painel.
     Campos da Copart: mkn=marca, lm=modelo, lcy=ano, hb=maior lance,
     la=valor de referência, lossType=condição, sellerName=vendedor, yn=pátio,
-    ad=data do leilão. (hb e la: confira com o site na primeira vez.)"""
-    perda = (c.get("lossType") or "").upper()
-    dica = " (sinistro)" if perda in SINISTRO else ""
+    ad=data do leilão."""
     ano = str(c.get("lcy") or "")
     num = str(c.get("lotNumberStr") or "")
     return {
@@ -506,13 +554,34 @@ def converter_lote_copart(c):
         "lance": float(c.get("hb") or 0),
         "fipe": float(c.get("la") or 0),
         "comitente": c.get("sellerName") or "",
-        "descricao": (f'Condição: {perda}{dica}. Documento: {c.get("td", "")}. '
-                      f'Dano: {c.get("damageClassification", "")}. '
-                      f'Funcionamento: {c.get("drivabilityRating", "")}.'),
+        "descricao": _montar_descricao_copart(c, detalhes),
         "local": c.get("yn") or c.get("syn") or "",
         "data_leilao": (c.get("ad") or "")[:10],
-        "url": "https://www.copart.com.br/lot/" + num,  # confira se o link abre
+        "url": "https://www.copart.com.br/lot/" + num,
     }
+
+
+def _buscar_detalhes_copart(pg, num_lote, cache_detalhes):
+    if not num_lote:
+        return {}
+    if num_lote in cache_detalhes:
+        return cache_detalhes[num_lote]
+    try:
+        dados = pg.evaluate(
+            """async (lote) => {
+                const r = await fetch(`https://www.copart.com.br/public/data/lotdetails/solr/${lote}`);
+                if (!r.ok) return {};
+                const j = await r.json();
+                return (j && j.data && (j.data.lotDetails || j.data)) || j || {};
+            }""",
+            num_lote,
+        )
+        if not isinstance(dados, dict):
+            dados = {}
+    except Exception:
+        dados = {}
+    cache_detalhes[num_lote] = dados
+    return dados
 
 
 def adaptador_copart(max_paginas=5):
@@ -525,6 +594,7 @@ def adaptador_copart(max_paginas=5):
         return "/public/lots/search" in url or "/public/vehicleFinder/search" in url
 
     respostas, pedidos, lotes, vistos = [], [], [], set()
+    cache_detalhes = {}
     with sync_playwright() as p:
         nav = p.chromium.launch(headless=True)
         pg = nav.new_page(user_agent=HEADERS["User-Agent"])
@@ -577,10 +647,12 @@ def adaptador_copart(max_paginas=5):
                     print(f"[copart] {nome}: só a primeira página ({erro})")
             for c in conteudo:
                 chave = c.get("lotNumberStr")
-                if chave in vistos:
+                if not chave or chave in vistos:
                     continue
                 vistos.add(chave)
-                lotes.append(converter_lote_copart(c))
+                detalhes = _buscar_detalhes_copart(pg, str(chave), cache_detalhes)
+                lotes.append(converter_lote_copart(c, detalhes))
+                time.sleep(0.25)
             print(f"[copart] {nome}: {len(conteudo)} lotes lidos de {total}")
         nav.close()
     return lotes
