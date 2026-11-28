@@ -6,62 +6,41 @@
   <title>Moto de Leilão - Financiamento</title>
   <style>
     :root {
-      --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc;
-      --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; --amber: #f59e0b; --red: #ef4444;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
-    .container { max-width: 1320px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
     h1 { margin: 0; font-size: 1.5rem; }
     .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button, .file-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; }
+    button, .file-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500;
+    }
     button:hover, .file-btn:hover { border-color: var(--accent); }
     button.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
-    button.superbid-btn { background: rgba(34, 197, 94, 0.15); color: var(--green); border-color: rgba(34, 197, 94, 0.4); font-weight: 600; }
-    button.superbid-btn:hover { background: rgba(34, 197, 94, 0.25); }
     input[type="file"] { display: none; }
 
-    .caixa-superbid { display: none; background: var(--card); border: 1px solid var(--accent); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
-    .caixa-superbid.aberta { display: block; }
-    .caixa-superbid h3 { margin: 0 0 6px; font-size: 1rem; color: var(--accent); }
-    .caixa-superbid p { margin: 0 0 10px; font-size: 0.85rem; color: var(--muted); }
-    .caixa-superbid textarea { width: 100%; height: 130px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-size: 0.85rem; resize: vertical; margin-bottom: 10px; }
-    .caixa-superbid-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    .fontes { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 0.85rem; }
+    .fontes { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 0.85rem; }
     .fontes a { color: var(--accent); text-decoration: none; background: rgba(56, 189, 248, 0.1); padding: 4px 10px; border-radius: 4px; }
     .fontes a:hover { text-decoration: underline; }
-    .layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
-    .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; position: sticky; top: 20px; display: flex; flex-direction: column; gap: 14px; }
-    .sidebar-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .sidebar-header h2 { margin: 0; font-size: 1rem; }
-    .sidebar-acoes { display: flex; align-items: center; gap: 12px; }
-    .btn-limpar { background: transparent; border: none; color: var(--accent); padding: 0; font-size: 0.8rem; cursor: pointer; }
-    .btn-toggle-filtros { display: none; background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
-    .sidebar-corpo { display: flex; flex-direction: column; gap: 14px; }
-    .campo { display: flex; flex-direction: column; gap: 6px; }
-    .campo label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
-    .campo select, .campo input[type="text"] { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 8px 10px; border-radius: 6px; font-size: 0.88rem; }
-    .filtros-check { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 0.86rem; }
-    .filtros-check label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 
-    @media (max-width: 820px) {
-      body { padding: 12px; }
-      .layout { grid-template-columns: 1fr; gap: 14px; }
-      .sidebar { position: static; top: auto; padding: 12px 14px; gap: 0; }
-      .sidebar-header { border-bottom: none; padding-bottom: 0; }
-      .sidebar.aberta .sidebar-header { border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
-      .btn-toggle-filtros { display: inline-block; }
-      .sidebar-corpo { display: none; }
-      .sidebar.aberta .sidebar-corpo { display: flex; }
-      .grid { grid-template-columns: 1fr; }
-    }
+    .filtros { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; background: var(--card); padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px; font-size: 0.88rem; }
+    .filtros label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .filtros input[type="text"] { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 10px; border-radius: 4px; min-width: 240px; }
 
-    .conteudo { min-width: 0; }
-    .stats { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .stats { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 99px; font-weight: 600; text-transform: uppercase; }
@@ -69,7 +48,17 @@
     .badge.sinistro { background: rgba(239, 68, 68, 0.15); color: var(--red); }
     .badge.indefinida { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
     .nota { background: var(--bg); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; color: var(--accent); }
-    .titulo { font-size: 1.05rem; font-weight: 700; margin: 6px 0 4px; }
+    .titulo { font-size: 1.05rem; font-weight: 700; margin: 6px 0 8px; }
+
+    .galeria { margin: 6px 0 10px; }
+    .foto-principal-wrap { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #090d16; aspect-ratio: 16 / 10; cursor: zoom-in; }
+    .foto-principal { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .foto-contador { position: absolute; right: 8px; bottom: 8px; background: rgba(15, 23, 42, 0.82); color: var(--text); font-size: 0.72rem; padding: 2px 7px; border-radius: 99px; border: 1px solid rgba(148, 163, 184, 0.3); }
+    .miniaturas { display: flex; gap: 6px; margin-top: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .miniatura-btn { padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; width: 54px; height: 38px; flex: 0 0 auto; background: #090d16; }
+    .miniatura-btn.ativa { border-color: var(--accent); }
+    .miniatura-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .meta { color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
     .desc { font-size: 0.8rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.6); padding: 8px; border-radius: 6px; margin-top: 8px; line-height: 1.35; }
     .valores { display: flex; justify-content: space-between; background: var(--bg); padding: 10px; border-radius: 6px; font-size: 0.85rem; }
@@ -77,9 +66,18 @@
     .checks { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 0.85rem; }
     .checks label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .btn-lote { display: inline-block; text-align: center; width: 100%; background: rgba(56, 189, 248, 0.15); color: var(--accent); text-decoration: none; padding: 8px; border-radius: 6px; font-weight: 600; font-size: 0.88rem; margin-top: 10px; }
+    .btn-lote:hover { background: rgba(56, 189, 248, 0.25); }
     .btn-doc { display: inline-block; text-align: center; width: 100%; background: rgba(34, 197, 94, 0.14); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); text-decoration: none; padding: 8px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; margin-top: 8px; }
     .btn-doc:hover { background: rgba(34, 197, 94, 0.24); }
     .aviso { text-align: center; padding: 40px; color: var(--muted); background: var(--card); border-radius: 10px; border: 1px dashed var(--border); grid-column: 1 / -1; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.aberto { display: flex; }
+    .modal-box { position: relative; max-width: 920px; width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .modal-img { width: 100%; max-height: 76vh; object-fit: contain; border-radius: 8px; background: #090d16; display: block; }
+    .modal-barra { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; flex-wrap: wrap; }
+    .modal-titulo { font-size: 0.9rem; color: var(--muted); }
+    .modal-controles { display: flex; gap: 8px; }
   </style>
 </head>
 <body>
@@ -90,22 +88,13 @@
         <div class="subtitle" id="status-carga">Buscando lotes.json automático...</div>
       </div>
       <div class="actions">
-        <button class="superbid-btn" onclick="alternarCaixaSuperbid()">+ Colar Superbid</button>
         <button class="primary" onclick="carregarAutomatico()">Atualizar agora</button>
-        <label class="file-btn">Carregar lotes.json manual<input type="file" accept=".json" onchange="lerArquivoManual(event)" /></label>
+        <label class="file-btn">
+          Carregar lotes.json manual
+          <input type="file" accept=".json" onchange="lerArquivoManual(event)" />
+        </label>
       </div>
     </header>
-
-    <div class="caixa-superbid" id="caixa-superbid">
-      <h3>Importar listagem da Superbid</h3>
-      <p>Abra a busca da Superbid, aperte <strong>Ctrl+A</strong> e <strong>Ctrl+C</strong> na página inteira, cole aqui abaixo e clique em Importar. (Sucatas e peças são ignoradas e a tabela FIPE é consultada automaticamente).</p>
-      <textarea id="texto-superbid" placeholder="Cole aqui o texto copiado da página da Superbid..."></textarea>
-      <div class="caixa-superbid-actions">
-        <button class="primary" onclick="importarSuperbid()">Importar motos</button>
-        <button onclick="limparSuperbid()">Limpar salvos da Superbid</button>
-        <button onclick="alternarCaixaSuperbid()">Fechar</button>
-      </div>
-    </div>
 
     <div class="fontes">
       <strong>Buscas diretas:</strong>
@@ -114,163 +103,110 @@
       <a href="https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22%23PhysicalYardNo:46%22%5D%7D" target="_blank">Copart Itaquaquecetuba (Financiamento)</a>
     </div>
 
-    <div class="layout">
-      <aside class="sidebar" id="painel-filtros">
-        <div class="sidebar-header">
-          <h2>Filtros</h2>
-          <div class="sidebar-acoes">
-            <button class="btn-limpar" onclick="limparFiltros()">Limpar</button>
-            <button type="button" class="btn-toggle-filtros" id="btn-toggle-filtros" onclick="alternarFiltrosMobile()">Mostrar</button>
-          </div>
+    <div class="filtros">
+      <input type="text" id="busca" placeholder="Filtrar modelo, estado (SP, GO), banco..." oninput="renderizar()" />
+      <label><input type="checkbox" id="so-financiamento" checked onchange="renderizar()" /> Apenas financiamento</label>
+      <label><input type="checkbox" id="so-historico" onchange="renderizar()" /> Histórico conferido</label>
+      <label><input type="checkbox" id="so-seguro" onchange="renderizar()" /> Seguro aceito</label>
+    </div>
+
+    <div class="stats" id="stats"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-foto" onclick="fecharModalBackdrop(event)">
+    <div class="modal-box">
+      <img class="modal-img" id="modal-img" src="" alt="Foto ampliada da moto" />
+      <div class="modal-barra">
+        <div class="modal-titulo" id="modal-titulo"></div>
+        <div class="modal-controles">
+          <button type="button" onclick="navegarModal(-1)">← Anterior</button>
+          <button type="button" onclick="navegarModal(1)">Próxima →</button>
+          <button type="button" onclick="fecharModal()">Fechar</button>
         </div>
-        <div class="sidebar-corpo">
-          <div class="campo">
-            <label for="filtro-leilao">Leilão</label>
-            <select id="filtro-leilao" onchange="renderizar()"><option value="">Todos os leilões</option></select>
-          </div>
-          <div class="campo">
-            <label for="filtro-estado">Estado</label>
-            <select id="filtro-estado" onchange="renderizar()"><option value="">Todos os estados</option></select>
-          </div>
-          <div class="campo">
-            <label for="filtro-modelo">Modelo</label>
-            <select id="filtro-modelo" onchange="renderizar()"><option value="">Todos os modelos</option></select>
-          </div>
-          <div class="campo">
-            <label for="filtro-data">Data do leilão</label>
-            <select id="filtro-data" onchange="renderizar()"><option value="">Todas as datas</option></select>
-          </div>
-          <div class="campo">
-            <label for="busca">Busca rápida</label>
-            <input type="text" id="busca" placeholder="Lote, banco, pátio..." oninput="renderizar()" />
-          </div>
-          <div class="filtros-check">
-            <label><input type="checkbox" id="so-financiamento" checked onchange="renderizar()" /> Ocultar sinistros (Copart)</label>
-            <label><input type="checkbox" id="so-historico" onchange="renderizar()" /> Histórico conferido</label>
-            <label><input type="checkbox" id="so-seguro" onchange="renderizar()" /> Seguro aceito</label>
-          </div>
-        </div>
-      </aside>
-      <main class="conteudo">
-        <div class="stats" id="stats"></div>
-        <div class="grid" id="grid"></div>
-      </main>
+      </div>
     </div>
   </div>
 
   <script>
-    let lotesBase = [];
-    let lotesSuperbid = JSON.parse(localStorage.getItem("moto_leilao_superbid") || "[]");
     let lotes = [];
     let marcacoes = JSON.parse(localStorage.getItem("moto_leilao_marcacoes") || "{}");
+    let fotoAtivaPorChave = {};
+    let modalFotos = [];
+    let modalIndice = 0;
+    let modalLegenda = "";
 
-    function chaveLote(l) { return `${l.leiloeiro}-${l.lote}`; }
-
-    function alternarFiltrosMobile() {
-      const painel = document.getElementById("painel-filtros");
-      const btn = document.getElementById("btn-toggle-filtros");
-      const aberto = painel.classList.toggle("aberta");
-      btn.textContent = aberto ? "Ocultar" : "Mostrar";
+    function chaveLote(l) {
+      return l.url || `${l.leiloeiro}-${l.lote}`;
     }
 
-    function gerarLinkLote(l) {
-      if (l.url && l.url.includes("superbid.net/oferta/")) {
-        return l.url;
-      }
-      if ((l.leiloeiro || "").toLowerCase() === "superbid") {
-        const limpar = (str) => (str || "")
-          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-          .replace(/[^a-zA-Z0-9\s]/g, " ")
-          .trim();
-
-        const palavrasModelo = limpar(l.titulo)
-          .split(/\s+/)
-          .filter(p => p.length > 1 && !["HONDA", "YAMAHA", "SUZUKI", "KAWASAKI", "BMW", "SHINERAY", "DAFRA", "HAOJUE", "TRIUMPH", "ROYAL", "ENFIELD", "BAJAJ", "SUNDOWN"].includes(p.toUpperCase()))
-          .slice(0, 2);
-
-        const partes = [...palavrasModelo];
-        if (l.ano) partes.push(String(l.ano));
-        const slug = (partes.join("-") || l.lote || "moto").toLowerCase();
-
-        return `https://www.superbid.net/busca/${encodeURIComponent(slug)}?&filter=auction.modalityDesc:leilao&orderBy=score:desc`;
-      }
-      return l.url || "#";
+    function obterFotosLote(l) {
+      const lista = [];
+      const vistos = new Set();
+      const add = u => {
+        if (typeof u !== "string") return;
+        const s = u.trim();
+        if (!s || vistos.has(s)) return;
+        vistos.add(s);
+        lista.push(s);
+      };
+      if (Array.isArray(l.fotos)) l.fotos.forEach(add);
+      add(l.foto_url);
+      return lista;
     }
 
-    function alternarCaixaSuperbid() {
-      document.getElementById("caixa-superbid").classList.toggle("aberta");
+    function selecionarFoto(chave, idx) {
+      fotoAtivaPorChave[chave] = idx;
+      renderizar();
     }
 
-    function extrairEstado(local) {
-      if (!local) return "";
-      const match = local.match(/[-\/]\s*([A-Z]{2})\b/i) || local.match(/\b([A-Z]{2})$/i);
-      return match ? match[1].toUpperCase() : "";
+    function abrirModal(fotos, idx, legenda) {
+      if (!Array.isArray(fotos) || !fotos.length) return;
+      modalFotos = fotos;
+      modalIndice = Math.max(0, Math.min(idx || 0, fotos.length - 1));
+      modalLegenda = legenda || "";
+      atualizarModal();
+      document.getElementById("modal-foto").classList.add("aberto");
     }
 
-    function formatarDataBR(dataStr) {
-      if (!dataStr) return "";
-      const m = dataStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      return m ? `${m[3]}/${m[2]}/${m[1]}` : dataStr;
+    function atualizarModal() {
+      document.getElementById("modal-img").src = modalFotos[modalIndice];
+      document.getElementById("modal-titulo").textContent =
+        `${modalLegenda} • Foto ${modalIndice + 1} de ${modalFotos.length}`;
     }
 
-    function formatarEncerraEm(l) {
-      if (l.encerra_em) return l.encerra_em;
-
-      let alvo = null;
-      const raw = (l.data_encerramento || l.data_leilao || "").trim();
-      if (!raw) return "Não informado";
-
-      const mBr = raw.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s*(?:às|-)?\s*(\d{2}):(\d{2})(?::(\d{2}))?)?/);
-      const mIso = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2}))?)?/);
-
-      if (mBr) {
-        alvo = new Date(
-          parseInt(mBr[3], 10),
-          parseInt(mBr[2], 10) - 1,
-          parseInt(mBr[1], 10),
-          parseInt(mBr[4] || "12", 10),
-          parseInt(mBr[5] || "0", 10),
-          parseInt(mBr[6] || "0", 10)
-        );
-      } else if (mIso) {
-        alvo = new Date(
-          parseInt(mIso[1], 10),
-          parseInt(mIso[2], 10) - 1,
-          parseInt(mIso[3], 10),
-          parseInt(mIso[4] || "12", 10),
-          parseInt(mIso[5] || "0", 10),
-          parseInt(mIso[6] || "0", 10)
-        );
-      } else {
-        const parsed = Date.parse(raw);
-        if (!Number.isNaN(parsed)) alvo = new Date(parsed);
-      }
-
-      if (!alvo || Number.isNaN(alvo.getTime())) return "Não informado";
-
-      const diffMs = alvo.getTime() - Date.now();
-      if (diffMs <= 0) return "Encerrado";
-
-      const totalMin = Math.floor(diffMs / 60000);
-      const dias = Math.floor(totalMin / 1440);
-      const horas = Math.floor((totalMin % 1440) / 60);
-      const minutos = totalMin % 60;
-
-      if (dias > 0) {
-        return `${dias}d ${horas}h ${minutos}min`;
-      }
-      if (horas > 0) {
-        return `${horas}h ${minutos}min`;
-      }
-      return `${minutos}min`;
+    function navegarModal(delta) {
+      if (!modalFotos.length) return;
+      modalIndice = (modalIndice + delta + modalFotos.length) % modalFotos.length;
+      atualizarModal();
     }
+
+    function fecharModal() {
+      document.getElementById("modal-foto").classList.remove("aberto");
+    }
+
+    function fecharModalBackdrop(event) {
+      if (event.target.id === "modal-foto") fecharModal();
+    }
+
+    document.addEventListener("keydown", e => {
+      const aberto = document.getElementById("modal-foto").classList.contains("aberto");
+      if (!aberto) return;
+      if (e.key === "Escape") fecharModal();
+      if (e.key === "ArrowLeft") navegarModal(-1);
+      if (e.key === "ArrowRight") navegarModal(1);
+    });
 
     function detectarOrigem(l) {
-      if (l.origem && l.origem !== "indefinida") return l.origem;
+      if (l.origem) return l.origem;
       const texto = `${l.comitente || ""} ${l.descricao || ""} ${l.titulo || ""}`.toLowerCase();
-      if (/sinistro|colis[aã]o|roubo|furto|enchente|pequena monta|m[eé]dia monta|grande monta|sucata|seguradora|porto seguro|azul|allianz|tokio|bradesco auto|liberty|mapfre/.test(texto)) return "sinistro";
-      if (/financiamento|retomada|banco|aliena[cç][aã]o|financeira|cons[oó]rcio|bv|santander|ita[uú]|bradesco financ|pan|aymor[eé]|omni|daycoval/.test(texto)) return "financiamento";
-      return l.origem || "indefinida";
+      if (/sinistro|colis[aã]o|roubo|furto|enchente|pequena monta|m[eé]dia monta|grande monta|sucata/.test(texto)) {
+        return "sinistro";
+      }
+      if (/financiamento|retomada|banco|aliena[cç][aã]o|financeira|cons[oó]rcio/.test(texto)) {
+        return "financiamento";
+      }
+      return "indefinida";
     }
 
     function calcularNota(l, origem) {
@@ -281,15 +217,15 @@
         const desc = ((l.fipe - l.lance) / l.fipe) * 100;
         nota += Math.min(25, Math.round(desc * 0.6));
       }
-      if (l.ano >= 2022) nota += 10;
-      else if (l.ano >= 2016) nota += 5;
+      if (l.ano >= 2022) nota += 5;
       if (l.km > 0 && l.km < 25000) nota += 5;
       if ((l.descricao || "").toLowerCase().includes("motor dá partida e engrena")) nota += 5;
       return Math.max(0, Math.min(100, nota));
     }
 
     function formatarMoeda(v) {
-      return (!v || v <= 0) ? "—" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+      if (!v || v <= 0) return "—";
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
     }
 
     function alternarMarcacao(chave, campo) {
@@ -299,279 +235,15 @@
       renderizar();
     }
 
-    function parseSuperbidTexto(texto) {
-      const linhas = texto
-        .replace(/Ícone[^\n\r]*/gi, "")
-        .split(/\r?\n/)
-        .map(l => l.trim())
-        .filter(l => l && l !== "-");
-
-      const encontrados = [];
-      const regexCabecalhoCard = /^(\d+\s+pra[çc]as\s*\||Pra[çc]a\s+[ÚU]nica\s*\||\d{2}\/\d{2}\s+-\s+\d{2}:\d{2}$)/i;
-      const regexCidadeUF = /([A-ZÀ-Ú][a-zà-ú]+(?:\s+(?:de|da|do|dos|das|[A-ZÀ-Ú][a-zà-ú]+))*\s*-\s*[A-Z]{2})(?:\s*-\s*[A-Z]{2})?$/;
-      const regexOutraMoto = /^(HONDA|YAMAHA|SUZUKI|KAWASAKI|BMW|SHINERAY|DAFRA|HAOJUE|TRIUMPH|ROYAL|BAJAJ|SUNDOWN|CG\s+\d+|SUCATA|MOTOCICLETA)\b/i;
-
-      for (let i = 0; i < linhas.length; i++) {
-        const mLote = linhas[i].match(/^Lote\s+(\d+)$/i);
-        if (!mLote) continue;
-
-        const numLote = mLote[1];
-        const linhaData = i > 0 ? linhas[i - 1] : "";
-        const linhaTituloRaw = i + 1 < linhas.length ? linhas[i + 1] : "";
-        if (!linhaTituloRaw) continue;
-
-        if (/^(SUCATA|PE[ÇC]AS|[ÓO]RG[ÃA]O|KIT\b|VESTU[ÁA]RIO)/i.test(linhaTituloRaw)) continue;
-
-        let tituloComAno = linhaTituloRaw;
-        let local = "";
-        const mCidadeColada = linhaTituloRaw.match(regexCidadeUF);
-        if (mCidadeColada) {
-          local = mCidadeColada[1].replace(/\s*-\s*/, " - ").trim();
-          tituloComAno = linhaTituloRaw.slice(0, mCidadeColada.index).trim();
-        } else {
-          const mCidadeSemUF = linhaTituloRaw.match(/(São José do Rio Preto|Campo Mourão)$/i);
-          if (mCidadeSemUF) {
-            local = mCidadeSemUF[1];
-            tituloComAno = linhaTituloRaw.slice(0, mCidadeSemUF.index).trim();
-          }
-        }
-
-        const bloco = [];
-        for (let j = i + 2; j < Math.min(linhas.length, i + 8); j++) {
-          const atual = linhas[j];
-          const proxima = j + 1 < linhas.length ? linhas[j + 1] : "";
-          const depois = j + 2 < linhas.length ? linhas[j + 2] : "";
-
-          if (/^Lote\s+\d+$/i.test(atual) || /^Lote\s+\d+$/i.test(proxima) || /^Lote\s+\d+$/i.test(depois)) break;
-          if (regexCabecalhoCard.test(atual) || /^Perguntas e respostas/i.test(atual)) break;
-
-          if (regexOutraMoto.test(atual)) continue;
-
-          if (!local && regexCidadeUF.test(atual)) {
-            local = atual.match(regexCidadeUF)[1].replace(/\s*-\s*/, " - ").trim();
-            continue;
-          }
-          if (!local && /^(São José do Rio Preto|Campo Mourão)$/i.test(atual)) {
-            local = atual;
-            continue;
-          }
-
-          if (!bloco.includes(atual)) bloco.push(atual);
-        }
-
-        const blocoStr = [linhaData, tituloComAno, ...bloco].join(" | ");
-
-        let ano = 0;
-        const mAno4 = blocoStr.match(/\b(199\d|20[0-2]\d)(?:\/(199\d|20[0-2]\d))?\b/);
-        if (mAno4) {
-          ano = parseInt(mAno4[2] || mAno4[1], 10);
-        } else {
-          const mAno2 = blocoStr.match(/\b(\d{2})\/(\d{2})\b/);
-          if (mAno2 && !blocoStr.includes(mAno2[0] + " -")) {
-            const yy = parseInt(mAno2[2], 10);
-            ano = yy <= 30 ? 2000 + yy : 1900 + yy;
-          }
-        }
-
-        const valores = Array.from(blocoStr.matchAll(/R\$\s*([\d\.]+)(?:,(\d{2}))?/g))
-          .map(m => parseFloat(m[1].replace(/\./g, "") + "." + (m[2] || "00")));
-        const lance = valores.length ? Math.min(...valores) : 0;
-
-        let dataLeilao = "";
-        const mData = linhaData.match(/(\d{2})\/(\d{2})/);
-        if (mData) {
-          const mes = parseInt(mData[2], 10);
-          const anoData = mes < 6 ? 2027 : 2026;
-          dataLeilao = `${anoData}-${mData[2]}-${mData[1]}`;
-        }
-
-        const tituloLimpo = tituloComAno
-          .replace(/^MOTOCICLETA\s+/i, "")
-          .replace(/^Uma Motocicleta\s+/i, "")
-          .replace(/,?\s*\b(199\d|20[0-2]\d)(?:\/(199\d|20[0-2]\d))?\b.*$/i, "")
-          .replace(/,?\s*\b\d{2}\/\d{2}\b.*$/i, "")
-          .replace(/\s+/g, " ")
-          .trim();
-
-        const mUrlDireta = blocoStr.match(/https?:\/\/(?:www\.|exchange\.)?superbid\.net\/oferta\/[^\s|]+/i);
-        const origem = detectarOrigem({ titulo: tituloLimpo, descricao: blocoStr, comitente: "" });
-
-        const itemObj = {
-          leiloeiro: "Superbid",
-          lote: numLote,
-          titulo: tituloLimpo || tituloComAno,
-          ano: ano,
-          km: 0,
-          lance: lance,
-          fipe: 0,
-          comitente: "Superbid Exchange (ver edital do lote)",
-          descricao: [linhaData, ...bloco].filter(Boolean).join(" • "),
-          origem: origem,
-          local: local || "Brasil",
-          data_leilao: dataLeilao,
-          url: mUrlDireta ? mUrlDireta[0] : ""
-        };
-        itemObj.url = gerarLinkLote(itemObj);
-
-        encontrados.push(itemObj);
-      }
-      return encontrados;
-    }
-
-    async function preencherFipeSuperbid(lista) {
-      try {
-        const respMarcas = await fetch("https://parallelum.com.br/fipe/api/v1/motos/marcas");
-        if (!respMarcas.ok) return;
-        const marcas = await respMarcas.json();
-
-        const mapaMarcas = {
-          "HONDA": "honda", "YAMAHA": "yamaha", "SUZUKI": "suzuki",
-          "KAWASAKI": "kawasaki", "BMW": "bmw", "SHINERAY": "shineray",
-          "DAFRA": "dafra", "HAOJUE": "haojue", "TRIUMPH": "triumph",
-          "ROYAL ENFIELD": "royal enfield", "BAJAJ": "bajaj", "SUNDOWN": "sundown"
-        };
-
-        const cacheModelosMarca = {};
-        let atualizouAlgo = false;
-
-        for (const item of lista) {
-          if (item.fipe > 0 || !item.ano) continue;
-          const tituloUpper = item.titulo.toUpperCase();
-          const chaveMarca = Object.keys(mapaMarcas).find(m => tituloUpper.includes(m));
-          if (!chaveMarca) continue;
-
-          const marcaObj = marcas.find(m => m.nome.toLowerCase().includes(mapaMarcas[chaveMarca]));
-          if (!marcaObj) continue;
-
-          if (!cacheModelosMarca[marcaObj.codigo]) {
-            const rMod = await fetch(`https://parallelum.com.br/fipe/api/v1/motos/marcas/${marcaObj.codigo}/modelos`);
-            if (rMod.ok) {
-              const dMod = await rMod.json();
-              cacheModelosMarca[marcaObj.codigo] = dMod.modelos || [];
-            }
-          }
-
-          const modelos = cacheModelosMarca[marcaObj.codigo] || [];
-          const palavras = tituloUpper.replace(chaveMarca, "").replace(/[^A-Z0-9\s]/g, " ").split(/\s+/).filter(p => p.length >= 2);
-          if (!palavras.length) continue;
-
-          let melhorModelo = null;
-          let maiorScore = 0;
-          for (const mod of modelos) {
-            const nomeMod = mod.nome.toUpperCase();
-            let score = 0;
-            for (const p of palavras) {
-              if (nomeMod.includes(p)) score += p.length;
-            }
-            if (score > maiorScore) {
-              maiorScore = score;
-              melhorModelo = mod;
-            }
-          }
-
-          if (!melhorModelo || maiorScore < 3) continue;
-
-          const rAnos = await fetch(`https://parallelum.com.br/fipe/api/v1/motos/marcas/${marcaObj.codigo}/modelos/${melhorModelo.codigo}/anos`);
-          if (!rAnos.ok) continue;
-          const anos = await rAnos.json();
-          const anoObj = anos.find(a => a.codigo.startsWith(String(item.ano)));
-          if (!anoObj) continue;
-
-          const rValor = await fetch(`https://parallelum.com.br/fipe/api/v1/motos/marcas/${marcaObj.codigo}/modelos/${melhorModelo.codigo}/anos/${anoObj.codigo}`);
-          if (!rValor.ok) continue;
-          const dValor = await rValor.json();
-          if (dValor && dValor.Valor) {
-            const num = parseFloat(dValor.Valor.replace("R$", "").replace(/\./g, "").replace(",", ".").trim());
-            if (num > 0) {
-              item.fipe = num;
-              atualizouAlgo = true;
-            }
-          }
-        }
-
-        if (atualizouAlgo) {
-          localStorage.setItem("moto_leilao_superbid", JSON.stringify(lotesSuperbid));
-          consolidarLotes("sincronizado + Superbid (FIPE atualizada)");
-        }
-      } catch (e) {}
-    }
-
-    async function importarSuperbid() {
-      const txt = document.getElementById("texto-superbid").value;
-      if (!txt.trim()) { alert("Cole o texto da página da Superbid primeiro."); return; }
-      const novos = parseSuperbidTexto(txt);
-      if (!novos.length) {
-        alert("Nenhuma moto válida encontrada no texto colado.");
-        return;
-      }
-      lotesSuperbid = novos;
-      localStorage.setItem("moto_leilao_superbid", JSON.stringify(lotesSuperbid));
-      document.getElementById("texto-superbid").value = "";
-      document.getElementById("caixa-superbid").classList.remove("aberta");
-      consolidarLotes("sincronizado + Superbid (consultando FIPE...)");
-      await preencherFipeSuperbid(lotesSuperbid);
-    }
-
-    function limparSuperbid() {
-      lotesSuperbid = [];
-      localStorage.removeItem("moto_leilao_superbid");
-      consolidarLotes("sincronizado com GitHub");
-    }
-
-    function popularFiltros() {
-      const leiloes = new Set(["Copart", "Superbid"]);
-      const estados = new Set();
-      const modelos = new Set();
-      const datas = new Set();
-
-      lotes.forEach(l => {
-        if (l.leiloeiro) leiloes.add(l.leiloeiro.trim());
-        if (l.estado) estados.add(l.estado);
-        if (l.titulo) modelos.add(l.titulo.trim());
-        if (l.data_leilao) datas.add(l.data_leilao);
-      });
-
-      const preencher = (id, titulo, lista, formatador) => {
-        const el = document.getElementById(id);
-        const atual = el.value;
-        el.innerHTML = `<option value="">${titulo}</option>` +
-          Array.from(lista).sort().map(v => `<option value="${v}">${formatador ? formatador(v) : v}</option>`).join("");
-        el.value = atual;
-      };
-
-      preencher("filtro-leilao", "Todos os leilões", leiloes);
-      preencher("filtro-estado", "Todos os estados", estados);
-      preencher("filtro-modelo", "Todos os modelos", modelos);
-      preencher("filtro-data", "Todas as datas", datas, formatarDataBR);
-    }
-
-    function limparFiltros() {
-      ["filtro-leilao", "filtro-estado", "filtro-modelo", "filtro-data", "busca"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("so-financiamento").checked = true;
-      document.getElementById("so-historico").checked = false;
-      document.getElementById("so-seguro").checked = false;
-      renderizar();
-    }
-
-    function consolidarLotes(fonteTexto) {
-      const combinados = [...lotesBase, ...lotesSuperbid];
-      lotes = combinados.map(l => {
-        const origem = detectarOrigem(l);
-        const estado = extrairEstado(l.local);
-        return { ...l, origem, estado, nota: calcularNota(l, origem) };
-      }).sort((a, b) => b.nota - a.nota);
-      document.getElementById("status-carga").textContent = `${lotes.length} lotes carregados (${fonteTexto})`;
-      popularFiltros();
-      renderizar();
-    }
-
     function processarDados(dados, fonteTexto) {
-      lotesBase = Array.isArray(dados) ? dados : (dados.lotes || []);
-      localStorage.setItem("moto_leilao_dados", JSON.stringify(lotesBase));
-      consolidarLotes(lotesSuperbid.length ? `${fonteTexto} + ${lotesSuperbid.length} Superbid` : fonteTexto);
-      if (lotesSuperbid.some(item => !item.fipe && item.ano > 0)) {
-        preencherFipeSuperbid(lotesSuperbid);
-      }
+      const lista = Array.isArray(dados) ? dados : (dados.lotes || []);
+      lotes = lista.map(l => {
+        const origem = detectarOrigem(l);
+        return { ...l, origem, nota: calcularNota(l, origem) };
+      }).sort((a, b) => b.nota - a.nota);
+      localStorage.setItem("moto_leilao_dados", JSON.stringify(lotes));
+      document.getElementById("status-carga").textContent = `${lotes.length} lotes carregados (${fonteTexto})`;
+      renderizar();
     }
 
     async function carregarAutomatico() {
@@ -579,15 +251,15 @@
       status.textContent = "Carregando lotes.json do repositório...";
       try {
         const resp = await fetch("./lotes.json?t=" + Date.now());
-        if (!resp.ok) throw new Error("Erro HTTP");
-        processarDados(await resp.json(), "sincronizado com GitHub");
+        if (!resp.ok) throw new Error("Arquivo não encontrado");
+        const dados = await resp.json();
+        processarDados(dados, "sincronizado com GitHub");
       } catch (e) {
         const cache = localStorage.getItem("moto_leilao_dados");
         if (cache) {
-          lotesBase = JSON.parse(cache);
-          consolidarLotes("dados salvos no navegador");
-        } else if (lotesSuperbid.length) {
-          consolidarLotes("apenas Superbid importada");
+          lotes = JSON.parse(cache);
+          status.textContent = `Usando dados salvos no navegador (${lotes.length} lotes)`;
+          renderizar();
         } else {
           status.textContent = "Nenhum lotes.json encontrado ainda.";
         }
@@ -599,33 +271,31 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
-        try { processarDados(JSON.parse(e.target.result), "arquivo manual"); }
-        catch { alert("Arquivo JSON inválido."); }
+        try {
+          processarDados(JSON.parse(e.target.result), "arquivo manual");
+        } catch {
+          alert("Arquivo JSON inválido.");
+        }
       };
       reader.readAsText(file);
     }
 
     function renderizar() {
-      const leilaoFiltro = document.getElementById("filtro-leilao").value.toLowerCase();
-      const estadoFiltro = document.getElementById("filtro-estado").value;
-      const modeloFiltro = document.getElementById("filtro-modelo").value;
-      const dataFiltro = document.getElementById("filtro-data").value;
       const texto = document.getElementById("busca").value.toLowerCase();
       const soFin = document.getElementById("so-financiamento").checked;
       const soHist = document.getElementById("so-historico").checked;
       const soSeg = document.getElementById("so-seguro").checked;
 
       const filtrados = lotes.filter(l => {
-        const m = marcacoes[chaveLote(l)] || {};
-        if (leilaoFiltro && (l.leiloeiro || "").trim().toLowerCase() !== leilaoFiltro) return false;
-        if (estadoFiltro && l.estado !== estadoFiltro) return false;
-        if (modeloFiltro && (l.titulo || "").trim() !== modeloFiltro) return false;
-        if (dataFiltro && l.data_leilao !== dataFiltro) return false;
-        if (soFin && l.origem === "sinistro") return false;
-        if (soFin && l.leiloeiro === "Copart" && l.origem !== "financiamento") return false;
+        const ch = chaveLote(l);
+        const m = marcacoes[ch] || {};
+        if (soFin && l.origem !== "financiamento") return false;
         if (soHist && !m.historico) return false;
         if (soSeg && !m.seguro) return false;
-        if (texto && !`${l.titulo} ${l.local} ${l.comitente} ${l.descricao} ${l.leiloeiro} ${l.lote}`.toLowerCase().includes(texto)) return false;
+        if (texto) {
+          const alvo = `${l.titulo} ${l.local} ${l.comitente} ${l.descricao} ${l.leiloeiro} ${l.lote}`.toLowerCase();
+          if (!alvo.includes(texto)) return false;
+        }
         return true;
       });
 
@@ -640,7 +310,34 @@
       grid.innerHTML = filtrados.map(l => {
         const ch = chaveLote(l);
         const m = marcacoes[ch] || {};
-        const descFipe = (l.fipe > 0 && l.lance > 0 && l.lance < l.fipe) ? ` (-${Math.round(((l.fipe - l.lance) / l.fipe) * 100)}%)` : "";
+        const descFipe = (l.fipe > 0 && l.lance > 0 && l.lance < l.fipe)
+          ? ` (-${Math.round(((l.fipe - l.lance) / l.fipe) * 100)}%)`
+          : "";
+        const fotos = obterFotosLote(l);
+        const idxAtiva = Math.max(0, Math.min(fotoAtivaPorChave[ch] || 0, Math.max(0, fotos.length - 1)));
+        const fotoAtual = fotos[idxAtiva] || "";
+        const tituloExibicao = `${l.titulo || "Moto sem título"} (${l.ano || "—"})`;
+        const fotosEncoded = encodeURIComponent(JSON.stringify(fotos));
+        const legendaEncoded = encodeURIComponent(`${tituloExibicao} • ${l.leiloeiro} Lote ${l.lote}`);
+
+        const galeriaHtml = fotoAtual ? `
+          <div class="galeria">
+            <div class="foto-principal-wrap" onclick="abrirModal(JSON.parse(decodeURIComponent('${fotosEncoded}')), ${idxAtiva}, decodeURIComponent('${legendaEncoded}'))">
+              <img class="foto-principal" src="${fotoAtual}" alt="${tituloExibicao}" loading="lazy" onerror="this.closest('.galeria').style.display='none'" />
+              ${fotos.length > 1 ? `<span class="foto-contador">${idxAtiva + 1}/${fotos.length}</span>` : ""}
+            </div>
+            ${fotos.length > 1 ? `
+              <div class="miniaturas">
+                ${fotos.map((f, i) => `
+                  <button type="button" class="miniatura-btn ${i === idxAtiva ? "ativa" : ""}" onclick="selecionarFoto('${ch}', ${i})" title="Foto ${i + 1}">
+                    <img src="${f}" alt="Miniatura ${i + 1}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+                  </button>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+        ` : "";
+
         return `
           <div class="card">
             <div>
@@ -648,11 +345,11 @@
                 <span class="badge ${l.origem}">${l.origem}</span>
                 <span class="nota">Nota ${l.nota}</span>
               </div>
-              <div class="titulo">${l.titulo || "Moto sem título"} (${l.ano || "—"})</div>
+              <div class="titulo">${tituloExibicao}</div>
+              ${galeriaHtml}
               <div class="meta">
                 <strong>${l.leiloeiro}</strong> • Lote ${l.lote}<br>
-                Pátio: <strong>${l.local || "—"}</strong> • Data: ${formatarDataBR(l.data_leilao) || "—"}<br>
-                Encerra em: <strong>${formatarEncerraEm(l)}</strong><br>
+                Pátio: <strong>${l.local || "—"}</strong> • Data: ${l.data_leilao || "—"}<br>
                 KM: ${l.km ? l.km.toLocaleString("pt-BR") + " km" : "Não informado"}<br>
                 Comitente: ${l.comitente || "Não informado"}
               </div>
@@ -667,10 +364,11 @@
                 <label><input type="checkbox" ${m.historico ? "checked" : ""} onchange="alternarMarcacao('${ch}', 'historico')" /> Histórico conferido (sem leilão/sinistro)</label>
                 <label><input type="checkbox" ${m.seguro ? "checked" : ""} onchange="alternarMarcacao('${ch}', 'seguro')" /> Seguro aceito na cotação</label>
               </div>
-              <a class="btn-lote" href="${gerarLinkLote(l)}" target="_blank">Abrir lote no leiloeiro ↗</a>
+              <a class="btn-lote" href="${l.url}" target="_blank">Abrir lote no leiloeiro ↗</a>
               ${l.doc_url ? `<a class="btn-doc" href="${l.doc_url}" target="_blank" rel="noopener noreferrer">Baixar documento${l.doc_nome ? ` (${l.doc_nome})` : " (PDF)"}</a>` : ""}
             </div>
-          </div>`;
+          </div>
+        `;
       }).join("");
     }
 
