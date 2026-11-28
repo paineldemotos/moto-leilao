@@ -489,9 +489,7 @@ def adaptador_superbid(max_paginas=15, page_size=30):
     return lotes
 
 
-# Copart: motos de 2016 a 2027 com condição FINANCIAMENTO. Uma busca por pátio
-# (o número do pátio é o #PhysicalYardNo da URL do site) e uma busca em todos
-# os pátios do Brasil (número None). Parâmetros de rastreio removidos.
+# Copart: motos de 2016 a 2027 nas condições FINANCIAMENTO, FROTA e USO NORMAL.
 PATIOS_COPART = {
     "EMBÚ DAS ARTES - SP": 2,
     "ITAQUAQUECETUBA - SP": 46,
@@ -511,13 +509,18 @@ JS_BUSCA = """async ([url, corpo]) => {
 def url_copart(nome, numero):
     from urllib.parse import quote
     patio = f",%22%23PhysicalYardNo:{numero}%22" if numero is not None else ""
+    condicoes = (
+        "%22(condicao:%5C%22FINANCIAMENTO%5C%22%20OR%20"
+        "condicao:%5C%22FROTA%5C%22%20OR%20"
+        "condicao:%5C%22USO%20NORMAL%5C%22)%22"
+    )
     return (
         "https://www.copart.com.br/vehicleFinderSearch/?searchStr="
         "%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,"
-        "%22condicao:%5C%22FINANCIAMENTO%5C%22%22"
+        + condicoes
         + patio +
         "%5D,%22sortByZip%22:false,%22buyerEnteredZip%22:null,%22milesAway%22:null%7D%20"
-        "&displayStr=Motos,%5B2016%20TO%202027%5D,FINANCIAMENTO," + quote(nome)
+        "&displayStr=Motos,%5B2016%20TO%202027%5D," + quote(nome)
     )
 
 
@@ -714,7 +717,9 @@ def converter_lote_copart(c, detalhes=None, visita=None):
     ad=data do leilão."""
     ano = str(c.get("lcy") or "")
     num = str(c.get("lotNumberStr") or "")
+    det = detalhes if isinstance(detalhes, dict) else {}
     vis = visita if isinstance(visita, dict) else {}
+    condicao_raw = (_primeiro_campo(det, ["lt", "lossType"]) or str(c.get("lossType") or "")).upper()
     doc_url, doc_nome = _documento_copart(c, detalhes, vis.get("doc_url") or "")
     foto_url, fotos = _fotos_copart(c, detalhes, vis.get("fotos") or [])
     return {
@@ -726,6 +731,7 @@ def converter_lote_copart(c, detalhes=None, visita=None):
         "lance": float(c.get("hb") or 0),
         "fipe": float(c.get("la") or 0),
         "comitente": c.get("sellerName") or "",
+        "condicao": condicao_raw,
         "descricao": _montar_descricao_copart(c, detalhes),
         "local": c.get("yn") or c.get("syn") or "",
         "data_leilao": (c.get("ad") or "")[:10],
