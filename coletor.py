@@ -500,27 +500,79 @@ def _primeiro_campo(dicionario, chaves):
     return ""
 
 
-def _documento_copart(c, detalhes=None):
+def _documento_copart(c, detalhes=None, doc_condicoes_url=""):
+    if doc_condicoes_url:
+        return doc_condicoes_url, "CondicoesEspecificas.pdf"
     for fonte in (detalhes, c):
         if not isinstance(fonte, dict):
             continue
         url_doc = _primeiro_campo(
             fonte,
             [
-                "trl",
-                "tnc",
-                "termsUrl",
-                "termsAndConditionsUrl",
-                "specialConditionsUrl",
-                "docUrl",
-                "documentUrl",
+                "condicoesEspecificasUrl",
+                "specificConditionsUrl",
+                "condicoesUrl",
             ],
         )
         if url_doc:
             if url_doc.startswith("/"):
                 url_doc = "https://www.copart.com.br" + url_doc
-            return url_doc, "Condições Específicas.pdf"
+            return url_doc, "CondicoesEspecificas.pdf"
     return "", ""
+
+
+def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes):
+    if not num_lote:
+        return ""
+    if num_lote in cache_condicoes:
+        return cache_condicoes[num_lote]
+    url_doc = ""
+    try:
+        resp = requests.get(
+            f"https://www.copart.com.br/lot/{num_lote}",
+            headers=HEADERS_SUPERBID,
+            timeout=25,
+        )
+        if resp.ok and resp.text:
+            m_url = re.search(
+                r"https?://erp\.copart\.com\.br/DocsSite/CondicoesEspecificas\.aspx\?[^\s\"'<>]+",
+                resp.text,
+                re.IGNORECASE,
+            )
+            if m_url:
+                url_doc = m_url.group(0).replace("&amp;", "&").strip()
+            else:
+                soup = BeautifulSoup(resp.text, "html.parser")
+                for a in soup.select("a[href]"):
+                    href = (a.get("href") or "").strip()
+                    txt = _normalizar_sem_acento(a.get_text(" ", strip=True))
+                    if "condicoesespecificas" in _normalizar_sem_acento(href) or "condicoes especificas" in txt:
+                        if href.startswith("/"):
+                            href = "https://www.copart.com.br" + href
+                        url_doc = href.replace("&amp;", "&").strip()
+                        break
+    except Exception:
+        url_doc = ""
+
+    if not url_doc and pg is not None:
+        try:
+            encontrado = pg.evaluate(
+                """async (lote) => {
+                    const r = await fetch(`/lot/${lote}`);
+                    if (!r.ok) return "";
+                    const html = await r.text();
+                    const m = html.match(/https?:\\/\\/erp\\.copart\\.com\\.br\\/DocsSite\\/CondicoesEspecificas\\.aspx\\?[^"'\\s<>]+/i);
+                    return m ? m[0].replace(/&amp;/g, "&") : "";
+                }""",
+                num_lote,
+            )
+            if isinstance(encontrado, str) and encontrado.strip():
+                url_doc = encontrado.strip()
+        except Exception:
+            pass
+
+    cache_condicoes[num_lote] = url_doc
+    return url_doc
 
 
 def _montar_descricao_copart(c, detalhes=None):
@@ -561,14 +613,14 @@ def _montar_descricao_copart(c, detalhes=None):
     return " ".join(partes).strip()
 
 
-def converter_lote_copart(c, detalhes=None):
+def converter_lote_copart(c, detalhes=None, doc_condicoes_url=""):
     """Converte um lote da Copart para o formato do painel.
     Campos da Copart: mkn=marca, lm=modelo, lcy=ano, hb=maior lance,
     la=valor de referência, lossType=condição, sellerName=vendedor, yn=pátio,
     ad=data do leilão."""
     ano = str(c.get("lcy") or "")
     num = str(c.get("lotNumberStr") or "")
-    doc_url, doc_nome = _documento_copart(c, detalhes)
+    doc_url, doc_nome = _documento_copart(c, detalhes, doc_condicoes_url)
     return {
         "leiloeiro": "Copart",
         "lote": num,
@@ -621,6 +673,7 @@ def adaptador_copart(max_paginas=5):
 
     respostas, pedidos, lotes, vistos = [], [], [], set()
     cache_detalhes = {}
+    cache_condicoes = {}
     with sync_playwright() as p:
         nav = p.chromium.launch(headless=True)
         pg = nav.new_page(user_agent=HEADERS["User-Agent"])
@@ -676,8 +729,10 @@ def adaptador_copart(max_paginas=5):
                 if not chave or chave in vistos:
                     continue
                 vistos.add(chave)
-                detalhes = _buscar_detalhes_copart(pg, str(chave), cache_detalhes)
-                lotes.append(converter_lote_copart(c, detalhes))
+                num_str = str(chave)
+                detalhes = _buscar_detalhes_copart(pg, num_str, cache_detalhes)
+                doc_condicoes = _buscar_condicoes_especificas_copart(pg, num_str, cache_condicoes)
+                lotes.append(converter_lote_copart(c, detalhes, doc_condicoes))
                 time.sleep(0.25)
             print(f"[copart] {nome}: {len(conteudo)} lotes lidos de {total}")
         nav.close()
