@@ -526,35 +526,9 @@ def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes):
         return ""
     if num_lote in cache_condicoes:
         return cache_condicoes[num_lote]
-    url_doc = ""
-    try:
-        resp = requests.get(
-            f"https://www.copart.com.br/lot/{num_lote}",
-            headers=HEADERS_SUPERBID,
-            timeout=25,
-        )
-        if resp.ok and resp.text:
-            m_url = re.search(
-                r"https?://erp\.copart\.com\.br/DocsSite/CondicoesEspecificas\.aspx\?[^\s\"'<>]+",
-                resp.text,
-                re.IGNORECASE,
-            )
-            if m_url:
-                url_doc = m_url.group(0).replace("&amp;", "&").strip()
-            else:
-                soup = BeautifulSoup(resp.text, "html.parser")
-                for a in soup.select("a[href]"):
-                    href = (a.get("href") or "").strip()
-                    txt = _normalizar_sem_acento(a.get_text(" ", strip=True))
-                    if "condicoesespecificas" in _normalizar_sem_acento(href) or "condicoes especificas" in txt:
-                        if href.startswith("/"):
-                            href = "https://www.copart.com.br" + href
-                        url_doc = href.replace("&amp;", "&").strip()
-                        break
-    except Exception:
-        url_doc = ""
 
-    if not url_doc and pg is not None:
+    url_doc = ""
+    if pg is not None:
         try:
             encontrado = pg.evaluate(
                 """async (lote) => {
@@ -562,14 +536,55 @@ def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes):
                     if (!r.ok) return "";
                     const html = await r.text();
                     const m = html.match(/https?:\\/\\/erp\\.copart\\.com\\.br\\/DocsSite\\/CondicoesEspecificas\\.aspx\\?[^"'\\s<>]+/i);
-                    return m ? m[0].replace(/&amp;/g, "&") : "";
+                    if (m) return m[0].replace(/&amp;/g, "&");
+                    const doc = new DOMParser().parseFromString(html, "text/html");
+                    const links = [...doc.querySelectorAll("a[href], a[ng-href]")];
+                    for (const a of links) {
+                        const href = (a.getAttribute("href") || a.getAttribute("ng-href") || "").trim();
+                        const txt = (a.textContent || "").toLowerCase();
+                        if (href.toLowerCase().includes("condicoesespecificas") || txt.includes("condições específicas") || txt.includes("condicoes especificas")) {
+                            return href.replace(/&amp;/g, "&");
+                        }
+                    }
+                    return "";
                 }""",
                 num_lote,
             )
             if isinstance(encontrado, str) and encontrado.strip():
                 url_doc = encontrado.strip()
         except Exception:
-            pass
+            url_doc = ""
+
+    if not url_doc:
+        try:
+            resp = requests.get(
+                f"https://www.copart.com.br/lot/{num_lote}",
+                headers=HEADERS_SUPERBID,
+                timeout=25,
+            )
+            if resp.ok and resp.text:
+                m_url = re.search(
+                    r"https?://erp\.copart\.com\.br/DocsSite/CondicoesEspecificas\.aspx\?[^\s\"'<>]+",
+                    resp.text,
+                    re.IGNORECASE,
+                )
+                if m_url:
+                    url_doc = m_url.group(0).replace("&amp;", "&").strip()
+                else:
+                    soup = BeautifulSoup(resp.text, "html.parser")
+                    for a in soup.select("a[href]"):
+                        href = (a.get("href") or "").strip()
+                        txt = _normalizar_sem_acento(a.get_text(" ", strip=True))
+                        if "condicoesespecificas" in _normalizar_sem_acento(href) or "condicoes especificas" in txt:
+                            if href.startswith("/"):
+                                href = "https://www.copart.com.br" + href
+                            url_doc = href.replace("&amp;", "&").strip()
+                            break
+        except Exception:
+            url_doc = ""
+
+    if url_doc and url_doc.startswith("/"):
+        url_doc = "https://www.copart.com.br" + url_doc
 
     cache_condicoes[num_lote] = url_doc
     return url_doc
