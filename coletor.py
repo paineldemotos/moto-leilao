@@ -244,6 +244,10 @@ def _documento_superbid(offer):
     for item in attachments:
         if not isinstance(item, dict):
             continue
+        tipo = str(item.get("type") or "").lower()
+        mime = str(item.get("contentType") or "").lower()
+        if tipo == "photo" or mime.startswith("image/"):
+            continue
         link = str(item.get("link") or "").strip()
         if not link:
             continue
@@ -254,6 +258,32 @@ def _documento_superbid(offer):
         ).strip()
         return link, nome
     return "", ""
+
+
+def _fotos_superbid(offer):
+    fotos = []
+    vistos = set()
+
+    def add_url(u):
+        s = str(u or "").strip()
+        if not s or not s.startswith(("http://", "https://")):
+            return
+        if s not in vistos:
+            vistos.add(s)
+            fotos.append(s)
+
+    product = offer.get("product") or {}
+    attachments = product.get("attachments") or []
+    for item in attachments:
+        if not isinstance(item, dict):
+            continue
+        tipo = str(item.get("type") or "").lower()
+        mime = str(item.get("contentType") or "").lower()
+        if tipo == "photo" or mime.startswith("image/"):
+            add_url(item.get("link") or item.get("thumbnailUrl"))
+
+    add_url(offer.get("thumbnailUrl") or product.get("thumbnailUrl"))
+    return (fotos[0] if fotos else ""), fotos[:12]
 
 
 def _slug_superbid(titulo):
@@ -427,6 +457,7 @@ def adaptador_superbid(max_paginas=15, page_size=30):
             seller_name = ((o.get("seller") or {}).get("name") or auction_desc).strip()
             observacoes_final = _observacoes_superbid(desc_limpa)
             doc_url, doc_nome = _documento_superbid(o)
+            foto_url, fotos = _fotos_superbid(o)
 
             lotes.append({
                 "leiloeiro": "Superbid",
@@ -445,6 +476,8 @@ def adaptador_superbid(max_paginas=15, page_size=30):
                 "url": f"https://www.superbid.net/oferta/{_slug_superbid(titulo)}-{offer_id}",
                 "doc_url": doc_url,
                 "doc_nome": doc_nome,
+                "foto_url": foto_url,
+                "fotos": fotos,
             })
 
         total = int(payload.get("total") or 0)
@@ -521,13 +554,57 @@ def _documento_copart(c, detalhes=None, doc_condicoes_url=""):
     return "", ""
 
 
-def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes):
-    if not num_lote:
-        return ""
-    if num_lote in cache_condicoes:
-        return cache_condicoes[num_lote]
+def _fotos_copart(c, detalhes=None, fotos_pagina=None):
+    fotos = []
+    vistos = set()
 
-    url_doc = ""
+    def add_url(u):
+        s = str(u or "").strip()
+        if not s:
+            return
+        if s.startswith("//"):
+            s = "https:" + s
+        elif s.startswith("/"):
+            s = "https://www.copart.com.br" + s
+        if not s.startswith(("http://", "https://")):
+            return
+        low = s.lower()
+        if any(x in low for x in ("logo", "icon", "sprite", "avatar", "banner", "acharpecas", "copartselect")):
+            return
+        if s not in vistos:
+            vistos.add(s)
+            fotos.append(s)
+
+    for fonte in (detalhes, c):
+        if not isinstance(fonte, dict):
+            continue
+        for chave in ("images", "lotImages", "photoUrls", "imageUrls", "photos"):
+            arr = fonte.get(chave)
+            if isinstance(arr, list):
+                for item in arr:
+                    if isinstance(item, str):
+                        add_url(item)
+                    elif isinstance(item, dict):
+                        add_url(item.get("url") or item.get("src") or item.get("link") or item.get("fullUrl"))
+        for chave in ("tims", "tmic", "imageUrl", "thumbnailUrl", "fullImage"):
+            add_url(fonte.get(chave))
+
+    if isinstance(fotos_pagina, list):
+        for item in fotos_pagina:
+            add_url(item)
+
+    return (fotos[0] if fotos else ""), fotos[:12]
+
+
+def _visitar_lote_copart(pg, num_lote, cache_visitas):
+    """Visita a página do lote uma única vez para extrair Condições Específicas
+    e as fotos da moto renderizadas na galeria."""
+    if not num_lote:
+        return {"doc_url": "", "fotos": []}
+    if num_lote in cache_visitas:
+        return cache_visitas[num_lote]
+
+    resultado = {"doc_url": "", "fotos": []}
     if pg is not None:
         try:
             pg.goto(
@@ -536,38 +613,60 @@ def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes):
                 timeout=45000,
             )
             pg.wait_for_timeout(4500)
-            encontrado = pg.evaluate(
+            dados = pg.evaluate(
                 """() => {
+                    let docUrl = "";
                     const container = document.querySelector('[data-uname="specificConditionsvalue"]');
                     if (container) {
                         const a = container.querySelector("a[href], a[ng-href]");
                         if (a) {
-                            const h = (a.getAttribute("href") || a.getAttribute("ng-href") || a.href || "").trim();
-                            if (h) return h.replace(/&amp;/g, "&");
+                            docUrl = (a.getAttribute("href") || a.getAttribute("ng-href") || a.href || "").trim();
                         }
                     }
-                    const links = [...document.querySelectorAll("a[href], a[ng-href]")];
-                    for (const a of links) {
-                        const href = (a.getAttribute("href") || a.getAttribute("ng-href") || a.href || "").trim();
-                        const txt = (a.textContent || "").toLowerCase();
-                        if (href.toLowerCase().includes("condicoesespecificas") || txt.includes("condições específicas") || txt.includes("condicoes especificas")) {
-                            return href.replace(/&amp;/g, "&");
+                    if (!docUrl) {
+                        const links = [...document.querySelectorAll("a[href], a[ng-href]")];
+                        for (const a of links) {
+                            const href = (a.getAttribute("href") || a.getAttribute("ng-href") || a.href || "").trim();
+                            const txt = (a.textContent || "").toLowerCase();
+                            if (href.toLowerCase().includes("condicoesespecificas") || txt.includes("condições específicas") || txt.includes("condicoes especificas")) {
+                                docUrl = href;
+                                break;
+                            }
                         }
                     }
-                    const m = document.documentElement.innerHTML.match(/https?:\\/\\/erp\\.copart\\.com\\.br\\/DocsSite\\/CondicoesEspecificas\\.aspx\\?[^"'\\s<>]+/i);
-                    return m ? m[0].replace(/&amp;/g, "&") : "";
+                    if (!docUrl) {
+                        const m = document.documentElement.innerHTML.match(/https?:\\/\\/erp\\.copart\\.com\\.br\\/DocsSite\\/CondicoesEspecificas\\.aspx\\?[^"'\\s<>]+/i);
+                        if (m) docUrl = m[0];
+                    }
+                    docUrl = (docUrl || "").replace(/&amp;/g, "&").trim();
+
+                    const imgs = [...document.querySelectorAll("img")];
+                    const fotosSet = new Set();
+                    for (const img of imgs) {
+                        const rect = img.getBoundingClientRect();
+                        const src = (img.currentSrc || img.getAttribute("data-src") || img.getAttribute("src") || "").trim();
+                        if (!src || src.startsWith("data:")) continue;
+                        const low = src.toLowerCase();
+                        if (low.includes("logo") || low.includes("icon") || low.includes("sprite") || low.includes("acharpecas") || low.includes("copartselect")) continue;
+                        if ((rect.width >= 60 && rect.height >= 45) || /copart|photo|lot|vehicle|image|img/i.test(low)) {
+                            fotosSet.add(src);
+                        }
+                    }
+                    return { docUrl, fotos: [...fotosSet].slice(0, 12) };
                 }"""
             )
-            if isinstance(encontrado, str) and encontrado.strip():
-                url_doc = encontrado.strip()
+            if isinstance(dados, dict):
+                doc_u = str(dados.get("docUrl") or "").strip()
+                if doc_u.startswith("/"):
+                    doc_u = "https://www.copart.com.br" + doc_u
+                resultado["doc_url"] = doc_u
+                if isinstance(dados.get("fotos"), list):
+                    resultado["fotos"] = dados["fotos"]
         except Exception:
-            url_doc = ""
+            pass
 
-    if url_doc and url_doc.startswith("/"):
-        url_doc = "https://www.copart.com.br" + url_doc
-
-    cache_condicoes[num_lote] = url_doc
-    return url_doc
+    cache_visitas[num_lote] = resultado
+    return resultado
 
 
 def _montar_descricao_copart(c, detalhes=None):
@@ -608,14 +707,16 @@ def _montar_descricao_copart(c, detalhes=None):
     return " ".join(partes).strip()
 
 
-def converter_lote_copart(c, detalhes=None, doc_condicoes_url=""):
+def converter_lote_copart(c, detalhes=None, visita=None):
     """Converte um lote da Copart para o formato do painel.
     Campos da Copart: mkn=marca, lm=modelo, lcy=ano, hb=maior lance,
     la=valor de referência, lossType=condição, sellerName=vendedor, yn=pátio,
     ad=data do leilão."""
     ano = str(c.get("lcy") or "")
     num = str(c.get("lotNumberStr") or "")
-    doc_url, doc_nome = _documento_copart(c, detalhes, doc_condicoes_url)
+    vis = visita if isinstance(visita, dict) else {}
+    doc_url, doc_nome = _documento_copart(c, detalhes, vis.get("doc_url") or "")
+    foto_url, fotos = _fotos_copart(c, detalhes, vis.get("fotos") or [])
     return {
         "leiloeiro": "Copart",
         "lote": num,
@@ -631,6 +732,8 @@ def converter_lote_copart(c, detalhes=None, doc_condicoes_url=""):
         "url": "https://www.copart.com.br/lot/" + num,
         "doc_url": doc_url,
         "doc_nome": doc_nome,
+        "foto_url": foto_url,
+        "fotos": fotos,
     }
 
 
@@ -668,7 +771,7 @@ def adaptador_copart(max_paginas=5):
 
     respostas, pedidos, lotes, vistos = [], [], [], set()
     cache_detalhes = {}
-    cache_condicoes = {}
+    cache_visitas = {}
     with sync_playwright() as p:
         nav = p.chromium.launch(headless=True)
         pg = nav.new_page(user_agent=HEADERS["User-Agent"])
@@ -726,8 +829,8 @@ def adaptador_copart(max_paginas=5):
                 vistos.add(chave)
                 num_str = str(chave)
                 detalhes = _buscar_detalhes_copart(pg, num_str, cache_detalhes)
-                doc_condicoes = _buscar_condicoes_especificas_copart(pg, num_str, cache_condicoes)
-                lotes.append(converter_lote_copart(c, detalhes, doc_condicoes))
+                visita = _visitar_lote_copart(pg, num_str, cache_visitas)
+                lotes.append(converter_lote_copart(c, detalhes, visita))
                 time.sleep(0.25)
             print(f"[copart] {nome}: {len(conteudo)} lotes lidos de {total}")
         nav.close()
