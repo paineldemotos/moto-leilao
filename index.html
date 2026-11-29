@@ -31,10 +31,6 @@
     button:hover, .file-btn:hover, .nav-btn:hover { border-color: var(--accent); }
     button.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
 
-    .fontes { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 0.85rem; }
-    .fontes a { color: var(--accent); text-decoration: none; background: rgba(56, 189, 248, 0.1); padding: 4px 10px; border-radius: 4px; }
-    .fontes a:hover { text-decoration: underline; }
-
     .layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
     .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; position: sticky; top: 16px; }
     .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
@@ -49,6 +45,14 @@
     }
     .filtros-check { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px; font-size: 0.85rem; }
     .filtros-check label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+    .fontes-sidebar { display: flex; flex-direction: column; gap: 7px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; font-size: 0.82rem; }
+    .fontes-sidebar strong { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+    .fontes-sidebar a {
+      color: var(--accent); text-decoration: none; background: rgba(56, 189, 248, 0.1);
+      padding: 6px 10px; border-radius: 5px; display: block;
+    }
+    .fontes-sidebar a:hover { background: rgba(56, 189, 248, 0.2); text-decoration: underline; }
 
     .stats { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
@@ -121,13 +125,6 @@
       </div>
     </header>
 
-    <div class="fontes">
-      <strong>Buscas diretas:</strong>
-      <a href="https://www.superbid.net/categorias/carros-motos/motos/motocicletas/sao-paulo-sp?searchType=opened&pageNumber=1&pageSize=30&orderBy=score:desc" target="_blank">Superbid (Motos SP)</a>
-      <a href="https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22%23PhysicalYardNo:2%22%5D%7D" target="_blank">Copart Embu (Financiamento)</a>
-      <a href="https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22%23PhysicalYardNo:46%22%5D%7D" target="_blank">Copart Itaquaquecetuba (Financiamento)</a>
-    </div>
-
     <div class="layout">
       <aside class="sidebar">
         <div class="sidebar-header">
@@ -173,6 +170,12 @@
           <div class="filtros-check">
             <label><input type="checkbox" id="so-historico" onchange="renderizar()" /> Histórico conferido</label>
             <label><input type="checkbox" id="so-seguro" onchange="renderizar()" /> Seguro aceito</label>
+          </div>
+          <div class="fontes-sidebar">
+            <strong>Buscas diretas:</strong>
+            <a href="https://www.superbid.net/categorias/carros-motos/motos/motocicletas/sao-paulo-sp?searchType=opened&pageNumber=1&pageSize=30&orderBy=score:desc" target="_blank">Superbid (Motos SP)</a>
+            <a href="https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22%23PhysicalYardNo:2%22%5D%7D" target="_blank">Copart Embu (Financiamento)</a>
+            <a href="https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22%23PhysicalYardNo:46%22%5D%7D" target="_blank">Copart Itaquaquecetuba (Financiamento)</a>
           </div>
         </div>
       </aside>
