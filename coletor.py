@@ -1,53 +1,43 @@
 """
 Coletor de lotes de motos de leilão -> gera lotes.json para o painel.
 
+Fontes integradas:
+    - Superbid Exchange (API JSON de ofertas de motocicletas)
+    - Copart Brasil (Playwright: FINANCIAMENTO, FROTA e USO NORMAL)
+    - Sodré Santoro (API JSON /api/search-lots filtrando motos não-sucata)
+
 Uso:
-    pip install requests beautifulsoup4
+    pip install requests beautifulsoup4 playwright
+    playwright install chromium
     python coletor.py
-
-Cada leiloeiro tem um "adaptador": uma função que devolve uma lista de lotes
-no formato abaixo. Os seletores CSS mudam de site para site, então ajuste
-cada adaptador depois de inspecionar a página do leiloeiro.
-
-Antes de coletar: leia os termos de uso e o robots.txt de cada site, mantenha
-um intervalo entre requisições e prefira APIs/feeds quando existirem.
-
-Formato de cada lote:
-    leiloeiro, lote, titulo, ano, km, lance, fipe, comitente,
-    descricao, local, data_leilao, url
 """
 import json
 import re
 import time
 import unicodedata
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 import requests
 from bs4 import BeautifulSoup
 
-HEADERS = {"User-Agent": "MotoLeilaoBot/0.1 (uso pessoal)"}
-HEADERS_SUPERBID = {
+HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/124.0.0.0 Safari/537.36"
-    ),
-    "Accept": "application/json, text/plain, */*",
+    )
 }
-PAUSA = 3  # segundos entre requisições
+HEADERS_JSON = {
+    **HEADERS,
+    "Accept": "application/json, text/plain, */*",
+    "Content-Type": "application/json",
+}
+PAUSA = 2.0  # segundos entre requisições
 
-URL_SUPERBID_API = "https://offer-query.superbid.net/seo/offers/"
-URL_FIPE_MOTOS = "https://parallelum.com.br/fipe/api/v1/motos"
-LANCE_MINIMO_SUPERBID = 300.0
-MAX_CONSULTAS_FIPE = 90
-BLOQUEIO_SUPERBID_RE = re.compile(
-    r"\b(sucata|inserv[ií]vel|pe[cç]a|pe[cç]as|kit\b|quadriciclo|vestu[aá]rio|[oó]rg[aã]o|suporte|carenagem)\b",
-    re.IGNORECASE,
-)
 ESTADOS_BR = (
     "AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO"
 )
-NOMES_ESTADO_PARA_UF = {
+UF_POR_ESTADO_NOME = {
     "acre": "AC",
     "alagoas": "AL",
     "amapa": "AP",
@@ -73,69 +63,54 @@ NOMES_ESTADO_PARA_UF = {
     "roraima": "RR",
     "santa catarina": "SC",
     "sao paulo": "SP",
+    "sergipe": "SE",
     "tocantins": "TO",
 }
-CIDADE_SEM_UF_PARA_UF = {
+CIDADES_UF_CONHECIDAS = {
     "macapa": "AP",
-    "belo horizonte": "MG",
-    "curitiba": "PR",
-    "maringa": "PR",
+    "embu das artes": "SP",
+    "embú das artes": "SP",
+    "itaquaquecetuba": "SP",
+    "guarulhos": "SP",
+    "caieiras": "SP",
+    "osasco": "SP",
+    "barueri": "SP",
     "sao paulo": "SP",
-    "rio de janeiro": "RJ",
+    "campinas": "SP",
+    "ribeirao preto": "SP",
+    "sorocaba": "SP",
+    "sao jose dos campos": "SP",
+    "curitiba": "PR",
+    "belo horizonte": "MG",
+    "betim": "MG",
+    "contagem": "MG",
+    "goiania": "GO",
+    "porto alegre": "RS",
+    "canoas": "RS",
     "fortaleza": "CE",
     "recife": "PE",
-    "goiania": "GO",
-    "campo grande": "MS",
-    "florianopolis": "SC",
     "salvador": "BA",
-    "manaus": "AM",
-    "belem": "PA",
-    "porto alegre": "RS",
-    "brasilia": "DF",
-    "vitoria": "ES",
-    "cuiaba": "MT",
-    "joao pessoa": "PB",
-    "teresina": "PI",
-    "natal": "RN",
-    "aracaju": "SE",
-    "maceio": "AL",
-    "sao luis": "MA",
-    "porto velho": "RO",
-    "boa vista": "RR",
-    "palmas": "TO",
-    "rio branco": "AC",
 }
-TERMOS_ENDERECO_RE = re.compile(
-    r"\b(bairro|rua|av|avenida|rodovia|estrada|alameda|travessa|lote|ano|placa|chassi|final|centro|visita[cç][aã]o)\b",
-    re.IGNORECASE,
-)
-MARCAS_CONHECIDAS = (
-    "HONDA",
-    "YAMAHA",
-    "SUZUKI",
-    "KAWASAKI",
-    "BMW",
-    "TRIUMPH",
-    "DAFRA",
-    "HAOJUE",
-    "SHINERAY",
-    "AVELLOZ",
-    "ROYAL ENFIELD",
-    "DUCATI",
-    "HARLEY-DAVIDSON",
-    "KASINSKI",
-    "SUNDOWN",
-    "BULL",
-    "TRAXX",
-)
+
+
+def _sem_acentos(texto):
+    norm = unicodedata.normalize("NFKD", texto or "")
+    return "".join(ch for ch in norm if not unicodedata.combining(ch))
 
 
 def num(texto):
     """'R$ 12.500,00' -> 12500.0"""
-    if not texto:
-        return 0
-    limpo = re.sub(r"[^\d,]", "", texto).replace(",", ".")
-    return float(limpo) if limpo else 0
+    if texto is None:
+        return 0.0
+    if isinstance(texto, (int, float)):
+        return float(texto)
+    s = str(texto).strip()
+    if not s:
+        return 0.0
+    if re.fullmatch(r"-?\d+(\.\d+)?", s):
+        return float(s)
+    limpo = re.sub(r"[^\d,]", "", s).replace(",", ".")
+    return float(limpo) if limpo else 0.0
 
 
 def baixar(url):
@@ -145,15 +120,13 @@ def baixar(url):
     return BeautifulSoup(r.text, "html.parser")
 
 
-# ---------------------------------------------------------------- adaptadores
-DIAG = []              # diagnóstico de cada página aberta (vai para copart_debug.json)
-RESPOSTAS_COPART = []  # respostas JSON recebidas pela página da Copart
+# ---------------------------------------------------------------- diagnóstico
+DIAG = []
+RESPOSTAS_COPART = []
 
 
 def abrir(pg, url, nome):
-    """Abre a página sem esperar a rede 'parar' (sites com anúncios e rastreadores
-    nunca param, e isso causava o erro de timeout) e registra o que apareceu,
-    para sabermos se a página carregou ou se o site bloqueou o robô."""
+    """Abre a página sem aguardar networkidle e registra diagnóstico."""
     info = {"nome": nome, "url": url}
     DIAG.append(info)
     try:
@@ -166,249 +139,120 @@ def abrir(pg, url, nome):
         raise
 
 
-def adaptador_exemplo():
-    """Modelo a copiar para cada leiloeiro. Troque a URL e os seletores."""
-    url = "https://www.exemplo-leiloeiro.com.br/motos"  # <- URL real da listagem
-    soup = baixar(url)
-    lotes = []
-    for card in soup.select(".lote-card"):  # <- seletor do card de cada lote
-        lotes.append({
-            "leiloeiro": "Exemplo",
-            "lote": card.select_one(".numero").get_text(strip=True),
-            "titulo": card.select_one(".titulo").get_text(strip=True),
-            "ano": int(card.select_one(".ano").get_text(strip=True)[:4]),
-            "km": int(num(card.select_one(".km").get_text())),
-            "lance": num(card.select_one(".lance").get_text()),
-            "fipe": 0,  # preenchido em enriquecer_fipe()
-            "comitente": card.select_one(".comitente").get_text(strip=True),
-            "descricao": card.select_one(".descricao").get_text(" ", strip=True),
-            "local": card.select_one(".local").get_text(strip=True),
-            "data_leilao": card.select_one(".data").get_text(strip=True),
-            "url": card.select_one("a")["href"],
-        })
-    return lotes
+# =================================================================== SUPERBID
+URL_SUPERBID_API = "https://offer-query.superbid.net/seo/offers/"
+LANCE_MINIMO_SUPERBID = 300.0
+BLOQUEIO_SUPERBID_RE = re.compile(
+    r"\b(sucata|inserv[ií]vel|pe[cç]a|pe[cç]as|kit\b|quadriciclo|vestu[aá]rio|[oó]rg[aã]o|suporte|carenagem)\b",
+    re.IGNORECASE,
+)
 
 
-def _normalizar_sem_acento(texto):
-    normalizado = unicodedata.normalize("NFKD", texto or "")
-    sem_acentos = "".join(ch for ch in normalizado if not unicodedata.combining(ch))
-    return re.sub(r"\s+", " ", sem_acentos).strip().lower()
-
-
-def _limpar_html_superbid(html_texto):
+def _limpar_html(html_texto):
     sem_tags = re.sub(r"<[^>]+>", " ", html_texto or "")
     return re.sub(r"\s+", " ", sem_tags).strip()
 
 
-def _observacoes_superbid(desc_limpa):
-    texto = re.sub(r"\s+", " ", desc_limpa or "").strip()
-    if not texto:
-        return ""
-
-    m_obs = re.search(
-        r"\bOBSERVA[ÇC][ÕO]ES?\s*:?\s*(.+)$",
-        texto,
-        re.IGNORECASE,
-    )
-    if m_obs:
-        trecho_obs = m_obs.group(1).strip(" :-")
-        trecho_obs = re.split(
-            r"\bBENEF[ÍI]CIO\s+TRIBUT[ÁA]RIO\b",
-            trecho_obs,
-            maxsplit=1,
-            flags=re.IGNORECASE,
-        )[0].strip()
-        return trecho_obs[:320]
-
-    sem_cabecalho = re.sub(
-        r"^(?:LOTE\s*:\s*\S+\s+)?.*?(?=\b(?:D[ÉE]BITOS?|AVARIAS?|PRAZO|RETIRADA|VISITA[ÇC][ÃA]O|MULTAS?|LICENCIAMENTO|IPVA)\b)",
-        "",
-        texto,
-        flags=re.IGNORECASE,
-    ).strip(" :-")
-    if sem_cabecalho:
-        return sem_cabecalho[:320]
-
-    sem_ficha = re.sub(
-        r"^(?:LOTE\s*:\s*\S+\s+)?.*?(?:CHASSI/MOTOR\s*:\s*[^G]+)?(?:GRAVAME\s*:\s*\S*\s*)?",
-        "",
-        texto,
-        flags=re.IGNORECASE,
-    ).strip(" :-")
-    return (sem_ficha or texto)[:320]
-
-
-def _documento_superbid(offer):
-    product = offer.get("product") or {}
-    attachments = product.get("attachments") or []
-    for item in attachments:
-        if not isinstance(item, dict):
-            continue
-        tipo = str(item.get("type") or "").lower()
-        mime = str(item.get("contentType") or "").lower()
-        if tipo == "photo" or mime.startswith("image/"):
-            continue
-        link = str(item.get("link") or "").strip()
-        if not link:
-            continue
-        nome = str(
-            item.get("originalFileName")
-            or item.get("fileName")
-            or "documento.pdf"
-        ).strip()
-        return link, nome
-    return "", ""
-
-
-def _fotos_superbid(offer):
-    fotos = []
-    vistos = set()
-
-    def add_url(u):
-        s = str(u or "").strip()
-        if not s or not s.startswith(("http://", "https://")):
-            return
-        if s not in vistos:
-            vistos.add(s)
-            fotos.append(s)
-
-    product = offer.get("product") or {}
-    attachments = product.get("attachments") or []
-    for item in attachments:
-        if not isinstance(item, dict):
-            continue
-        tipo = str(item.get("type") or "").lower()
-        mime = str(item.get("contentType") or "").lower()
-        if tipo == "photo" or mime.startswith("image/"):
-            add_url(item.get("link") or item.get("thumbnailUrl"))
-
-    add_url(offer.get("thumbnailUrl") or product.get("thumbnailUrl"))
-    return (fotos[0] if fotos else ""), fotos[:12]
-
-
 def _slug_superbid(titulo):
-    slug = re.sub(r"[^a-z0-9]+", "-", _normalizar_sem_acento(titulo)).strip("-")
+    slug = re.sub(r"[^a-zA-Z0-9]+", "-", _sem_acentos(titulo)).strip("-").lower()
     return slug or "lote"
 
 
-def _ano_superbid(titulo, desc_limpa):
+def _ano_texto(titulo, desc_limpa=""):
     for fonte in (titulo, desc_limpa):
         m4 = re.search(r"\b(19\d{2}|20[0-2]\d)\b", fonte or "")
         if m4:
             return int(m4.group(1))
-        m2 = re.search(r"\b(\d{2})/\d{2}\b", fonte or "")
+        m2 = re.search(r"\b(\d{2})/(\d{2})\b", fonte or "")
         if m2:
-            yy = int(m2.group(1))
+            yy = int(m2.group(2))
             return 1900 + yy if yy >= 70 else 2000 + yy
     return 0
 
 
-def _uf_de_valor(valor):
-    if not valor:
+def _uf_de_texto(texto):
+    if not texto:
         return ""
-    s = str(valor).strip()
-    up = s.upper()
-    if re.fullmatch(rf"(?:{ESTADOS_BR})", up):
-        return up
-    chave = _normalizar_sem_acento(s)
-    if chave in NOMES_ESTADO_PARA_UF:
-        return NOMES_ESTADO_PARA_UF[chave]
-    m_uf = re.search(rf"\b({ESTADOS_BR})\b", up)
-    return m_uf.group(1) if m_uf else ""
+    m = re.search(
+        rf"(?:^|[\s/,\-\(\[])({ESTADOS_BR})(?:$|[\s/,\-\)\]])",
+        texto.upper(),
+    )
+    if m:
+        return m.group(1)
+    chave = _sem_acentos(texto).strip().lower()
+    if chave in UF_POR_ESTADO_NOME:
+        return UF_POR_ESTADO_NOME[chave]
+    if chave in CIDADES_UF_CONHECIDAS:
+        return CIDADES_UF_CONHECIDAS[chave]
+    return ""
 
 
 def _local_superbid(offer, texto_analise):
     texto = re.sub(r"\s+", " ", texto_analise or "").strip()
-    seller = offer.get("seller") or {}
-    location = offer.get("location") or {}
-    auction = offer.get("auction") or {}
 
-    cidade = (
-        location.get("city")
-        or seller.get("city")
-        or auction.get("city")
-        or ""
-    ).strip()
-
-    uf = ""
-    for fonte in (location, seller, auction):
-        for campo in ("state", "uf", "stateCode", "region"):
-            uf = _uf_de_valor(fonte.get(campo))
-            if uf:
-                break
-        if uf:
-            break
-
-    for m_cid_uf in re.finditer(
-        rf"\b([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s\']{{2,32}}?)\s*(?:/|-|–)\s*({ESTADOS_BR})(?=$|[\s,.;:)\]])",
+    m_cid_uf = re.search(
+        rf"\b([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s\'-]{{1,35}}?)\s*(?:/|-|–)\s*({ESTADOS_BR})\b",
         texto,
         re.IGNORECASE,
-    ):
+    )
+    if m_cid_uf:
         cid = re.sub(r"\s+", " ", m_cid_uf.group(1)).strip(" ,;-")
-        uf_texto = m_cid_uf.group(2).upper()
-        if (
-            len(cid) >= 3
-            and not TERMOS_ENDERECO_RE.search(cid)
-            and not re.search(rf"\b(?:{ESTADOS_BR}|BH)\b", cid, re.IGNORECASE)
+        uf = m_cid_uf.group(2).upper()
+        if len(cid) >= 3 and not re.search(
+            r"\b(ANO|LOTE|PLACA|CHASSI|FINAL)\b", cid, re.IGNORECASE
         ):
-            return f"{cid.title()} - {uf_texto}"
+            return f"{cid.title()} - {uf}"
 
-    if not uf and cidade:
-        uf = CIDADE_SEM_UF_PARA_UF.get(_normalizar_sem_acento(cidade), "")
-
-    if not uf and re.search(r"\bBH\s*-\s*MG\b", texto, re.IGNORECASE):
-        return "Belo Horizonte - MG"
-
+    seller = offer.get("seller") or {}
+    location = offer.get("location") or {}
+    cidade = (location.get("city") or seller.get("city") or "").strip()
+    uf = (
+        _uf_de_texto(location.get("state") or "")
+        or _uf_de_texto(seller.get("state") or "")
+        or _uf_de_texto(cidade)
+    )
     if not uf:
         m_uf = re.search(
-            rf"\(({ESTADOS_BR})\)|\bUF[:\s]*({ESTADOS_BR})\b|(?:^|[\s/–-])({ESTADOS_BR})(?=$|[\s,.;:)\]])",
-            texto,
-            re.IGNORECASE,
+            rf"\(({ESTADOS_BR})\)|\bUF[:\s]*({ESTADOS_BR})\b", texto, re.IGNORECASE
         )
         if m_uf:
-            uf = ((m_uf.group(1) or m_uf.group(2) or m_uf.group(3)) or "").upper()
+            uf = ((m_uf.group(1) or m_uf.group(2)) or "").upper()
 
     if cidade and uf:
         return f"{cidade.title()} - {uf}"
-    return uf or (cidade.title() if cidade else "Brasil")
+    return uf or cidade or "Brasil"
 
 
-def _formatar_data_hora_br(valor):
-    s = str(valor or "").strip()
-    if not s:
-        return ""
-    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}:\d{2}(?::\d{2})?))?", s)
-    if m:
-        data_br = f"{m.group(3)}/{m.group(2)}/{m.group(1)}"
-        return f"{data_br} às {m.group(4)}" if m.group(4) else data_br
-    return s
+def _fotos_superbid(offer):
+    fotos = []
+    for item in offer.get("photos") or offer.get("gallery") or []:
+        if isinstance(item, str) and item.startswith("http"):
+            fotos.append(item)
+        elif isinstance(item, dict):
+            u = item.get("url") or item.get("link") or item.get("src") or ""
+            if isinstance(u, str) and u.startswith("http"):
+                fotos.append(u)
+    prod = offer.get("product") or {}
+    thumb = prod.get("thumbnailUrl") or offer.get("thumbnailUrl") or ""
+    if isinstance(thumb, str) and thumb.startswith("http") and thumb not in fotos:
+        fotos.insert(0, thumb)
+    return fotos[:8]
 
 
-def _datas_superbid(offer):
+def _documento_superbid(offer):
+    for lista_key in ("attachments", "documents", "files"):
+        for doc in offer.get(lista_key) or []:
+            if isinstance(doc, dict):
+                u = doc.get("url") or doc.get("link") or doc.get("fileUrl") or ""
+                nome = doc.get("name") or doc.get("title") or "Documento_Lote.pdf"
+                if isinstance(u, str) and u.startswith("http"):
+                    return u, nome
     auction = offer.get("auction") or {}
-    abertura_raw = (
-        offer.get("startDate")
-        or offer.get("initialDate")
-        or offer.get("openDate")
-        or offer.get("openingDate")
-        or auction.get("startDate")
-        or auction.get("initialDate")
-        or auction.get("openDate")
-        or ""
-    )
-    encerramento_raw = (
-        offer.get("endDate")
-        or offer.get("closeDate")
-        or offer.get("closingDate")
-        or auction.get("endDate")
-        or ""
-    )
-    return (
-        str(abertura_raw).strip(),
-        str(encerramento_raw).strip(),
-        _formatar_data_hora_br(abertura_raw),
-        _formatar_data_hora_br(encerramento_raw),
-    )
+    for k in ("editalUrl", "documentUrl", "termsUrl"):
+        u = auction.get(k) or offer.get(k) or ""
+        if isinstance(u, str) and u.startswith("http"):
+            return u, "Edital_Condicoes.pdf"
+    return "", ""
 
 
 def adaptador_superbid(max_paginas=15, page_size=30):
@@ -429,7 +273,7 @@ def adaptador_superbid(max_paginas=15, page_size=30):
             "urlSeo": "https://www.superbid.net/categorias/carros-motos/motos/motocicletas",
         }
         url_api = f"{URL_SUPERBID_API}?{urlencode(params)}"
-        resp = requests.get(url_api, headers=HEADERS_SUPERBID, timeout=30)
+        resp = requests.get(url_api, headers=HEADERS_JSON, timeout=30)
         resp.raise_for_status()
         payload = resp.json()
 
@@ -443,8 +287,8 @@ def adaptador_superbid(max_paginas=15, page_size=30):
                 continue
 
             titulo = ((o.get("product") or {}).get("shortDesc") or "").strip()
-            desc_raw = ((o.get("offerDescription") or {}).get("offerDescription") or "")
-            desc_limpa = _limpar_html_superbid(desc_raw)
+            desc_raw = (o.get("offerDescription") or {}).get("offerDescription") or ""
+            desc_limpa = _limpar_html(desc_raw)
             texto_analise = f"{titulo} {desc_limpa}"
 
             lance = float(o.get("price") or 0)
@@ -452,32 +296,51 @@ def adaptador_superbid(max_paginas=15, page_size=30):
                 continue
 
             vistos.add(offer_id)
-            _, end_raw, abertura_br, encerramento_br = _datas_superbid(o)
-            auction_desc = ((o.get("auction") or {}).get("desc") or "Superbid").strip()
+            auction = o.get("auction") or {}
+            start_date = str(
+                o.get("startDate")
+                or o.get("initialDate")
+                or auction.get("startDate")
+                or ""
+            )
+            end_date = str(
+                o.get("endDate")
+                or o.get("closeDate")
+                or auction.get("endDate")
+                or ""
+            )
+            auction_desc = (auction.get("desc") or "Superbid").strip()
             seller_name = ((o.get("seller") or {}).get("name") or auction_desc).strip()
-            observacoes_final = _observacoes_superbid(desc_limpa)
+
+            partes_data = []
+            if start_date:
+                partes_data.append(f"Abertura: {start_date[:16].replace('T', ' ')}")
+            if end_date:
+                partes_data.append(f"Encerramento: {end_date[:16].replace('T', ' ')}")
+            partes_data.append(f"Leilão: {auction_desc}")
+            cabecalho = " • ".join(partes_data)
+            descricao_final = f"{cabecalho} — {desc_limpa[:260]}".strip(" —")
+
+            fotos = _fotos_superbid(o)
             doc_url, doc_nome = _documento_superbid(o)
-            foto_url, fotos = _fotos_superbid(o)
 
             lotes.append({
                 "leiloeiro": "Superbid",
-                "lote": str(o.get("lotNumber") or ""),
+                "lote": str(o.get("lotNumber") or offer_id),
                 "titulo": titulo,
-                "ano": _ano_superbid(titulo, desc_limpa),
+                "ano": _ano_texto(titulo, desc_limpa),
                 "km": None,
                 "lance": lance,
                 "fipe": 0,
                 "comitente": seller_name,
-                "descricao": observacoes_final,
+                "descricao": descricao_final,
                 "local": _local_superbid(o, texto_analise),
-                "data_abertura": abertura_br,
-                "data_encerramento": encerramento_br,
-                "data_leilao": end_raw[:10],
+                "data_leilao": end_date[:10],
                 "url": f"https://www.superbid.net/oferta/{_slug_superbid(titulo)}-{offer_id}",
+                "foto_url": fotos[0] if fotos else "",
+                "fotos": fotos,
                 "doc_url": doc_url,
                 "doc_nome": doc_nome,
-                "foto_url": foto_url,
-                "fotos": fotos,
             })
 
         total = int(payload.get("total") or 0)
@@ -489,17 +352,16 @@ def adaptador_superbid(max_paginas=15, page_size=30):
     return lotes
 
 
-# Copart: motos de 2016 a 2027 nas condições FINANCIAMENTO, FROTA e USO NORMAL.
+# ===================================================================== COPART
 PATIOS_COPART = {
     "EMBÚ DAS ARTES - SP": 2,
     "ITAQUAQUECETUBA - SP": 46,
     "TODOS OS PÁTIOS": None,
 }
+CONDICOES_COPART = ("FINANCIAMENTO", "FROTA", "USO NORMAL")
+SINISTRO_COPART = ("COLISÃO", "ROUBO/FURTO", "ENCHENTE", "QUEIMADO", "SINISTRADO")
 
-# Condições da Copart que indicam sinistro (o painel descarta esses lotes).
-SINISTRO = ("COLISÃO", "ROUBO/FURTO", "ENCHENTE", "QUEIMADO", "SINISTRADO")
-
-JS_BUSCA = """async ([url, corpo]) => {
+JS_BUSCA_COPART = """async ([url, corpo]) => {
   const r = await fetch(url, {method: 'POST',
     headers: {'Content-Type': 'application/json'}, body: corpo});
   return await r.json();
@@ -507,277 +369,163 @@ JS_BUSCA = """async ([url, corpo]) => {
 
 
 def url_copart(nome, numero):
-    from urllib.parse import quote
+    conds = ",".join(f'%22condicao:%5C%22{quote(c)}%5C%22%22' for c in CONDICOES_COPART)
     patio = f",%22%23PhysicalYardNo:{numero}%22" if numero is not None else ""
-    condicoes = (
-        "%22(condicao:%5C%22FINANCIAMENTO%5C%22%20OR%20"
-        "condicao:%5C%22FROTA%5C%22%20OR%20"
-        "condicao:%5C%22USO%20NORMAL%5C%22)%22"
-    )
     return (
         "https://www.copart.com.br/vehicleFinderSearch/?searchStr="
         "%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,"
-        + condicoes
-        + patio +
-        "%5D,%22sortByZip%22:false,%22buyerEnteredZip%22:null,%22milesAway%22:null%7D%20"
+        + conds
+        + patio
+        + "%5D,%22sortByZip%22:false,%22buyerEnteredZip%22:null,%22milesAway%22:null%7D%20"
         "&displayStr=Motos,%5B2016%20TO%202027%5D," + quote(nome)
     )
 
 
-def _primeiro_campo(dicionario, chaves):
-    if not isinstance(dicionario, dict):
-        return ""
-    for chave in chaves:
-        val = dicionario.get(chave)
-        if val is not None:
-            s = str(val).strip()
-            if s and s.lower() not in ("null", "none", "n/a", "na", "-"):
-                return s
-    return ""
-
-
-def _documento_copart(c, detalhes=None, doc_condicoes_url=""):
-    if doc_condicoes_url:
-        return doc_condicoes_url, "CondicoesEspecificas.pdf"
-    for fonte in (detalhes, c):
-        if not isinstance(fonte, dict):
-            continue
-        url_doc = _primeiro_campo(
-            fonte,
-            [
-                "condicoesEspecificasUrl",
-                "specificConditionsUrl",
-                "condicoesUrl",
-            ],
-        )
-        if url_doc:
-            if url_doc.startswith("/"):
-                url_doc = "https://www.copart.com.br" + url_doc
-            return url_doc, "CondicoesEspecificas.pdf"
-    return "", ""
-
-
-def _fotos_copart(c, detalhes=None, fotos_pagina=None):
-    fotos = []
-    vistos = set()
-
-    def add_url(u):
-        s = str(u or "").strip()
-        if not s:
-            return
-        if s.startswith("//"):
-            s = "https:" + s
-        elif s.startswith("/"):
-            s = "https://www.copart.com.br" + s
-        if not s.startswith(("http://", "https://")):
-            return
-        low = s.lower()
-        if any(x in low for x in ("logo", "icon", "sprite", "avatar", "banner", "acharpecas", "copartselect")):
-            return
-        if s not in vistos:
-            vistos.add(s)
-            fotos.append(s)
-
-    for fonte in (detalhes, c):
-        if not isinstance(fonte, dict):
-            continue
-        for chave in ("images", "lotImages", "photoUrls", "imageUrls", "photos"):
-            arr = fonte.get(chave)
-            if isinstance(arr, list):
-                for item in arr:
-                    if isinstance(item, str):
-                        add_url(item)
-                    elif isinstance(item, dict):
-                        add_url(item.get("url") or item.get("src") or item.get("link") or item.get("fullUrl"))
-        for chave in ("tims", "tmic", "imageUrl", "thumbnailUrl", "fullImage"):
-            add_url(fonte.get(chave))
-
-    if isinstance(fotos_pagina, list):
-        for item in fotos_pagina:
-            add_url(item)
-
-    return (fotos[0] if fotos else ""), fotos[:12]
-
-
-def _visitar_lote_copart(pg, num_lote, cache_visitas):
-    """Visita a página do lote uma única vez para extrair Condições Específicas
-    e as fotos da moto renderizadas na galeria."""
-    if not num_lote:
-        return {"doc_url": "", "fotos": []}
-    if num_lote in cache_visitas:
-        return cache_visitas[num_lote]
-
-    resultado = {"doc_url": "", "fotos": []}
-    if pg is not None:
-        try:
-            pg.goto(
-                f"https://www.copart.com.br/lot/{num_lote}",
-                wait_until="domcontentloaded",
-                timeout=45000,
-            )
-            pg.wait_for_timeout(4500)
-            dados = pg.evaluate(
-                """() => {
-                    let docUrl = "";
-                    const container = document.querySelector('[data-uname="specificConditionsvalue"]');
-                    if (container) {
-                        const a = container.querySelector("a[href], a[ng-href]");
-                        if (a) {
-                            docUrl = (a.getAttribute("href") || a.getAttribute("ng-href") || a.href || "").trim();
-                        }
-                    }
-                    if (!docUrl) {
-                        const links = [...document.querySelectorAll("a[href], a[ng-href]")];
-                        for (const a of links) {
-                            const href = (a.getAttribute("href") || a.getAttribute("ng-href") || a.href || "").trim();
-                            const txt = (a.textContent || "").toLowerCase();
-                            if (href.toLowerCase().includes("condicoesespecificas") || txt.includes("condições específicas") || txt.includes("condicoes especificas")) {
-                                docUrl = href;
-                                break;
-                            }
-                        }
-                    }
-                    if (!docUrl) {
-                        const m = document.documentElement.innerHTML.match(/https?:\\/\\/erp\\.copart\\.com\\.br\\/DocsSite\\/CondicoesEspecificas\\.aspx\\?[^"'\\s<>]+/i);
-                        if (m) docUrl = m[0];
-                    }
-                    docUrl = (docUrl || "").replace(/&amp;/g, "&").trim();
-
-                    const imgs = [...document.querySelectorAll("img")];
-                    const fotosSet = new Set();
-                    for (const img of imgs) {
-                        const rect = img.getBoundingClientRect();
-                        const src = (img.currentSrc || img.getAttribute("data-src") || img.getAttribute("src") || "").trim();
-                        if (!src || src.startsWith("data:")) continue;
-                        const low = src.toLowerCase();
-                        if (low.includes("logo") || low.includes("icon") || low.includes("sprite") || low.includes("acharpecas") || low.includes("copartselect")) continue;
-                        if ((rect.width >= 60 && rect.height >= 45) || /copart|photo|lot|vehicle|image|img/i.test(low)) {
-                            fotosSet.add(src);
-                        }
-                    }
-                    return { docUrl, fotos: [...fotosSet].slice(0, 12) };
-                }"""
-            )
-            if isinstance(dados, dict):
-                doc_u = str(dados.get("docUrl") or "").strip()
-                if doc_u.startswith("/"):
-                    doc_u = "https://www.copart.com.br" + doc_u
-                resultado["doc_url"] = doc_u
-                if isinstance(dados.get("fotos"), list):
-                    resultado["fotos"] = dados["fotos"]
-        except Exception:
-            pass
-
-    cache_visitas[num_lote] = resultado
-    return resultado
-
-
-def _montar_descricao_copart(c, detalhes=None):
-    det = detalhes if isinstance(detalhes, dict) else {}
-
-    perda = (_primeiro_campo(det, ["lt", "lossType"]) or str(c.get("lossType") or "")).upper()
-    dica = " (sinistro)" if perda in SINISTRO else ""
-    doc = _primeiro_campo(det, ["td", "documentType", "docType"]) or str(c.get("td") or "").strip()
-    dano = _primeiro_campo(det, ["damageClassification", "dd", "damageDesc"]) or str(c.get("damageClassification") or "").strip()
-    func = _primeiro_campo(det, ["drvr", "drivabilityRating"]) or str(c.get("drivabilityRating") or "").strip()
-
-    complemento = _primeiro_campo(det, ["cmmnts", "comments", "complement", "complemento", "lotComments"])
-    final_placa = _primeiro_campo(det, ["ldlp", "licensePlateLastDigit", "plateLastDigit", "finalPlaca"])
-    chave = _primeiro_campo(det, ["hk", "hasKey", "key", "chave"])
-    combustivel = _primeiro_campo(det, ["ft", "fuelType", "fuel", "combustivel"])
-    notas = _primeiro_campo(det, ["notes", "lotNotes", "observations", "obs"])
-
-    partes = []
-    if perda:
-        partes.append(f"Condição: {perda}{dica}.")
-    if doc:
-        partes.append(f"Documento: {doc}.")
-    if dano:
-        partes.append(f"Dano: {dano}.")
-    if func:
-        partes.append(f"Funcionamento: {func}.")
-    if complemento:
-        partes.append(f"Complemento: {complemento}.")
-    if final_placa:
-        partes.append(f"Final de placa: {final_placa}.")
-    if chave:
-        partes.append(f"Chave: {chave}.")
-    if combustivel:
-        partes.append(f"Combustível: {combustivel}.")
-    if notas:
-        partes.append(f"Notas: {notas}.")
-
-    return " ".join(partes).strip()
-
-
-def converter_lote_copart(c, detalhes=None, visita=None):
-    """Converte um lote da Copart para o formato do painel.
-    Campos da Copart: mkn=marca, lm=modelo, lcy=ano, hb=maior lance,
-    la=valor de referência, lossType=condição, sellerName=vendedor, yn=pátio,
-    ad=data do leilão."""
-    ano = str(c.get("lcy") or "")
-    num = str(c.get("lotNumberStr") or "")
-    det = detalhes if isinstance(detalhes, dict) else {}
-    vis = visita if isinstance(visita, dict) else {}
-    condicao_raw = (_primeiro_campo(det, ["lt", "lossType"]) or str(c.get("lossType") or "")).upper()
-    doc_url, doc_nome = _documento_copart(c, detalhes, vis.get("doc_url") or "")
-    foto_url, fotos = _fotos_copart(c, detalhes, vis.get("fotos") or [])
-    return {
-        "leiloeiro": "Copart",
-        "lote": num,
-        "titulo": f'{c.get("mkn", "")} {c.get("lm", "")}'.strip(),
-        "ano": int(ano) if ano.isdigit() else 0,
-        "km": None,
-        "lance": float(c.get("hb") or 0),
-        "fipe": float(c.get("la") or 0),
-        "comitente": c.get("sellerName") or "",
-        "condicao": condicao_raw,
-        "descricao": _montar_descricao_copart(c, detalhes),
-        "local": c.get("yn") or c.get("syn") or "",
-        "data_leilao": (c.get("ad") or "")[:10],
-        "url": "https://www.copart.com.br/lot/" + num,
-        "doc_url": doc_url,
-        "doc_nome": doc_nome,
-        "foto_url": foto_url,
-        "fotos": fotos,
-    }
-
-
-def _buscar_detalhes_copart(pg, num_lote, cache_detalhes):
-    if not num_lote:
+def _detalhes_lote_copart(pg, num_lote):
+    if not num_lote or pg is None:
         return {}
-    if num_lote in cache_detalhes:
-        return cache_detalhes[num_lote]
     try:
-        dados = pg.evaluate(
+        data = pg.evaluate(
             """async (lote) => {
-                const r = await fetch(`https://www.copart.com.br/public/data/lotdetails/solr/${lote}`);
-                if (!r.ok) return {};
-                const j = await r.json();
-                return (j && j.data && (j.data.lotDetails || j.data)) || j || {};
+                const r = await fetch(`/public/data/lotdetails/solr/${lote}`);
+                if (!r.ok) return null;
+                return await r.json();
             }""",
             num_lote,
         )
-        if not isinstance(dados, dict):
-            dados = {}
+        if isinstance(data, dict):
+            return (data.get("data") or {}).get("lotDetails") or data
     except Exception:
-        dados = {}
-    cache_detalhes[num_lote] = dados
-    return dados
+        pass
+    return {}
+
+
+def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes):
+    if not num_lote:
+        return ""
+    if num_lote in cache_condicoes:
+        return cache_condicoes[num_lote]
+
+    url_doc = ""
+    if pg is not None:
+        try:
+            encontrado = pg.evaluate(
+                """async (lote) => {
+                    const r = await fetch(`/lot/${lote}`);
+                    if (!r.ok) return "";
+                    const html = await r.text();
+                    const m = html.match(/https?:\\/\\/erp\\.copart\\.com\\.br\\/DocsSite\\/CondicoesEspecificas\\.aspx\\?[^"'\\s<>]+/i);
+                    if (m) return m[0].replace(/&amp;/g, "&");
+                    const doc = new DOMParser().parseFromString(html, "text/html");
+                    for (const a of doc.querySelectorAll("a[href], a[ng-href]")) {
+                        const href = (a.getAttribute("href") || a.getAttribute("ng-href") || "").trim();
+                        const txt = (a.textContent || "").toLowerCase();
+                        if (href.toLowerCase().includes("condicoesespecificas") || txt.includes("condições específicas") || txt.includes("condicoes especificas")) {
+                            return href.replace(/&amp;/g, "&");
+                        }
+                    }
+                    return "";
+                }""",
+                num_lote,
+            )
+            if isinstance(encontrado, str) and encontrado.strip():
+                url_doc = encontrado.strip()
+        except Exception:
+            url_doc = ""
+
+    if url_doc and url_doc.startswith("/"):
+        url_doc = "https://www.copart.com.br" + url_doc
+
+    cache_condicoes[num_lote] = url_doc
+    return url_doc
+
+
+def _fotos_copart(c, det):
+    fotos = []
+    for fonte in (det, c):
+        for k in ("images", "lotImages", "imgs"):
+            for item in fonte.get(k) or []:
+                u = item if isinstance(item, str) else (
+                    item.get("url") or item.get("highResUrl") or item.get("fullUrl") or ""
+                )
+                if isinstance(u, str) and u.startswith("//"):
+                    u = "https:" + u
+                if isinstance(u, str) and u.startswith("http") and u not in fotos:
+                    fotos.append(u)
+        thumb = fonte.get("tims") or fonte.get("thumbnail") or ""
+        if isinstance(thumb, str) and thumb.startswith("//"):
+            thumb = "https:" + thumb
+        if isinstance(thumb, str) and thumb.startswith("http") and thumb not in fotos:
+            fotos.append(thumb)
+    return fotos[:8]
+
+
+def converter_lote_copart(c, pg=None, cache_condicoes=None):
+    cache_condicoes = cache_condicoes if cache_condicoes is not None else {}
+    numero_lote = str(c.get("lotNumberStr") or c.get("ln") or "").strip()
+    det = _detalhes_lote_copart(pg, numero_lote)
+    merged = {**c, **det}
+
+    perda = (merged.get("lossType") or merged.get("lt") or "").upper()
+    dica = " (sinistro)" if perda in SINISTRO_COPART else ""
+    ano = str(merged.get("lcy") or "")
+    km_raw = merged.get("orr") or merged.get("odometer")
+    km_val = int(float(km_raw)) if km_raw not in (None, "", 0, "0") else None
+
+    partes_desc = []
+    if perda:
+        partes_desc.append(f"Condição: {perda}{dica}")
+    if merged.get("td"):
+        partes_desc.append(f"Documento: {merged.get('td')}")
+    if merged.get("damageClassification"):
+        partes_desc.append(f"Dano: {merged.get('damageClassification')}")
+    if merged.get("drivabilityRating") or merged.get("drvr"):
+        partes_desc.append(
+            f"Funcionamento: {merged.get('drivabilityRating') or merged.get('drvr')}"
+        )
+    if merged.get("cmmnts"):
+        partes_desc.append(f"Complemento: {str(merged.get('cmmnts')).strip()}")
+    if merged.get("ldlp"):
+        partes_desc.append(f"Final de placa: {str(merged.get('ldlp')).strip()}")
+    if merged.get("hk") or merged.get("keys"):
+        partes_desc.append(f"Chave: {merged.get('hk') or merged.get('keys')}")
+    if merged.get("ft") or merged.get("fuel"):
+        partes_desc.append(f"Combustível: {merged.get('ft') or merged.get('fuel')}")
+    if merged.get("snotes") or merged.get("notes"):
+        partes_desc.append(f"Notas: {merged.get('snotes') or merged.get('notes')}")
+
+    doc_url = _buscar_condicoes_especificas_copart(pg, numero_lote, cache_condicoes)
+    fotos = _fotos_copart(c, det)
+
+    return {
+        "leiloeiro": "Copart",
+        "lote": numero_lote,
+        "titulo": f'{merged.get("mkn", "")} {merged.get("lm", "")}'.strip(),
+        "ano": int(ano) if ano.isdigit() else 0,
+        "km": km_val,
+        "lance": float(merged.get("hb") or 0),
+        "fipe": float(merged.get("la") or 0),
+        "comitente": merged.get("sellerName") or "",
+        "descricao": ". ".join(partes_desc).strip(),
+        "local": merged.get("yn") or merged.get("syn") or "",
+        "data_leilao": str(merged.get("ad") or "")[:10],
+        "url": "https://www.copart.com.br/lot/" + numero_lote,
+        "foto_url": fotos[0] if fotos else "",
+        "fotos": fotos,
+        "doc_url": doc_url,
+        "doc_nome": "Condicoes_Especificas.pdf" if doc_url else "",
+    }
 
 
 def adaptador_copart(max_paginas=5):
-    """Copart. A página é montada por JavaScript e os lotes chegam por uma busca
-    interna (/public/lots/search). Abrimos a página, lemos essa resposta e, se
-    houver mais lotes do que cabem numa página, pedimos as próximas."""
+    """Copart via Playwright capturando a resposta interna /public/lots/search."""
     from playwright.sync_api import sync_playwright
 
     def eh_busca(url):
         return "/public/lots/search" in url or "/public/vehicleFinder/search" in url
 
     respostas, pedidos, lotes, vistos = [], [], [], set()
-    cache_detalhes = {}
-    cache_visitas = {}
+    cache_condicoes = {}
     with sync_playwright() as p:
         nav = p.chromium.launch(headless=True)
         pg = nav.new_page(user_agent=HEADERS["User-Agent"])
@@ -800,21 +548,27 @@ def adaptador_copart(max_paginas=5):
             respostas.clear()
             pedidos.clear()
             try:
-                abrir(pg, url_copart(nome, numero),
-                      "copart_" + re.sub(r"\W+", "_", nome))
+                abrir(
+                    pg,
+                    url_copart(nome, numero),
+                    "copart_" + re.sub(r"\W+", "_", nome),
+                )
             except Exception as erro:
                 print(f"[copart] {nome}: {erro}")
                 continue
             if not respostas:
                 print(f"[copart] {nome}: nenhuma resposta de busca recebida")
                 continue
+
             dados = respostas[-1].get("data", {})
             resultado = dados.get("results", {})
             conteudo = list(resultado.get("content", []))
             total = resultado.get("totalElements", 0)
             DIAG[-1]["total_copart"] = total
-            RESPOSTAS_COPART.append({"patio": nome, "total": total,
-                                     "query": dados.get("query")})
+            RESPOSTAS_COPART.append(
+                {"patio": nome, "total": total, "query": dados.get("query")}
+            )
+
             if pedidos and total > len(conteudo):
                 url_busca, corpo = pedidos[-1]
                 try:
@@ -823,189 +577,318 @@ def adaptador_copart(max_paginas=5):
                     for pagina in range(1, min(max_paginas, -(-total // tam))):
                         corpo["page"] = pagina
                         corpo["start"] = pagina * tam
-                        r = pg.evaluate(JS_BUSCA, [url_busca, json.dumps(corpo)])
+                        r = pg.evaluate(JS_BUSCA_COPART, [url_busca, json.dumps(corpo)])
                         conteudo += r["data"]["results"]["content"]
                         time.sleep(PAUSA)
                 except Exception as erro:
                     print(f"[copart] {nome}: só a primeira página ({erro})")
+
             for c in conteudo:
                 chave = c.get("lotNumberStr")
                 if not chave or chave in vistos:
                     continue
                 vistos.add(chave)
-                num_str = str(chave)
-                detalhes = _buscar_detalhes_copart(pg, num_str, cache_detalhes)
-                visita = _visitar_lote_copart(pg, num_str, cache_visitas)
-                lotes.append(converter_lote_copart(c, detalhes, visita))
-                time.sleep(0.25)
+                lotes.append(converter_lote_copart(c, pg=pg, cache_condicoes=cache_condicoes))
             print(f"[copart] {nome}: {len(conteudo)} lotes lidos de {total}")
         nav.close()
+    return lotes
+
+
+# ============================================================== SODRÉ SANTORO
+URL_SODRE_SEARCH = "https://www.sodresantoro.com.br/api/search-lots"
+
+
+def _local_sodre(item):
+    cidade = (item.get("lot_city") or "").strip()
+    estado = (item.get("lot_state") or "").strip()
+    uf = _uf_de_texto(estado) or _uf_de_texto(cidade)
+
+    if cidade and uf:
+        return f"{cidade.title()} - {uf}"
+
+    loc_raw = (item.get("lot_location") or "").strip()
+    if "/" in loc_raw:
+        cid_p, uf_p = [x.strip() for x in loc_raw.split("/", 1)]
+        uf_norm = _uf_de_texto(uf_p) or uf_p.upper()
+        if cid_p and len(uf_norm) == 2:
+            return f"{cid_p.title()} - {uf_norm}"
+    return uf or loc_raw.title() or "Brasil"
+
+
+def _ano_sodre(item):
+    for campo in ("lot_year_model", "lot_year_manufacture"):
+        val = str(item.get(campo) or "").strip()
+        if re.fullmatch(r"(19|20)\d{2}", val):
+            return int(val)
+    return _ano_texto(item.get("lot_title") or "", item.get("lot_description") or "")
+
+
+def _montar_titulo_sodre(item):
+    titulo_raw = re.sub(r"\s+", " ", str(item.get("lot_title") or "")).strip()
+    if titulo_raw:
+        return titulo_raw.upper()
+    marca = str(item.get("lot_brand") or "").strip()
+    modelo = str(item.get("lot_model") or "").strip()
+    ano_fab = str(item.get("lot_year_manufacture") or "").strip()
+    ano_mod = str(item.get("lot_year_model") or "").strip()
+    sufixo_ano = ""
+    if ano_fab and ano_mod:
+        sufixo_ano = f" {ano_fab[-2:]}/{ano_mod[-2:]}"
+    elif ano_mod:
+        sufixo_ano = f" {ano_mod}"
+    return f"{marca} {modelo}{sufixo_ano}".strip().upper()
+
+
+def adaptador_sodre_santoro(per_page=100, max_paginas=40):
+    """Sodré Santoro via POST /api/search-lots coletando todas as motos não-sucata."""
+    lotes, vistos = [], set()
+    sess = requests.Session()
+    sess.headers.update(HEADERS_JSON)
+
+    for pagina in range(1, max_paginas + 1):
+        resp = sess.post(
+            URL_SODRE_SEARCH,
+            json={"page": pagina, "perPage": per_page},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+
+        resultados = payload.get("results") or []
+        if not resultados:
+            break
+
+        for item in resultados:
+            lot_id = str(item.get("lot_id") or item.get("id") or "").strip()
+            auction_id = str(item.get("auction_id") or "").strip()
+            if not lot_id or lot_id in vistos:
+                continue
+
+            categoria = _sem_acentos(str(item.get("lot_category") or "")).strip().lower()
+            is_vehicle = bool(item.get("lot_is_vehicle"))
+            is_scrap = bool(item.get("lot_is_scrap"))
+            if not is_vehicle or categoria != "motos" or is_scrap:
+                continue
+
+            lance_atual = num(item.get("bid_actual"))
+            lance_inicial = num(item.get("bid_initial"))
+            lance = lance_atual if lance_atual > 0 else lance_inicial
+            if lance <= 0:
+                continue
+
+            vistos.add(lot_id)
+            titulo = _montar_titulo_sodre(item)
+            km_raw = item.get("lot_km")
+            try:
+                km_val = int(float(str(km_raw).replace(".", "").replace(",", "."))) if km_raw not in (None, "", "null") else None
+            except ValueError:
+                km_val = None
+
+            partes_desc = []
+            if item.get("lot_origin"):
+                partes_desc.append(f"Origem: {str(item.get('lot_origin')).strip().upper()}")
+            if item.get("lot_sinister"):
+                partes_desc.append(f"Sinistro: {str(item.get('lot_sinister')).strip().upper()}")
+            if item.get("lot_tags"):
+                partes_desc.append(f"Selo: {str(item.get('lot_tags')).strip()}")
+            if item.get("lot_fuel") and str(item.get("lot_fuel")).lower() != "indefinido":
+                partes_desc.append(f"Combustível: {str(item.get('lot_fuel')).strip()}")
+            if item.get("lot_color"):
+                partes_desc.append(f"Cor: {str(item.get('lot_color')).strip()}")
+            if item.get("lot_plate"):
+                partes_desc.append(f"Placa: {str(item.get('lot_plate')).strip()}")
+
+            obs = (item.get("lot_obs_after") or item.get("lot_obs_old") or "").strip()
+            if obs:
+                partes_desc.append(f"Obs.: {_limpar_html(obs)[:180]}")
+
+            desc_txt = _limpar_html(item.get("lot_description") or "")
+            if desc_txt:
+                partes_desc.append(desc_txt[:220])
+
+            data_fim = str(
+                item.get("lot_date_end")
+                or item.get("auction_date_end")
+                or item.get("auction_date_init")
+                or ""
+            )
+            fotos = [
+                u for u in (item.get("lot_pictures") or [])
+                if isinstance(u, str) and u.startswith("http")
+            ][:8]
+
+            url_lote = (
+                f"https://leilao.sodresantoro.com.br/leilao/{auction_id}/lote/{lot_id}/"
+                if auction_id
+                else f"https://www.sodresantoro.com.br/veiculos/lotes?lot_category=motos"
+            )
+
+            lotes.append({
+                "leiloeiro": "Sodré Santoro",
+                "lote": str(item.get("lot_number") or lot_id).strip(),
+                "titulo": titulo,
+                "ano": _ano_sodre(item),
+                "km": km_val,
+                "lance": lance,
+                "fipe": 0,
+                "comitente": str(item.get("client_name") or item.get("auction_name") or "").strip().upper(),
+                "descricao": " • ".join(partes_desc),
+                "local": _local_sodre(item),
+                "data_leilao": data_fim[:10],
+                "url": url_lote,
+                "foto_url": fotos[0] if fotos else "",
+                "fotos": fotos,
+                "doc_url": "",
+                "doc_nome": "",
+            })
+
+        total = int(payload.get("total") or 0)
+        if total > 0 and pagina * per_page >= total:
+            break
+        time.sleep(0.5)
+
+    print(f"[sodre_santoro] {len(lotes)} lotes coletados")
     return lotes
 
 
 ADAPTADORES = [
     adaptador_superbid,
     adaptador_copart,
-    # adaptador_exemplo,   # modelo para os demais leiloeiros
+    adaptador_sodre_santoro,
 ]
 
 
-# ------------------------------------------------------------------ enriquecer
-def _extrair_marca_modelo_fipe(titulo):
-    norm = _normalizar_sem_acento(titulo).upper()
-    marca_encontrada = ""
-    for marca in MARCAS_CONHECIDAS:
-        if re.search(rf"\b{re.escape(marca)}\b", norm):
-            marca_encontrada = marca
-            break
-
-    limpo = re.sub(r"\b(19\d{2}|20[0-2]\d)(?:/\d{2,4})?\b", " ", norm)
-    if marca_encontrada:
-        limpo = re.sub(rf"\b{re.escape(marca_encontrada)}\b", " ", limpo)
-
-    limpo = re.sub(
-        r"\b(BRANCA|BRANCO|PRETA|PRETO|PRATA|VERMELHA|VERMELHO|AZUL|CINZA|VERDE|AMARELA|AMARELO|DOURADA|DOURADO|LOTE|MOTO|MOTOCICLETA)\b",
-        " ",
-        limpo,
-    )
-    tokens = [
-        t for t in re.findall(r"[A-Z0-9]+", limpo)
-        if not re.fullmatch(r"[A-Z]{3}\d[A-Z0-9]{3}", t)
-    ]
-    modelo_query = " ".join(tokens[:4]).strip()
-    return marca_encontrada, modelo_query
+# ============================================================ ENRIQUECER FIPE
+FIPE_BASE = "https://parallelum.com.br/fipe/api/v1/motos"
+STOPWORDS_FIPE = {
+    "MOTO", "MOTOCICLETA", "HONDA", "YAMAHA", "SUZUKI", "KAWASAKI", "BMW",
+    "TRIUMPH", "DAFRA", "HAOJUE", "SHINERAY", "AVELLOZ", "ROYAL", "ENFIELD",
+    "BAJAJ", "VOLTZ", "FLEX", "ABS", "CBS", "ESD", "EX", "ES", "ED", "KS",
+    "PARTIDA", "ELETRICA", "INJECAO", "GASOLINA", "ALCOOL", "ETANOL",
+}
 
 
-def _pontuar_modelo_fipe(modelo_query, nome_fipe):
-    q_tokens = [t for t in _normalizar_sem_acento(modelo_query).split() if len(t) >= 1]
-    n_norm = _normalizar_sem_acento(nome_fipe)
-    if not q_tokens:
-        return 0
-    acertos = sum(1 for t in q_tokens if re.search(rf"\b{re.escape(t)}\b", n_norm))
-    if acertos == 0:
-        return 0
-    return acertos * 10 - max(0, len(n_norm.split()) - len(q_tokens))
+def _tokens_modelo(texto):
+    limpo = re.sub(r"\b(19|20)\d{2}(?:/\d{2,4})?\b", " ", _sem_acentos(texto).upper())
+    limpo = re.sub(r"\b\d{2}/\d{2}\b", " ", limpo)
+    limpo = re.sub(r"[^A-Z0-9]+", " ", limpo)
+    return [t for t in limpo.split() if t not in STOPWORDS_FIPE and len(t) >= 2]
 
 
-def enriquecer_fipe(lotes):
-    """Preenche l['fipe'] consultando a API pública da FIPE para motos
-    (https://parallelum.com.br/fipe/api/v1/motos)."""
-    pendentes = [l for l in lotes if not l.get("fipe") and (l.get("ano") or 0) > 0]
+def enriquecer_fipe(lotes, max_consultas=90):
+    """Preenche l['fipe'] via API pública Parallelum para lotes sem FIPE."""
+    pendentes = [l for l in lotes if not l.get("fipe") and l.get("titulo") and l.get("ano")]
     if not pendentes:
         return lotes
 
     try:
-        resp_marcas = requests.get(f"{URL_FIPE_MOTOS}/marcas", headers=HEADERS, timeout=20)
-        resp_marcas.raise_for_status()
-        marcas = resp_marcas.json() or []
+        r_marcas = requests.get(f"{FIPE_BASE}/marcas", headers=HEADERS, timeout=20)
+        r_marcas.raise_for_status()
+        marcas = r_marcas.json()
     except Exception as erro:
-        print(f"[fipe] falha ao buscar marcas: {erro}")
+        print(f"[fipe] falha ao carregar marcas: {erro}")
         return lotes
 
+    mapa_marcas = {}
+    for m in marcas:
+        nome_norm = _sem_acentos(m.get("nome", "")).upper().strip()
+        mapa_marcas[nome_norm] = m.get("codigo")
+        primeiro = nome_norm.split()[0] if nome_norm else ""
+        if primeiro and primeiro not in mapa_marcas:
+            mapa_marcas[primeiro] = m.get("codigo")
+
     cache_modelos = {}
-    cache_anos = {}
-    cache_preco = {}
-    preenchidos = 0
+    cache_valor = {}
     consultas = 0
 
     for lote in pendentes:
-        if consultas >= MAX_CONSULTAS_FIPE:
+        if consultas >= max_consultas:
             break
-        ano = int(lote.get("ano") or 0)
-        marca_nome, modelo_query = _extrair_marca_modelo_fipe(lote.get("titulo") or "")
-        if not marca_nome or not modelo_query:
+
+        titulo_norm = _sem_acentos(lote["titulo"]).upper()
+        cod_marca = None
+        for palavra in re.findall(r"[A-Z]+", titulo_norm):
+            if palavra in mapa_marcas:
+                cod_marca = mapa_marcas[palavra]
+                break
+        if not cod_marca:
             continue
 
-        marca_cod = ""
-        for m in marcas:
-            nome_m = _normalizar_sem_acento(m.get("nome") or "")
-            if marca_nome.lower() in nome_m:
-                marca_cod = str(m.get("codigo") or "")
-                break
-        if not marca_cod:
-            continue
-
-        if marca_cod not in cache_modelos:
-            if consultas >= MAX_CONSULTAS_FIPE:
-                break
+        if cod_marca not in cache_modelos:
             try:
-                r_mod = requests.get(
-                    f"{URL_FIPE_MOTOS}/marcas/{marca_cod}/modelos",
+                rm = requests.get(
+                    f"{FIPE_BASE}/marcas/{cod_marca}/modelos",
                     headers=HEADERS,
                     timeout=20,
                 )
-                r_mod.raise_for_status()
+                rm.raise_for_status()
+                cache_modelos[cod_marca] = rm.json().get("modelos") or []
                 consultas += 1
-                cache_modelos[marca_cod] = (r_mod.json() or {}).get("modelos") or []
-                time.sleep(0.3)
             except Exception:
-                cache_modelos[marca_cod] = []
+                cache_modelos[cod_marca] = []
+                continue
 
-        modelos = cache_modelos.get(marca_cod) or []
-        melhor_modelo = None
+        tokens_lote = set(_tokens_modelo(lote["titulo"]))
+        if not tokens_lote:
+            continue
+
+        melhor_cod_modelo = None
         melhor_score = 0
-        for mod in modelos:
-            score = _pontuar_modelo_fipe(modelo_query, mod.get("nome") or "")
+        for mod in cache_modelos[cod_marca]:
+            tokens_mod = set(_tokens_modelo(mod.get("nome", "")))
+            if not tokens_mod:
+                continue
+            inter = len(tokens_lote & tokens_mod)
+            if inter == 0:
+                continue
+            score = inter * 10 - abs(len(tokens_mod) - inter)
             if score > melhor_score:
                 melhor_score = score
-                melhor_modelo = mod
+                melhor_cod_modelo = mod.get("codigo")
 
-        if not melhor_modelo or melhor_score < 10:
+        if not melhor_cod_modelo:
             continue
 
-        modelo_cod = str(melhor_modelo.get("codigo") or "")
-        chave_anos = f"{marca_cod}:{modelo_cod}"
-        if chave_anos not in cache_anos:
-            if consultas >= MAX_CONSULTAS_FIPE:
-                break
+        ano_alvo = str(lote["ano"])
+        chave_val = (cod_marca, melhor_cod_modelo, ano_alvo)
+        if chave_val not in cache_valor:
             try:
-                r_anos = requests.get(
-                    f"{URL_FIPE_MOTOS}/marcas/{marca_cod}/modelos/{modelo_cod}/anos",
+                ra = requests.get(
+                    f"{FIPE_BASE}/marcas/{cod_marca}/modelos/{melhor_cod_modelo}/anos",
                     headers=HEADERS,
                     timeout=20,
                 )
-                r_anos.raise_for_status()
+                ra.raise_for_status()
+                anos_disp = ra.json() or []
                 consultas += 1
-                cache_anos[chave_anos] = r_anos.json() or []
-                time.sleep(0.3)
+
+                cod_ano = None
+                for a in anos_disp:
+                    if str(a.get("codigo", "")).startswith(ano_alvo):
+                        cod_ano = a.get("codigo")
+                        break
+                if not cod_ano and anos_disp:
+                    cod_ano = anos_disp[0].get("codigo")
+
+                if cod_ano:
+                    rv = requests.get(
+                        f"{FIPE_BASE}/marcas/{cod_marca}/modelos/{melhor_cod_modelo}/anos/{cod_ano}",
+                        headers=HEADERS,
+                        timeout=20,
+                    )
+                    rv.raise_for_status()
+                    consultas += 1
+                    cache_valor[chave_val] = num(rv.json().get("Valor"))
+                else:
+                    cache_valor[chave_val] = 0.0
             except Exception:
-                cache_anos[chave_anos] = []
+                cache_valor[chave_val] = 0.0
 
-        anos_disp = cache_anos.get(chave_anos) or []
-        ano_cod = ""
-        for item_ano in anos_disp:
-            nome_ano = str(item_ano.get("nome") or "")
-            if nome_ano.startswith(str(ano)) or (ano >= 2026 and "32000" in str(item_ano.get("codigo") or "")):
-                ano_cod = str(item_ano.get("codigo") or "")
-                break
+        if cache_valor.get(chave_val, 0) > 0:
+            lote["fipe"] = cache_valor[chave_val]
 
-        if not ano_cod:
-            continue
-
-        chave_preco = f"{marca_cod}:{modelo_cod}:{ano_cod}"
-        if chave_preco not in cache_preco:
-            if consultas >= MAX_CONSULTAS_FIPE:
-                break
-            try:
-                r_val = requests.get(
-                    f"{URL_FIPE_MOTOS}/marcas/{marca_cod}/modelos/{modelo_cod}/anos/{ano_cod}",
-                    headers=HEADERS,
-                    timeout=20,
-                )
-                r_val.raise_for_status()
-                consultas += 1
-                valor_fipe = num((r_val.json() or {}).get("Valor"))
-                cache_preco[chave_preco] = valor_fipe
-                time.sleep(0.3)
-            except Exception:
-                cache_preco[chave_preco] = 0.0
-
-        valor_fipe = cache_preco.get(chave_preco) or 0.0
-        if valor_fipe > 0:
-            lote["fipe"] = valor_fipe
-            preenchidos += 1
-
-    print(f"[fipe] {preenchidos} lotes enriquecidos ({consultas} consultas)")
+    preenchidos = sum(1 for l in pendentes if l.get("fipe"))
+    print(f"[fipe] {preenchidos}/{len(pendentes)} lotes enriquecidos ({consultas} consultas)")
     return lotes
 
 
@@ -1016,10 +899,16 @@ def main():
             todos += adaptador()
         except Exception as erro:  # um site fora do ar não derruba os demais
             print(f"[aviso] {adaptador.__name__}: {erro}")
+
     todos = enriquecer_fipe(todos)
+
     with open("copart_debug.json", "w", encoding="utf-8") as f:
-        json.dump({"diagnostico": DIAG, "respostas_copart": RESPOSTAS_COPART},
-                  f, ensure_ascii=False, indent=2)
+        json.dump(
+            {"diagnostico": DIAG, "respostas_copart": RESPOSTAS_COPART},
+            f,
+            ensure_ascii=False,
+            indent=2,
+        )
     with open("lotes.json", "w", encoding="utf-8") as f:
         json.dump(todos, f, ensure_ascii=False, indent=2)
     print(f"{len(todos)} lotes salvos em lotes.json")
