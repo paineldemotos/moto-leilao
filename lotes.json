@@ -1,46 +1,6 @@
 [
   {
     "leiloeiro": "Superbid",
-    "lote": "1",
-    "titulo": "MOTOCICLETA HONDA/CG 125 FAN, ANO DE FABRICAÇÃO/MODELO 2006/2006",
-    "ano": 2006,
-    "km": null,
-    "lance": 7850.04,
-    "fipe": 7550.0,
-    "comitente": "Tribunal de Justiça de São Paulo",
-    "descricao": "Encerramento: 2027-01-07 14:00 • Leilão: 2ª VARA JUDICIAL DE PIRAPOZINHO/SP  (1890-2023) — MOTOCICLETA HONDA/CG 125 FAN, ANO DE FABRICAÇÃO/MODELO 2006/2006 MOTOCICLETA HONDA/CG 125 FAN, ANO DE FABRICAÇÃO/MODELO 2006/2006 2ª VARA JUDICIAL DE PIRAPOZINHO/SP (1890-2023) 1002737-46.2023.8.26.0456",
-    "local": "Vara Judicial De Pirapozinho - SP",
-    "data_leilao": "2027-01-07",
-    "url": "https://www.superbid.net/oferta/motocicleta-honda-cg-125-fan-ano-de-fabricacao-modelo-2006-2006-5106449",
-    "foto_url": "https://ms.sbwebservices.net/photos/2998974b-1523-4099-8170-db03a4ebe726.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/2998974b-1523-4099-8170-db03a4ebe726.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "905",
-    "titulo": "HONDA/CG 125 FAN KS, 2012/2013",
-    "ano": 2012,
-    "km": null,
-    "lance": 2520.0,
-    "fipe": 8774.0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 125 FAN KS, 2012/2013 Marca/Modelo: HONDA/CG 125 FAN KS; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2012/2013; Placa FINAL 1; ; Chassi: ; Motor: JC41E1D757103. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e d",
-    "local": "Cabreuva - Boituva - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-ks-2012-2013-5103909",
-    "foto_url": "https://ms.sbwebservices.net/photos/526d7af5-4bf2-4018-b7a1-be0cf2b2b778.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/526d7af5-4bf2-4018-b7a1-be0cf2b2b778.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
     "lote": "965",
     "titulo": "HONDA/CG 125 FAN KS, 2010/2010",
     "ano": 2010,
@@ -101,26 +61,6 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "861",
-    "titulo": "YAMAHA/YBR 125E, 2001/2001",
-    "ano": 2001,
-    "km": null,
-    "lance": 1620.0,
-    "fipe": 4276.0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — YAMAHA/YBR 125E, 2001/2001 Marca/Modelo: YAMAHA/YBR 125E; Cor: VERMELHA; Categoria: MOTOCICLO; Ano/Modelo: 2001/2001; Placa FINAL 0; ; Chassi: ; Motor: E308E-037214. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h",
-    "local": "Cabreuva - Boituva - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/yamaha-ybr-125e-2001-2001-5103912",
-    "foto_url": "https://ms.sbwebservices.net/photos/688ae368-a5d5-43c0-8830-4b03092ced38.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/688ae368-a5d5-43c0-8830-4b03092ced38.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
     "lote": "957",
     "titulo": "HONDA/C100 BIZ ES, 2000/2001",
     "ano": 2000,
@@ -135,6 +75,26 @@
     "foto_url": "https://ms.sbwebservices.net/photos/38461399-68ac-46b6-9dc0-c57f339444f8.jpg",
     "fotos": [
       "https://ms.sbwebservices.net/photos/38461399-68ac-46b6-9dc0-c57f339444f8.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "861",
+    "titulo": "YAMAHA/YBR 125E, 2001/2001",
+    "ano": 2001,
+    "km": null,
+    "lance": 1620.0,
+    "fipe": 4276.0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — YAMAHA/YBR 125E, 2001/2001 Marca/Modelo: YAMAHA/YBR 125E; Cor: VERMELHA; Categoria: MOTOCICLO; Ano/Modelo: 2001/2001; Placa FINAL 0; ; Chassi: ; Motor: E308E-037214. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h",
+    "local": "Cabreuva - Boituva - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/yamaha-ybr-125e-2001-2001-5103912",
+    "foto_url": "https://ms.sbwebservices.net/photos/688ae368-a5d5-43c0-8830-4b03092ced38.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/688ae368-a5d5-43c0-8830-4b03092ced38.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -341,40 +301,40 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "72",
-    "titulo": "YAMAHA/FACTOR YBR125 K, 2008/2009, PRETA",
-    "ano": 2008,
+    "lote": "99",
+    "titulo": "HONDA/CG150 FAN ESDI, 2015/2015, VERMELHA",
+    "ano": 2015,
     "km": null,
-    "lance": 300.0,
-    "fipe": 6443.0,
+    "lance": 1600.0,
+    "fipe": 12586.0,
     "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:33 • Leilão: CTMAC - CONSERVADOS — YAMAHA/FACTOR YBR125 K, 2008/2009, PRETA LOTE: 72 YAMAHA/FACTOR YBR125 K, 2008/2009, PRETA, NEY0661 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ",
+    "descricao": "Encerramento: 2026-12-07 10:46 • Leilão: CTMAC - CONSERVADOS — HONDA/CG150 FAN ESDI, 2015/2015, VERMELHA LOTE: 99 HONDA/CG150 FAN ESDI, 2015/2015, VERMELHA, QLN2880 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação",
     "local": "Macapá - AP",
     "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/yamaha-factor-ybr125-k-2008-2009-preta-5108920",
-    "foto_url": "https://ms.sbwebservices.net/photos/ea928ca3-dee8-45b4-987e-2b280af5793a.jpg",
+    "url": "https://www.superbid.net/oferta/honda-cg150-fan-esdi-2015-2015-vermelha-5104949",
+    "foto_url": "https://ms.sbwebservices.net/photos/12e53ca2-0a77-454e-b955-16a54844cc2c.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/ea928ca3-dee8-45b4-987e-2b280af5793a.jpg"
+      "https://ms.sbwebservices.net/photos/12e53ca2-0a77-454e-b955-16a54844cc2c.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "73",
-    "titulo": "YAMAHA/FACTOR YBR125 ED, 2011/2011, PRETA",
+    "lote": "75",
+    "titulo": "YAMAHA/FACTOR YBR125 E, 2011/2011, ROXA",
     "ano": 2011,
     "km": null,
-    "lance": 500.0,
+    "lance": 600.0,
     "fipe": 6966.0,
     "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:34 • Leilão: CTMAC - CONSERVADOS — YAMAHA/FACTOR YBR125 ED, 2011/2011, PRETA LOTE: 73 YAMAHA/FACTOR YBR125 ED, 2011/2011, PRETA, NEY0957 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação",
+    "descricao": "Encerramento: 2026-12-07 10:35 • Leilão: CTMAC - CONSERVADOS — YAMAHA/FACTOR YBR125 E, 2011/2011, ROXA LOTE: 75 YAMAHA/FACTOR YBR125 E, 2011/2011, ROXA, NEY3764 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ s",
     "local": "Macapá - AP",
     "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/yamaha-factor-ybr125-ed-2011-2011-preta-5108918",
-    "foto_url": "https://ms.sbwebservices.net/photos/af2ca9a8-af8d-4216-a4ea-6625537b4c2a.jpg",
+    "url": "https://www.superbid.net/oferta/yamaha-factor-ybr125-e-2011-2011-roxa-5108916",
+    "foto_url": "https://ms.sbwebservices.net/photos/c02dedc3-58d0-4e62-be15-d262302a5e8c.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/af2ca9a8-af8d-4216-a4ea-6625537b4c2a.jpg"
+      "https://ms.sbwebservices.net/photos/c02dedc3-58d0-4e62-be15-d262302a5e8c.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -395,86 +355,6 @@
     "foto_url": "https://ms.sbwebservices.net/photos/5dda2fe8-d71a-41a7-8e36-8320bc0745b5.jpg",
     "fotos": [
       "https://ms.sbwebservices.net/photos/5dda2fe8-d71a-41a7-8e36-8320bc0745b5.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "970",
-    "titulo": "HONDA/CG 150 TITAN KS, 2005/2006",
-    "ano": 2005,
-    "km": null,
-    "lance": 2753.8,
-    "fipe": 8183.0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 150 TITAN KS, 2005/2006 Marca/Modelo: HONDA/CG 150 TITAN KS; Cor: AZUL; Categoria: MOTOCICLO; Ano/Modelo: 2005/2006; Placa FINAL 4; ; Chassi: ; Motor: KC08E16803634. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h",
-    "local": "Cabreuva - Boituva - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-150-titan-ks-2005-2006-5103906",
-    "foto_url": "https://ms.sbwebservices.net/photos/c893d479-75f1-48c3-bc82-15d1e4b66f8a.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/c893d479-75f1-48c3-bc82-15d1e4b66f8a.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "79",
-    "titulo": "YAMAHA/T115 CRYPTON ED, 2011/2011, PRATA",
-    "ano": 2011,
-    "km": null,
-    "lance": 500.0,
-    "fipe": 6455.0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:37 • Leilão: CTMAC - CONSERVADOS — YAMAHA/T115 CRYPTON ED, 2011/2011, PRATA LOTE: 79 YAMAHA/T115 CRYPTON ED, 2011/2011, PRATA, NEY6606 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/yamaha-t115-crypton-ed-2011-2011-prata-5108910",
-    "foto_url": "https://ms.sbwebservices.net/photos/1e19f020-f4b5-45a3-9592-861a0a622e3d.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/1e19f020-f4b5-45a3-9592-861a0a622e3d.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "46",
-    "titulo": "JTA/SUZUKI EN125 YES, 2007/2007, VERMELHA",
-    "ano": 2007,
-    "km": null,
-    "lance": 500.0,
-    "fipe": 5432.0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:21 • Leilão: CTMAC - CONSERVADOS — JTA/SUZUKI EN125 YES, 2007/2007, VERMELHA LOTE: 46 JTA/SUZUKI EN125 YES, 2007/2007, VERMELHA, NEQ7466 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/jta-suzuki-en125-yes-2007-2007-vermelha-5108875",
-    "foto_url": "https://ms.sbwebservices.net/photos/1324cb6c-a106-48a6-87d8-2dec7d63eeae.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/1324cb6c-a106-48a6-87d8-2dec7d63eeae.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "14",
-    "titulo": "JTA/SUZUKI EN125 YES SE, 2010/2011, AMARELO",
-    "ano": 2010,
-    "km": null,
-    "lance": 500.0,
-    "fipe": 6142.0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:06 • Leilão: CTMAC - CONSERVADOS — JTA/SUZUKI EN125 YES SE, 2010/2011, AMARELO LOTE: 14 JTA/SUZUKI EN125 YES SE, 2010/2011, AMARELO, NEL6365 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arremata",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/jta-suzuki-en125-yes-se-2010-2011-amarelo-5108855",
-    "foto_url": "https://ms.sbwebservices.net/photos/890c72f3-78c5-4562-801e-9dd76d2dd29a.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/890c72f3-78c5-4562-801e-9dd76d2dd29a.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -701,6 +581,46 @@
   },
   {
     "leiloeiro": "Superbid",
+    "lote": "72",
+    "titulo": "YAMAHA/FACTOR YBR125 K, 2008/2009, PRETA",
+    "ano": 2008,
+    "km": null,
+    "lance": 300.0,
+    "fipe": 6443.0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:33 • Leilão: CTMAC - CONSERVADOS — YAMAHA/FACTOR YBR125 K, 2008/2009, PRETA LOTE: 72 YAMAHA/FACTOR YBR125 K, 2008/2009, PRETA, NEY0661 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/yamaha-factor-ybr125-k-2008-2009-preta-5108920",
+    "foto_url": "https://ms.sbwebservices.net/photos/ea928ca3-dee8-45b4-987e-2b280af5793a.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/ea928ca3-dee8-45b4-987e-2b280af5793a.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "73",
+    "titulo": "YAMAHA/FACTOR YBR125 ED, 2011/2011, PRETA",
+    "ano": 2011,
+    "km": null,
+    "lance": 500.0,
+    "fipe": 6966.0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:34 • Leilão: CTMAC - CONSERVADOS — YAMAHA/FACTOR YBR125 ED, 2011/2011, PRETA LOTE: 73 YAMAHA/FACTOR YBR125 ED, 2011/2011, PRETA, NEY0957 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/yamaha-factor-ybr125-ed-2011-2011-preta-5108918",
+    "foto_url": "https://ms.sbwebservices.net/photos/af2ca9a8-af8d-4216-a4ea-6625537b4c2a.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/af2ca9a8-af8d-4216-a4ea-6625537b4c2a.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
     "lote": "76",
     "titulo": "YAMAHA/FACTOR YBR125 E, 2011/2011, VERMELHA",
     "ano": 2011,
@@ -741,206 +661,6 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "854",
-    "titulo": "HONDA/CG 160 START, 2025/2025",
-    "ano": 2025,
-    "km": null,
-    "lance": 5850.0,
-    "fipe": 18006.0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 160 START, 2025/2025 Marca/Modelo: HONDA/CG 160 START; Cor: PRATA; Categoria: MOTOCICLO; Ano/Modelo: 2025/2025; Placa FINAL 8; ; Chassi: ; Motor: KC25E0S164253. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das",
-    "local": "Cabreuva - Boituva - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-160-start-2025-2025-5102943",
-    "foto_url": "https://ms.sbwebservices.net/photos/da3027ac-a69b-431f-a382-591c4b02f9b2.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/da3027ac-a69b-431f-a382-591c4b02f9b2.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "20",
-    "titulo": "CG 125 TITAN KS - HONDA, 2003/2004, VERDE",
-    "ano": 2003,
-    "km": null,
-    "lance": 1400.0,
-    "fipe": 5860.0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:09 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 125 TITAN KS - HONDA, 2003/2004, VERDE LOTE: 20 CG 125 TITAN KS - HONDA, 2003/2004, VERDE, ALG0E52, PARANAVAI/PR VALOR DE AVALIAÇÃO: 500 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERV",
-    "local": "Paranavai - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/cg-125-titan-ks-honda-2003-2004-verde-5089322",
-    "foto_url": "https://ms.sbwebservices.net/photos/5efd9351-add9-4eb4-9676-2c97982ca088.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/5efd9351-add9-4eb4-9676-2c97982ca088.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "27",
-    "titulo": "CG 150 TITAN KS - HONDA, 2008/2008, VERMELHO",
-    "ano": 2008,
-    "km": null,
-    "lance": 2000.0,
-    "fipe": 8813.0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:13 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 150 TITAN KS - HONDA, 2008/2008, VERMELHO LOTE: 27 CG 150 TITAN KS - HONDA, 2008/2008, VERMELHO, APV8306, PAICANDU/PR VALOR DE AVALIAÇÃO: 800 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: O",
-    "local": "Paicandu - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/cg-150-titan-ks-honda-2008-2008-vermelho-5089310",
-    "foto_url": "https://ms.sbwebservices.net/photos/f862f6f8-1fdb-439b-90a3-0e9c96c7f507.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/f862f6f8-1fdb-439b-90a3-0e9c96c7f507.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "30",
-    "titulo": "CG 125 FAN ES - HONDA, 2010/2010, VERMELHO",
-    "ano": 2010,
-    "km": null,
-    "lance": 3700.0,
-    "fipe": 8343.0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:14 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 125 FAN ES - HONDA, 2010/2010, VERMELHO LOTE:30 CG 125 FAN ES - HONDA, 2010/2010, VERMELHO, ASZ8472, MARIALVA/PR VALOR DE AVALIAÇÃO: 900 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERV",
-    "local": "Marialva - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/cg-125-fan-es-honda-2010-2010-vermelho-5089306",
-    "foto_url": "https://ms.sbwebservices.net/photos/20ba6f56-0761-4eb2-af6b-8c111c1c7b9f.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/20ba6f56-0761-4eb2-af6b-8c111c1c7b9f.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "36",
-    "titulo": "CG150 START - HONDA, 2015/2015, PRETO",
-    "ano": 2015,
-    "km": null,
-    "lance": 3800.0,
-    "fipe": 11727.0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:17 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG150 START - HONDA, 2015/2015, PRETO LOTE: 36 CG150 START - HONDA, 2015/2015, PRETO, AZX4H08, SARANDI/PR VALOR DE AVALIAÇÃO: 1000 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERVAÇÕES: O",
-    "local": "Sarandi - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/cg150-start-honda-2015-2015-preto-5089298",
-    "foto_url": "https://ms.sbwebservices.net/photos/ac78834f-ddaf-4914-a91c-2f75c6f3984b.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/ac78834f-ddaf-4914-a91c-2f75c6f3984b.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "19",
-    "titulo": "CG 125 TITAN KSE - HONDA, 2003/2003, AZUL",
-    "ano": 2003,
-    "km": null,
-    "lance": 1700.0,
-    "fipe": 7421.0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:09 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 125 TITAN KSE - HONDA, 2003/2003, AZUL LOTE: 19 CG 125 TITAN KSE - HONDA, 2003/2003, AZUL, ALC3F11, MARINGA/PR VALOR DE AVALIAÇÃO: 300 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERVAÇ",
-    "local": "Maringa - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/cg-125-titan-kse-honda-2003-2003-azul-5085015",
-    "foto_url": "https://ms.sbwebservices.net/photos/7c48daf6-b0ae-4931-a888-662bc1c709bb.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/7c48daf6-b0ae-4931-a888-662bc1c709bb.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "22",
-    "titulo": "C100 BIZ - HONDA, 2004/2004, PRETO",
-    "ano": 2004,
-    "km": null,
-    "lance": 1700.0,
-    "fipe": 10906.0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:10 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — C100 BIZ - HONDA, 2004/2004, PRETO LOTE: 22 C100 BIZ - HONDA, 2004/2004, PRETO, ALR8D02, SARANDI/PR VALOR DE AVALIAÇÃO: 500 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERVAÇÕES: O prazo p",
-    "local": "Sarandi - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/c100-biz-honda-2004-2004-preto-5085013",
-    "foto_url": "https://ms.sbwebservices.net/photos/0848f817-7ce5-4cf1-ae91-acf1f2166f91.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/0848f817-7ce5-4cf1-ae91-acf1f2166f91.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "33",
-    "titulo": "CG 125 FAN KS - HONDA, 2011/2012, VERMELHO",
-    "ano": 2011,
-    "km": null,
-    "lance": 2000.0,
-    "fipe": 8552.0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:16 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 125 FAN KS - HONDA, 2011/2012, VERMELHO LOTE: 33 CG 125 FAN KS - HONDA, 2011/2012, VERMELHO, AVP3508, MARINGA/PR VALOR DE AVALIAÇÃO: 900 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERV",
-    "local": "Maringa - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/cg-125-fan-ks-honda-2011-2012-vermelho-5089302",
-    "foto_url": "https://ms.sbwebservices.net/photos/6e6f3ea8-542e-452d-a525-a9f8d3a89278.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/6e6f3ea8-542e-452d-a525-a9f8d3a89278.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "8",
-    "titulo": "HONDA/NXR150 BROS ESD, 2008/2008, PRETA",
-    "ano": 2008,
-    "km": null,
-    "lance": 1500.0,
-    "fipe": 7716.0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:03 • Leilão: CTMAC - CONSERVADOS — HONDA/NXR150 BROS ESD, 2008/2008, PRETA LOTE: 8 HONDA/NXR150 BROS ESD, 2008/2008, PRETA, NEI4993 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ se",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-nxr150-bros-esd-2008-2008-preta-5104923",
-    "foto_url": "https://ms.sbwebservices.net/photos/e215c68e-a50d-45f0-a3db-a5e4a8b184cb.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/e215c68e-a50d-45f0-a3db-a5e4a8b184cb.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "17",
-    "titulo": "Mercedes Benz Sprinter Ano/Modelo:2018/2019",
-    "ano": 2018,
-    "km": null,
-    "lance": 54900.0,
-    "fipe": 0,
-    "comitente": "MUNICIPIO DE ITAPIRANGA",
-    "descricao": "Encerramento: 2026-12-31 09:00 • Leilão: Município de Itapiranga/SC — Mercedes Benz Sprinter Ano/Modelo:2018/2019 MERCEDES-BENZ SPRINTER|Tipo:Veículo|Cor:Preta|Ano/Modelo:2018/2019|Placa FINAL 7|UF:SC|Chassi:||Motor:|Status:CIRCULAÇÃO Os bens, objeto do presente leilão, poderão ser vistoriados e examinados no período de 23/11/20",
-    "local": "Com A Município De Itapiranga - SC",
-    "data_leilao": "2026-12-31",
-    "url": "https://www.superbid.net/oferta/mercedes-benz-sprinter-ano-modelo-2018-2019-5085595",
-    "foto_url": "https://ms.sbwebservices.net/photos/fa8f35d2-f858-4941-ab2a-f9e51bad0041.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/fa8f35d2-f858-4941-ab2a-f9e51bad0041.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
     "lote": "51",
     "titulo": "HONDA/CG 125 FAN ES, 2010/2010, AZUL",
     "ano": 2010,
@@ -955,66 +675,6 @@
     "foto_url": "https://ms.sbwebservices.net/photos/ebc153ab-3b54-45ba-bc47-0fd30f70b2e1.jpg",
     "fotos": [
       "https://ms.sbwebservices.net/photos/ebc153ab-3b54-45ba-bc47-0fd30f70b2e1.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "70",
-    "titulo": "YAMAHA/NEO AT115, 2008/2008, PRATA",
-    "ano": 2008,
-    "km": null,
-    "lance": 700.0,
-    "fipe": 4836.0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:32 • Leilão: CTMAC - CONSERVADOS — YAMAHA/NEO AT115, 2008/2008, PRATA LOTE: 70 YAMAHA/NEO AT115, 2008/2008, PRATA, NEY0067 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão desvi",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/yamaha-neo-at115-2008-2008-prata-5104983",
-    "foto_url": "https://ms.sbwebservices.net/photos/1f6b4b90-bda7-4ee8-a82a-02e43f52002b.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/1f6b4b90-bda7-4ee8-a82a-02e43f52002b.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "649",
-    "titulo": "YAMAHA/XTZ150 CROSSER ED, 2014/2015",
-    "ano": 2014,
-    "km": null,
-    "lance": 4320.0,
-    "fipe": 11556.0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — YAMAHA/XTZ150 CROSSER ED, 2014/2015 Marca/Modelo: YAMAHA/XTZ150 CROSSER ED; Cor: LARANJA; Categoria: MOTOCICLO; Ano/Modelo: 2014/2015; Placa FINAL 0; ; Chassi: ; Motor: G3C5E-019627. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h",
-    "local": "São Francisco - Cerquilho - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/yamaha-xtz150-crosser-ed-2014-2015-5103915",
-    "foto_url": "https://ms.sbwebservices.net/photos/9f34c5d7-ba5c-4968-bbd2-4e69edbfaf27.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/9f34c5d7-ba5c-4968-bbd2-4e69edbfaf27.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "693",
-    "titulo": "JTA/SUZUKI BURGMAN I, 2011/2012",
-    "ano": 2011,
-    "km": null,
-    "lance": 1733.55,
-    "fipe": 18587.0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — JTA/SUZUKI BURGMAN I, 2011/2012 Marca/Modelo: JTA/SUZUKI BURGMAN I; Cor: AMARELA; Categoria: MOTONETA; Ano/Modelo: 2011/2012; Placa FINAL 9; ; Chassi: ; Motor: F4B8-BR108558. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h",
-    "local": "Cabreuva - Boituva - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/jta-suzuki-burgman-i-2011-2012-5102951",
-    "foto_url": "https://ms.sbwebservices.net/photos/ec9cca79-d34f-4d0d-ae62-5d38c0a90465.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/ec9cca79-d34f-4d0d-ae62-5d38c0a90465.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -1041,20 +701,80 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "559",
-    "titulo": "VW GOL 1.0",
-    "ano": 2004,
+    "lote": "8",
+    "titulo": "HONDA/NXR150 BROS ESD, 2008/2008, PRETA",
+    "ano": 2008,
     "km": null,
-    "lance": 2000.0,
-    "fipe": 0,
-    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
-    "descricao": "Encerramento: 2027-01-28 13:50 • Leilão: Vara Criminal de Paraíso do Norte/PR — VW GOL 1.0 VW GOL 1.0|Tipo:AUTOMOVEL / PASSAGEIRO|Cor:CINZA|Ano/Modelo:2004/2004|Placa FINAL 9|UF:PR|Chassi:||Motor:X|Status:CIRCULAÇÃO Veículo localizado no patio da 18.ª delegacia regional de polícia de paraíso do norte atraves do telefone: (44) 3431-1202 00",
-    "local": "Vara Criminal De Paraíso Do Norte - PR",
-    "data_leilao": "2027-01-28",
-    "url": "https://www.superbid.net/oferta/vw-gol-1-0-5114635",
-    "foto_url": "https://ms.sbwebservices.net/photos/ec363d27-199b-4757-9dba-b7857e43aec4.jpg",
+    "lance": 1500.0,
+    "fipe": 7716.0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:03 • Leilão: CTMAC - CONSERVADOS — HONDA/NXR150 BROS ESD, 2008/2008, PRETA LOTE: 8 HONDA/NXR150 BROS ESD, 2008/2008, PRETA, NEI4993 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ se",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-nxr150-bros-esd-2008-2008-preta-5104923",
+    "foto_url": "https://ms.sbwebservices.net/photos/e215c68e-a50d-45f0-a3db-a5e4a8b184cb.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/ec363d27-199b-4757-9dba-b7857e43aec4.jpg"
+      "https://ms.sbwebservices.net/photos/e215c68e-a50d-45f0-a3db-a5e4a8b184cb.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "649",
+    "titulo": "YAMAHA/XTZ150 CROSSER ED, 2014/2015",
+    "ano": 2014,
+    "km": null,
+    "lance": 4320.0,
+    "fipe": 11556.0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — YAMAHA/XTZ150 CROSSER ED, 2014/2015 Marca/Modelo: YAMAHA/XTZ150 CROSSER ED; Cor: LARANJA; Categoria: MOTOCICLO; Ano/Modelo: 2014/2015; Placa FINAL 0; ; Chassi: ; Motor: G3C5E-019627. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h",
+    "local": "São Francisco - Cerquilho - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/yamaha-xtz150-crosser-ed-2014-2015-5103915",
+    "foto_url": "https://ms.sbwebservices.net/photos/9f34c5d7-ba5c-4968-bbd2-4e69edbfaf27.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/9f34c5d7-ba5c-4968-bbd2-4e69edbfaf27.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "607",
+    "titulo": "JTA/SUZUKI INTRUDER 250, 1998/1998",
+    "ano": 1998,
+    "km": null,
+    "lance": 2520.0,
+    "fipe": 10264.0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — JTA/SUZUKI INTRUDER 250, 1998/1998 Marca/Modelo: JTA/SUZUKI INTRUDER 250; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 1998/1998; Placa FINAL 7; ; Chassi: ; Motor: J403167760. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12",
+    "local": "São Francisco - Cerquilho - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/jta-suzuki-intruder-250-1998-1998-5103916",
+    "foto_url": "https://ms.sbwebservices.net/photos/907e61f8-7176-4420-9a41-1ae76d523624.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/907e61f8-7176-4420-9a41-1ae76d523624.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "70",
+    "titulo": "YAMAHA/NEO AT115, 2008/2008, PRATA",
+    "ano": 2008,
+    "km": null,
+    "lance": 700.0,
+    "fipe": 4836.0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:32 • Leilão: CTMAC - CONSERVADOS — YAMAHA/NEO AT115, 2008/2008, PRATA LOTE: 70 YAMAHA/NEO AT115, 2008/2008, PRATA, NEY0067 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão desvi",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/yamaha-neo-at115-2008-2008-prata-5104983",
+    "foto_url": "https://ms.sbwebservices.net/photos/1f6b4b90-bda7-4ee8-a82a-02e43f52002b.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/1f6b4b90-bda7-4ee8-a82a-02e43f52002b.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -1081,26 +801,6 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "111",
-    "titulo": "HONDA/BIZ 110I, 2020/2021, BRANCA",
-    "ano": 2020,
-    "km": null,
-    "lance": 2600.0,
-    "fipe": 12704.0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:52 • Leilão: CTMAC - CONSERVADOS — HONDA/BIZ 110I, 2020/2021, BRANCA LOTE: 111 HONDA/BIZ 110I, 2020/2021, BRANCA, QLS8F48 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão desvin",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-biz-110i-2020-2021-branca-5108890",
-    "foto_url": "https://ms.sbwebservices.net/photos/5a8e39d4-56a5-4d89-ae4c-31d972300c1d.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/5a8e39d4-56a5-4d89-ae4c-31d972300c1d.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
     "lote": "462",
     "titulo": "HONDA/CG 150 FAN ESI, 2012/2013",
     "ano": 2012,
@@ -1121,12 +821,112 @@
   },
   {
     "leiloeiro": "Superbid",
+    "lote": "111",
+    "titulo": "HONDA/BIZ 110I, 2020/2021, BRANCA",
+    "ano": 2020,
+    "km": null,
+    "lance": 2600.0,
+    "fipe": 12704.0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:52 • Leilão: CTMAC - CONSERVADOS — HONDA/BIZ 110I, 2020/2021, BRANCA LOTE: 111 HONDA/BIZ 110I, 2020/2021, BRANCA, QLS8F48 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão desvin",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-biz-110i-2020-2021-branca-5108890",
+    "foto_url": "https://ms.sbwebservices.net/photos/5a8e39d4-56a5-4d89-ae4c-31d972300c1d.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/5a8e39d4-56a5-4d89-ae4c-31d972300c1d.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "942",
+    "titulo": "HONDA/CG 150 TITAN EX, 2013/2013",
+    "ano": 2013,
+    "km": null,
+    "lance": 3600.0,
+    "fipe": 7983.0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 150 TITAN EX, 2013/2013 Marca/Modelo: HONDA/CG 150 TITAN EX; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2013/2013; Placa FINAL 1; ; Chassi: ; Motor: KC16E6D522125. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h",
+    "local": "Cabreuva - Boituva - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-cg-150-titan-ex-2013-2013-5102938",
+    "foto_url": "https://ms.sbwebservices.net/photos/665d2d0d-eac8-484f-ab75-57469b03e825.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/665d2d0d-eac8-484f-ab75-57469b03e825.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "181",
+    "titulo": "HONDA/CG 125 FAN KS, 2011/2012",
+    "ano": 2011,
+    "km": null,
+    "lance": 4005.9,
+    "fipe": 8552.0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 125 FAN KS, 2011/2012 Marca/Modelo: HONDA/CG 125 FAN KS; Cor: ROXA; Categoria: MOTOCICLO; Ano/Modelo: 2011/2012; Placa FINAL 0; ; Chassi: ; Motor: JC41E1C475855. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e da",
+    "local": "Pederneiras Tatuí - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-ks-2011-2012-5103922",
+    "foto_url": "https://ms.sbwebservices.net/photos/7561736c-eee0-43dc-8852-381bf4eaa449.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/7561736c-eee0-43dc-8852-381bf4eaa449.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "504",
+    "titulo": "YAMAHA/YBR125I FACTOR ED, 2021/2022",
+    "ano": 2021,
+    "km": null,
+    "lance": 4500.0,
+    "fipe": 6443.0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — YAMAHA/YBR125I FACTOR ED, 2021/2022 Marca/Modelo: YAMAHA/YBR125I FACTOR ED; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2021/2022; Placa FINAL 7; ; Chassi: ; Motor: E3T8E-055905. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h à",
+    "local": "Da Ponte - Laranjal Paulista - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/yamaha-ybr125i-factor-ed-2021-2022-5102969",
+    "foto_url": "https://ms.sbwebservices.net/photos/f79c2d05-be0b-4e29-a192-c6790b58001a.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/f79c2d05-be0b-4e29-a192-c6790b58001a.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "558",
+    "titulo": "HONDA CG 160 START",
+    "ano": 2023,
+    "km": null,
+    "lance": 2600.0,
+    "fipe": 15385.0,
+    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
+    "descricao": "Encerramento: 2027-01-28 13:45 • Leilão: 12ª Vara Criminal de Curitiba/PR — HONDA CG 160 START HONDA CG 160 START|Tipo:MOTOCICLETA|Cor:AZUL|Ano/Modelo:2023/2023|Placa FINAL 4|UF:MG|Chassi:||Motor:|Status:CIRCULAÇÃO MOTOR A REGULARIZAR. informações sobre o bem podem ser consultadas através do telefone (41) 3212-6100 no 2.º CENTRO INTEG",
+    "local": "Vara Criminal De Curitiba - PR",
+    "data_leilao": "2027-01-28",
+    "url": "https://www.superbid.net/oferta/honda-cg-160-start-5114633",
+    "foto_url": "https://ms.sbwebservices.net/photos/50bb5910-7008-4782-822c-65a5797d7063.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/50bb5910-7008-4782-822c-65a5797d7063.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
     "lote": "40",
     "titulo": "HONDA/CG 125 FAN, 2006/2006, PRETA",
     "ano": 2006,
     "km": null,
     "lance": 600.0,
-    "fipe": 0,
+    "fipe": 7550.0,
     "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
     "descricao": "Encerramento: 2026-12-07 10:18 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 FAN, 2006/2006, PRETA LOTE: 40 HONDA/CG 125 FAN, 2006/2006, PRETA, NEO6473 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão desvi",
     "local": "Macapá - AP",
@@ -1141,80 +941,100 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "43",
-    "titulo": "S150 FAZER SED - YAMAHA, 2021/2021, AZUL",
-    "ano": 2021,
+    "lote": "905",
+    "titulo": "HONDA/CG 125 FAN KS, 2012/2013",
+    "ano": 2012,
     "km": null,
-    "lance": 6400.0,
-    "fipe": 0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:21 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — S150 FAZER SED - YAMAHA, 2021/2021, AZUL LOTE: 43 S150 FAZER SED - YAMAHA, 2021/2021, AZUL, RLE0D92, ITAPEMA/SC VALOR DE AVALIAÇÃO: 1500 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) - SEM POSSIBILIDAD",
-    "local": "Itapema - SC",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/s150-fazer-sed-yamaha-2021-2021-azul-5084997",
-    "foto_url": "https://ms.sbwebservices.net/photos/1ff3dd33-7abf-496f-b41d-f1734e4801ee.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/1ff3dd33-7abf-496f-b41d-f1734e4801ee.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "37",
-    "titulo": "49CCJET - SHINERAY, , VERMELHO",
-    "ano": 2026,
-    "km": null,
-    "lance": 500.0,
-    "fipe": 0,
-    "comitente": "Município de Campo Mourão",
-    "descricao": "Encerramento: 2026-12-10 10:18 • Leilão: SEIMOB - CAMPO MOURÃO - 01/2026 - CIRCULAÇÃO — 49CCJET - SHINERAY, , VERMELHO LOTE: 37 49CCJET - SHINERAY, , VERMELHO, SPL 14, VALOR DE AVALIAÇÃO: 300 CHASSI/MOTOR: GRAVAME: OBSERVAÇÕES: O prazo para liberação do veículo é de 30/60 úteis dias após o encerramento do leilão, conforme edital. Avarias poderão",
-    "local": "Campo Mourão",
-    "data_leilao": "2026-12-10",
-    "url": "https://www.superbid.net/oferta/49ccjet-shineray-vermelho-5065177",
-    "foto_url": "https://ms.sbwebservices.net/photos/16b0f35e-f3ba-4157-b0a8-44990f98382b.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/16b0f35e-f3ba-4157-b0a8-44990f98382b.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "103",
-    "titulo": "HONDA/NXR160 BROS ESDD, 2017/2017, VERMELHA",
-    "ano": 2017,
-    "km": null,
-    "lance": 4900.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:48 • Leilão: CTMAC - CONSERVADOS — HONDA/NXR160 BROS ESDD, 2017/2017, VERMELHA LOTE: 103 HONDA/NXR160 BROS ESDD, 2017/2017, VERMELHA, QLO9890 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arremat",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-nxr160-bros-esdd-2017-2017-vermelha-5104943",
-    "foto_url": "https://ms.sbwebservices.net/photos/26102d4e-4ebe-4b79-848b-f0edd3ba0145.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/26102d4e-4ebe-4b79-848b-f0edd3ba0145.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "748",
-    "titulo": "HONDA/CG 160 START, 2022/2022",
-    "ano": 2022,
-    "km": null,
-    "lance": 5400.0,
-    "fipe": 0,
+    "lance": 2520.0,
+    "fipe": 8774.0,
     "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 160 START, 2022/2022 Marca/Modelo: HONDA/CG 160 START; Cor: PRATA; Categoria: MOTOCICLO; Ano/Modelo: 2022/2022; Placa FINAL 7; ; Chassi: ; Motor: KC25E0N063927. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 125 FAN KS, 2012/2013 Marca/Modelo: HONDA/CG 125 FAN KS; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2012/2013; Placa FINAL 1; ; Chassi: ; Motor: JC41E1D757103. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e d",
     "local": "Cabreuva - Boituva - SP",
     "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-160-start-2022-2022-5102950",
-    "foto_url": "https://ms.sbwebservices.net/photos/bfe7a6ee-8aeb-4dd5-87c7-2273ed5c0470.jpg",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-ks-2012-2013-5103909",
+    "foto_url": "https://ms.sbwebservices.net/photos/526d7af5-4bf2-4018-b7a1-be0cf2b2b778.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/bfe7a6ee-8aeb-4dd5-87c7-2273ed5c0470.jpg"
+      "https://ms.sbwebservices.net/photos/526d7af5-4bf2-4018-b7a1-be0cf2b2b778.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "693",
+    "titulo": "JTA/SUZUKI BURGMAN I, 2011/2012",
+    "ano": 2011,
+    "km": null,
+    "lance": 1733.55,
+    "fipe": 18587.0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — JTA/SUZUKI BURGMAN I, 2011/2012 Marca/Modelo: JTA/SUZUKI BURGMAN I; Cor: AMARELA; Categoria: MOTONETA; Ano/Modelo: 2011/2012; Placa FINAL 9; ; Chassi: ; Motor: F4B8-BR108558. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h",
+    "local": "Cabreuva - Boituva - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/jta-suzuki-burgman-i-2011-2012-5102951",
+    "foto_url": "https://ms.sbwebservices.net/photos/ec9cca79-d34f-4d0d-ae62-5d38c0a90465.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/ec9cca79-d34f-4d0d-ae62-5d38c0a90465.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "30",
+    "titulo": "CG 125 FAN ES - HONDA, 2010/2010, VERMELHO",
+    "ano": 2010,
+    "km": null,
+    "lance": 3700.0,
+    "fipe": 8343.0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:14 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 125 FAN ES - HONDA, 2010/2010, VERMELHO LOTE:30 CG 125 FAN ES - HONDA, 2010/2010, VERMELHO, ASZ8472, MARIALVA/PR VALOR DE AVALIAÇÃO: 900 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERV",
+    "local": "Marialva - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/cg-125-fan-es-honda-2010-2010-vermelho-5089306",
+    "foto_url": "https://ms.sbwebservices.net/photos/20ba6f56-0761-4eb2-af6b-8c111c1c7b9f.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/20ba6f56-0761-4eb2-af6b-8c111c1c7b9f.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "17",
+    "titulo": "Mercedes Benz Sprinter Ano/Modelo:2018/2019",
+    "ano": 2018,
+    "km": null,
+    "lance": 54900.0,
+    "fipe": 0,
+    "comitente": "MUNICIPIO DE ITAPIRANGA",
+    "descricao": "Encerramento: 2026-12-31 09:00 • Leilão: Município de Itapiranga/SC — Mercedes Benz Sprinter Ano/Modelo:2018/2019 MERCEDES-BENZ SPRINTER|Tipo:Veículo|Cor:Preta|Ano/Modelo:2018/2019|Placa FINAL 7|UF:SC|Chassi:||Motor:|Status:CIRCULAÇÃO Os bens, objeto do presente leilão, poderão ser vistoriados e examinados no período de 23/11/20",
+    "local": "Com A Município De Itapiranga - SC",
+    "data_leilao": "2026-12-31",
+    "url": "https://www.superbid.net/oferta/mercedes-benz-sprinter-ano-modelo-2018-2019-5085595",
+    "foto_url": "https://ms.sbwebservices.net/photos/fa8f35d2-f858-4941-ab2a-f9e51bad0041.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/fa8f35d2-f858-4941-ab2a-f9e51bad0041.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "1",
+    "titulo": "MOTOCICLETA HONDA/CG 125 FAN, ANO DE FABRICAÇÃO/MODELO 2006/2006",
+    "ano": 2006,
+    "km": null,
+    "lance": 7850.04,
+    "fipe": 7550.0,
+    "comitente": "Tribunal de Justiça de São Paulo",
+    "descricao": "Encerramento: 2027-01-07 14:00 • Leilão: 2ª VARA JUDICIAL DE PIRAPOZINHO/SP  (1890-2023) — MOTOCICLETA HONDA/CG 125 FAN, ANO DE FABRICAÇÃO/MODELO 2006/2006 MOTOCICLETA HONDA/CG 125 FAN, ANO DE FABRICAÇÃO/MODELO 2006/2006 2ª VARA JUDICIAL DE PIRAPOZINHO/SP (1890-2023) 1002737-46.2023.8.26.0456",
+    "local": "Vara Judicial De Pirapozinho - SP",
+    "data_leilao": "2027-01-07",
+    "url": "https://www.superbid.net/oferta/motocicleta-honda-cg-125-fan-ano-de-fabricacao-modelo-2006-2006-5106449",
+    "foto_url": "https://ms.sbwebservices.net/photos/2998974b-1523-4099-8170-db03a4ebe726.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/2998974b-1523-4099-8170-db03a4ebe726.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -1226,7 +1046,7 @@
     "ano": 2013,
     "km": null,
     "lance": 1000.0,
-    "fipe": 0,
+    "fipe": 10945.0,
     "comitente": "Município de Campo Mourão",
     "descricao": "Encerramento: 2026-12-10 10:11 • Leilão: SEIMOB - CAMPO MOURÃO - 01/2026 - CIRCULAÇÃO — CG 150 FAN ESI HONDA, 20013/2013, PRETO LOTE: 23 CG 150 FAN ESI HONDA, 20013/2013, PRETO, AXN3477, PR/PITANGA VALOR DE AVALIAÇÃO: 500 CHASSI/MOTOR: GRAVAME: BV FINANCEIRA OBSERVAÇÕES: O prazo para liberação do veículo é de 30/60 úteis dias após o encerramento",
     "local": "Campo Mourão",
@@ -1241,20 +1061,60 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "763",
-    "titulo": "HONDA/CG 125 TITAN KS, 2004/2004",
+    "lote": "22",
+    "titulo": "C100 BIZ - HONDA, 2004/2004, PRETO",
     "ano": 2004,
     "km": null,
-    "lance": 2736.72,
-    "fipe": 0,
+    "lance": 1700.0,
+    "fipe": 10906.0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:10 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — C100 BIZ - HONDA, 2004/2004, PRETO LOTE: 22 C100 BIZ - HONDA, 2004/2004, PRETO, ALR8D02, SARANDI/PR VALOR DE AVALIAÇÃO: 500 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERVAÇÕES: O prazo p",
+    "local": "Sarandi - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/c100-biz-honda-2004-2004-preto-5085013",
+    "foto_url": "https://ms.sbwebservices.net/photos/0848f817-7ce5-4cf1-ae91-acf1f2166f91.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/0848f817-7ce5-4cf1-ae91-acf1f2166f91.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "854",
+    "titulo": "HONDA/CG 160 START, 2025/2025",
+    "ano": 2025,
+    "km": null,
+    "lance": 5850.0,
+    "fipe": 18006.0,
     "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 125 TITAN KS, 2004/2004 Marca/Modelo: HONDA/CG 125 TITAN KS; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2004/2004; Placa FINAL 6; ; Chassi: ; Motor: JC30E14813963. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 160 START, 2025/2025 Marca/Modelo: HONDA/CG 160 START; Cor: PRATA; Categoria: MOTOCICLO; Ano/Modelo: 2025/2025; Placa FINAL 8; ; Chassi: ; Motor: KC25E0S164253. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das",
     "local": "Cabreuva - Boituva - SP",
     "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-125-titan-ks-2004-2004-5102949",
-    "foto_url": "https://ms.sbwebservices.net/photos/76f1d276-c242-49c2-8189-8f6e028667d1.jpg",
+    "url": "https://www.superbid.net/oferta/honda-cg-160-start-2025-2025-5102943",
+    "foto_url": "https://ms.sbwebservices.net/photos/da3027ac-a69b-431f-a382-591c4b02f9b2.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/76f1d276-c242-49c2-8189-8f6e028667d1.jpg"
+      "https://ms.sbwebservices.net/photos/da3027ac-a69b-431f-a382-591c4b02f9b2.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "1",
+    "titulo": "HONDA CBX 200 STRADA, 2002, preta",
+    "ano": 2002,
+    "km": null,
+    "lance": 3251.86,
+    "fipe": 7441.0,
+    "comitente": "Tribunal De Justiça Do Estado De São Paulo",
+    "descricao": "Encerramento: 2026-12-18 13:00 • Leilão: Vara Única da Comarca de Aguaí/SP — HONDA CBX 200 STRADA, 2002, preta Lote 1 - Uma motocicleta marca HONDA, CBX 200 STRADA, ano/modelo 2002/2002, Placa FINAL 9, chassi final 1060, cor preta. Conforme Auto de Penhora, Depósito e Avaliação , fls. 75 - AUTOS, \"a motocicleta encontra-se parada há ma",
+    "local": "Aguaí - SP",
+    "data_leilao": "2026-12-18",
+    "url": "https://www.superbid.net/oferta/honda-cbx-200-strada-2002-preta-5106787",
+    "foto_url": "https://ms.sbwebservices.net/photos/a822169d-2abe-4ddc-b444-d57737a05064.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/a822169d-2abe-4ddc-b444-d57737a05064.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -1282,59 +1142,19 @@
   {
     "leiloeiro": "Superbid",
     "lote": "1",
-    "titulo": "Motocicleta Honda CG 125 FAN 2008/2008",
-    "ano": 2008,
+    "titulo": "Oportunidade! Moto Honda CG150 2006 em Leilão - Pres. Prudente/SP",
+    "ano": 2006,
     "km": null,
-    "lance": 2500.0,
-    "fipe": 0,
-    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
-    "descricao": "Encerramento: 2026-12-16 14:00 • Leilão: Motocicleta Honda CG 125 FAN 2008 — Motocicleta Honda CG 125 FAN 2008/2008 Motocicleta Honda/CG 125 FAN, ano/modelo 2008/2008, cor preta, Placa FINAL 1, RENAVAM nº 0098.125856-5, chassi nº , motor nº JC30E7 8672192. O veículo encontra-se em mau estado de conservação, conforme constatado no laudo",
-    "local": "Curitiba - PR",
-    "data_leilao": "2026-12-16",
-    "url": "https://www.superbid.net/oferta/motocicleta-honda-cg-125-fan-2008-2008-5064364",
-    "foto_url": "https://ms.sbwebservices.net/photos/11b168ae-99a0-41ca-aa62-0fb2e7a1051f.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/11b168ae-99a0-41ca-aa62-0fb2e7a1051f.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "14",
-    "titulo": "Yamaha XTZ150 Crossers Ano/Modelo:2022/2022",
-    "ano": 2022,
-    "km": null,
-    "lance": 9900.0,
-    "fipe": 0,
-    "comitente": "MUNICIPIO DE ITAPIRANGA",
-    "descricao": "Encerramento: 2026-12-31 09:00 • Leilão: Município de Itapiranga/SC — Yamaha XTZ150 Crossers Ano/Modelo:2022/2022 YAMAHA XTZ150 CROSSERS|Tipo:Veículo|Cor:Preta|Ano/Modelo:2022/2022|Placa FINAL 1|UF:SC|Chassi:|Renavam:|Motor:|Status:CIRCULAÇÃO Os bens, objeto do presente leilão, poderão ser vistoriados e examinados no período de",
-    "local": "Com A Município De Itapiranga - SC",
-    "data_leilao": "2026-12-31",
-    "url": "https://www.superbid.net/oferta/yamaha-xtz150-crossers-ano-modelo-2022-2022-5089874",
-    "foto_url": "https://ms.sbwebservices.net/photos/3c6d5556-4dcd-4e62-a63e-6b6c69bc75fc.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/3c6d5556-4dcd-4e62-a63e-6b6c69bc75fc.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "1",
-    "titulo": "HONDA CBX 200 STRADA, 2002, preta",
-    "ano": 2002,
-    "km": null,
-    "lance": 3251.86,
+    "lance": 4500.0,
     "fipe": 0,
     "comitente": "Tribunal De Justiça Do Estado De São Paulo",
-    "descricao": "Encerramento: 2026-12-18 13:00 • Leilão: Vara Única da Comarca de Aguaí/SP — HONDA CBX 200 STRADA, 2002, preta Lote 1 - Uma motocicleta marca HONDA, CBX 200 STRADA, ano/modelo 2002/2002, Placa FINAL 9, chassi final 1060, cor preta. Conforme Auto de Penhora, Depósito e Avaliação , fls. 75 - AUTOS, \"a motocicleta encontra-se parada há ma",
-    "local": "Aguaí - SP",
-    "data_leilao": "2026-12-18",
-    "url": "https://www.superbid.net/oferta/honda-cbx-200-strada-2002-preta-5106787",
-    "foto_url": "https://ms.sbwebservices.net/photos/a822169d-2abe-4ddc-b444-d57737a05064.jpg",
+    "descricao": "Encerramento: 2026-12-17 14:00 • Leilão: Juizado Especial Cível de Presidente Prudente/SP — Oportunidade! Moto Honda CG150 2006 em Leilão - Pres. Prudente/SP Honda CG150 Motocicleta marca/modelo HONDA/CG 150 TITAN KS, ano/modelo 2006, Placa FINAL 4, chassi . O veículo penhorado encontra-se com pneus em péssimo estado, painel setas e farol quebrados,",
+    "local": "Prudente - SP",
+    "data_leilao": "2026-12-17",
+    "url": "https://www.superbid.net/oferta/oportunidade-moto-honda-cg150-2006-em-leilao-pres-prudente-sp-5070807",
+    "foto_url": "https://ms.sbwebservices.net/photos/20b216ac-5f51-432e-bbe5-f742f198347f.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/a822169d-2abe-4ddc-b444-d57737a05064.jpg"
+      "https://ms.sbwebservices.net/photos/20b216ac-5f51-432e-bbe5-f742f198347f.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -1361,80 +1181,20 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "1",
-    "titulo": "Oportunidade! Moto Honda CG150 2006 em Leilão - Pres. Prudente/SP",
-    "ano": 2006,
+    "lote": "763",
+    "titulo": "HONDA/CG 125 TITAN KS, 2004/2004",
+    "ano": 2004,
     "km": null,
-    "lance": 4500.0,
-    "fipe": 0,
-    "comitente": "Tribunal De Justiça Do Estado De São Paulo",
-    "descricao": "Encerramento: 2026-12-17 14:00 • Leilão: Juizado Especial Cível de Presidente Prudente/SP — Oportunidade! Moto Honda CG150 2006 em Leilão - Pres. Prudente/SP Honda CG150 Motocicleta marca/modelo HONDA/CG 150 TITAN KS, ano/modelo 2006, Placa FINAL 4, chassi . O veículo penhorado encontra-se com pneus em péssimo estado, painel setas e farol quebrados,",
-    "local": "Prudente - SP",
-    "data_leilao": "2026-12-17",
-    "url": "https://www.superbid.net/oferta/oportunidade-moto-honda-cg150-2006-em-leilao-pres-prudente-sp-5070807",
-    "foto_url": "https://ms.sbwebservices.net/photos/20b216ac-5f51-432e-bbe5-f742f198347f.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/20b216ac-5f51-432e-bbe5-f742f198347f.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "827",
-    "titulo": "HONDA/C100 BIZ ES, 2001/2002",
-    "ano": 2001,
-    "km": null,
-    "lance": 1959.65,
+    "lance": 2736.72,
     "fipe": 0,
     "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/C100 BIZ ES, 2001/2002 Marca/Modelo: HONDA/C100 BIZ ES; Cor: AZUL; Categoria: MOTONETA; Ano/Modelo: 2001/2002; Placa FINAL 8; ; Chassi: ; Motor: HA07E12013442. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 125 TITAN KS, 2004/2004 Marca/Modelo: HONDA/CG 125 TITAN KS; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2004/2004; Placa FINAL 6; ; Chassi: ; Motor: JC30E14813963. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h",
     "local": "Cabreuva - Boituva - SP",
     "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-c100-biz-es-2001-2002-5102946",
-    "foto_url": "https://ms.sbwebservices.net/photos/3e311ed8-ce94-474a-9d5e-762c8a82090d.jpg",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-titan-ks-2004-2004-5102949",
+    "foto_url": "https://ms.sbwebservices.net/photos/76f1d276-c242-49c2-8189-8f6e028667d1.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/3e311ed8-ce94-474a-9d5e-762c8a82090d.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "11",
-    "titulo": "Yamaha XTZ150 Crossers Ano/Modelo:2022/2022",
-    "ano": 2022,
-    "km": null,
-    "lance": 9900.0,
-    "fipe": 0,
-    "comitente": "MUNICIPIO DE ITAPIRANGA",
-    "descricao": "Encerramento: 2026-12-31 09:00 • Leilão: Município de Itapiranga/SC — Yamaha XTZ150 Crossers Ano/Modelo:2022/2022 YAMAHA XTZ150 CROSSERS|Tipo:Veículo|Cor:Preta|Ano/Modelo:2022/2022|Placa FINAL 1|UF:SC|Chassi:|Renavam:|Motor:|Status:CIRCULAÇÃO Os bens, objeto do presente leilão, poderão ser vistoriados e examinados no período de",
-    "local": "Com A Município De Itapiranga - SC",
-    "data_leilao": "2026-12-31",
-    "url": "https://www.superbid.net/oferta/yamaha-xtz150-crossers-ano-modelo-2022-2022-5085605",
-    "foto_url": "https://ms.sbwebservices.net/photos/9f2d9b7b-876d-494c-95e7-b54cefb2e0ea.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/9f2d9b7b-876d-494c-95e7-b54cefb2e0ea.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "767",
-    "titulo": "HONDA/CG 160 START, 2017/2018",
-    "ano": 2017,
-    "km": null,
-    "lance": 4320.0,
-    "fipe": 0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 160 START, 2017/2018 Marca/Modelo: HONDA/CG 160 START; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2017/2018; Placa FINAL 9; ; Chassi: ; Motor: KC25E0J005963. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das",
-    "local": "Cabreuva - Boituva - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-160-start-2017-2018-5102948",
-    "foto_url": "https://ms.sbwebservices.net/photos/853bd318-6a2a-42db-8a59-3f70b6910e5f.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/853bd318-6a2a-42db-8a59-3f70b6910e5f.jpg"
+      "https://ms.sbwebservices.net/photos/76f1d276-c242-49c2-8189-8f6e028667d1.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -1461,20 +1221,20 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "547",
-    "titulo": "HONDA CG 125 TITAN KS",
-    "ano": 2003,
+    "lote": "767",
+    "titulo": "HONDA/CG 160 START, 2017/2018",
+    "ano": 2017,
     "km": null,
-    "lance": 800.0,
+    "lance": 4320.0,
     "fipe": 0,
-    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
-    "descricao": "Encerramento: 2027-01-28 12:50 • Leilão: 3ª Vara Criminal de Ponta Grossa/PR — HONDA CG 125 TITAN KS HONDA CG 125 TITAN KS|Tipo:MOTOCICLETA|Cor:PRETA|Ano/Modelo:2003/2003|Placa FINAL 8|UF:PR|Chassi:||Motor:JC30E14803194|Status:CIRCULAÇÃO 0017971-12.2026.8.16.0019 3ª Vara Criminal de Ponta Grossa/PR",
-    "local": "Vara Criminal De Ponta Grossa - PR",
-    "data_leilao": "2027-01-28",
-    "url": "https://www.superbid.net/oferta/honda-cg-125-titan-ks-5107884",
-    "foto_url": "https://ms.sbwebservices.net/photos/78cf65f5-fe2a-4da6-9b9a-b8b4ad084869.jpg",
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 160 START, 2017/2018 Marca/Modelo: HONDA/CG 160 START; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2017/2018; Placa FINAL 9; ; Chassi: ; Motor: KC25E0J005963. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das",
+    "local": "Cabreuva - Boituva - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-cg-160-start-2017-2018-5102948",
+    "foto_url": "https://ms.sbwebservices.net/photos/853bd318-6a2a-42db-8a59-3f70b6910e5f.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/78cf65f5-fe2a-4da6-9b9a-b8b4ad084869.jpg"
+      "https://ms.sbwebservices.net/photos/853bd318-6a2a-42db-8a59-3f70b6910e5f.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -1521,26 +1281,6 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "899",
-    "titulo": "HONDA/NX-4 FALCON, 2004/2004",
-    "ano": 2004,
-    "km": null,
-    "lance": 5220.0,
-    "fipe": 0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/NX-4 FALCON, 2004/2004 Marca/Modelo: HONDA/NX-4 FALCON; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2004/2004; Placa FINAL 2; ; Chassi: ; Motor: ND07E-4016229. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 1",
-    "local": "Cabreuva - Boituva - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-nx-4-falcon-2004-2004-5102941",
-    "foto_url": "https://ms.sbwebservices.net/photos/bf372241-b7f6-4aa6-8cf0-c339b10b82cf.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/bf372241-b7f6-4aa6-8cf0-c339b10b82cf.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
     "lote": "900",
     "titulo": "HONDA/NX-4 FALCON, 2004/2004",
     "ano": 2004,
@@ -1575,26 +1315,6 @@
     "foto_url": "https://ms.sbwebservices.net/photos/94bad245-947f-4fea-acf5-1a55b4af886f.jpg",
     "fotos": [
       "https://ms.sbwebservices.net/photos/94bad245-947f-4fea-acf5-1a55b4af886f.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "849",
-    "titulo": "HONDA/CG 160 FAN, 2018/2019",
-    "ano": 2018,
-    "km": null,
-    "lance": 4410.0,
-    "fipe": 0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 160 FAN, 2018/2019 Marca/Modelo: HONDA/CG 160 FAN; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2018/2019; Placa FINAL 9; ; Chassi: ; Motor: KC22E0K001270. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h",
-    "local": "Cabreuva - Boituva - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-160-fan-2018-2019-5102944",
-    "foto_url": "https://ms.sbwebservices.net/photos/285e4bf3-3380-42d6-99e3-c8d4b6a42689.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/285e4bf3-3380-42d6-99e3-c8d4b6a42689.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -1655,46 +1375,6 @@
     "foto_url": "https://ms.sbwebservices.net/photos/fed58d6a-31d1-41a0-b602-3fd570e5b091.jpg",
     "fotos": [
       "https://ms.sbwebservices.net/photos/fed58d6a-31d1-41a0-b602-3fd570e5b091.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "40",
-    "titulo": "YAMAHA - YAMAHA, 2020/2021, PRETO",
-    "ano": 2020,
-    "km": null,
-    "lance": 2100.0,
-    "fipe": 0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:19 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — YAMAHA - YAMAHA, 2020/2021, PRETO LOTE: 40 YAMAHA - YAMAHA, 2020/2021, PRETO, BEV8H72, MARINGA/PR VALOR DE AVALIAÇÃO: 1500 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: AL.FID./BANCO PAN SA OB",
-    "local": "Maringa - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/yamaha-yamaha-2020-2021-preto-5085003",
-    "foto_url": "https://ms.sbwebservices.net/photos/eef49b29-c277-442a-b410-6b090f053278.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/eef49b29-c277-442a-b410-6b090f053278.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "41",
-    "titulo": "CG 125 FAN KS - HONDA, 2012/2013, AZUL",
-    "ano": 2012,
-    "km": null,
-    "lance": 2400.0,
-    "fipe": 0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:20 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 125 FAN KS - HONDA, 2012/2013, AZUL LOTE: 41 CG 125 FAN KS - HONDA, 2012/2013, AZUL, FAY0H92, SARANDI/PR VALOR DE AVALIAÇÃO: 800 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERVAÇÕES: O",
-    "local": "Sarandi - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/cg-125-fan-ks-honda-2012-2013-azul-5085001",
-    "foto_url": "https://ms.sbwebservices.net/photos/861e5297-71f5-48eb-8957-a70f84f9033d.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/861e5297-71f5-48eb-8957-a70f84f9033d.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -1841,66 +1521,6 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "100",
-    "titulo": "YAMAHA/YS150 FAZER ED, 2015/2015, VERMELHA",
-    "ano": 2015,
-    "km": null,
-    "lance": 800.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:47 • Leilão: CTMAC - CONSERVADOS — YAMAHA/YS150 FAZER ED, 2015/2015, VERMELHA LOTE: 100 YAMAHA/YS150 FAZER ED, 2015/2015, VERMELHA, QLN3674 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arremataç",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/yamaha-ys150-fazer-ed-2015-2015-vermelha-5108896",
-    "foto_url": "https://ms.sbwebservices.net/photos/b8f7fa64-b1e6-4169-b1e8-06f8f6384f5e.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/b8f7fa64-b1e6-4169-b1e8-06f8f6384f5e.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "109",
-    "titulo": "YAMAHA/FZ25 FAZER, 2020/2020, VERMELHA",
-    "ano": 2020,
-    "km": null,
-    "lance": 5600.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:51 • Leilão: CTMAC - CONSERVADOS — YAMAHA/FZ25 FAZER, 2020/2020, VERMELHA LOTE: 109 YAMAHA/FZ25 FAZER, 2020/2020, VERMELHA, QLS2G89 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ se",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/yamaha-fz25-fazer-2020-2020-vermelha-5108894",
-    "foto_url": "https://ms.sbwebservices.net/photos/9a5cb19a-18e9-4977-9fe8-51a564939f5d.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/9a5cb19a-18e9-4977-9fe8-51a564939f5d.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "113",
-    "titulo": "HONDA/BIZ 125, 2024/2024, VERMELHA",
-    "ano": 2024,
-    "km": null,
-    "lance": 3400.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:53 • Leilão: CTMAC - CONSERVADOS — HONDA/BIZ 125, 2024/2024, VERMELHA LOTE: 113 HONDA/BIZ 125, 2024/2024, VERMELHA, SAM3I78 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão desv",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-biz-125-2024-2024-vermelha-5108892",
-    "foto_url": "https://ms.sbwebservices.net/photos/ea1eefe6-33cf-4a67-b8f9-34c700db16dc.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/ea1eefe6-33cf-4a67-b8f9-34c700db16dc.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
     "lote": "59",
     "titulo": "HONDA/CG 125 FAN ES, 2010/2011, VERMELHA",
     "ano": 2010,
@@ -1915,26 +1535,6 @@
     "foto_url": "https://ms.sbwebservices.net/photos/4e4402be-76e1-48cd-88b1-9fd03ff7552b.jpg",
     "fotos": [
       "https://ms.sbwebservices.net/photos/4e4402be-76e1-48cd-88b1-9fd03ff7552b.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "43",
-    "titulo": "HONDA/CG 150 TITAN KS, 2007/2008, VERMELHA",
-    "ano": 2007,
-    "km": null,
-    "lance": 2000.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:20 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 150 TITAN KS, 2007/2008, VERMELHA LOTE: 43 HONDA/CG 150 TITAN KS, 2007/2008, VERMELHA, NEP6800 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arremataçã",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-cg-150-titan-ks-2007-2008-vermelha-5108873",
-    "foto_url": "https://ms.sbwebservices.net/photos/c9b37ec4-da48-45aa-80b3-9678ff8d5346.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/c9b37ec4-da48-45aa-80b3-9678ff8d5346.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -2015,26 +1615,6 @@
     "foto_url": "https://ms.sbwebservices.net/photos/c556e40e-2783-4806-ab5b-5fea73f21798.jpg",
     "fotos": [
       "https://ms.sbwebservices.net/photos/c556e40e-2783-4806-ab5b-5fea73f21798.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "95",
-    "titulo": "HONDA/CG 150 FAN ESI, 2012/2013, AMARELO",
-    "ano": 2012,
-    "km": null,
-    "lance": 600.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:44 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 150 FAN ESI, 2012/2013, AMARELO LOTE: 95 HONDA/CG 150 FAN ESI, 2012/2013, AMARELO, NFA9342 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-cg-150-fan-esi-2012-2013-amarelo-5104955",
-    "foto_url": "https://ms.sbwebservices.net/photos/8dd930a0-ccb1-442a-a44e-1bcd8a2b7ee8.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/8dd930a0-ccb1-442a-a44e-1bcd8a2b7ee8.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -2301,40 +1881,120 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "569",
-    "titulo": "HONDA/BIZ 125 KS",
-    "ano": 2009,
+    "lote": "24",
+    "titulo": "HONDA/CG150 FAN ESDI, 2011/2011, VERMELHA",
+    "ano": 2011,
     "km": null,
-    "lance": 1680.0,
+    "lance": 1000.0,
     "fipe": 0,
-    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
-    "descricao": "Encerramento: 2027-01-28 14:40 • Leilão: Vara Criminal de Cianorte/PR — HONDA/BIZ 125 KS HONDA/BIZ 125 KS|Tipo:MOTONETA|Cor:ROSA|Ano/Modelo:2009/2010|Placa FINAL 3|UF:PR|Chassi:||Motor:JC42E1A105767|Status:CIRCULAÇÃO O veículo está localizado no pátio da Delegacia de Polícia Civil de Cianorte, contato através do telefone (44) 3637",
-    "local": "Vara Criminal De Cianorte - PR",
-    "data_leilao": "2027-01-28",
-    "url": "https://www.superbid.net/oferta/honda-biz-125-ks-5115112",
-    "foto_url": "https://ms.sbwebservices.net/photos/99d9144f-b708-44e3-a44a-3e05cd9d3084.jpg",
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:11 • Leilão: CTMAC - CONSERVADOS — HONDA/CG150 FAN ESDI, 2011/2011, VERMELHA LOTE: 24 HONDA/CG150 FAN ESDI, 2011/2011, VERMELHA, NEN4291 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg150-fan-esdi-2011-2011-vermelha-5108867",
+    "foto_url": "https://ms.sbwebservices.net/photos/85c759ad-c1e5-4821-b732-839882912ca0.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/99d9144f-b708-44e3-a44a-3e05cd9d3084.jpg"
+      "https://ms.sbwebservices.net/photos/85c759ad-c1e5-4821-b732-839882912ca0.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "554",
-    "titulo": "YAMAHA XT 660R",
-    "ano": 2008,
+    "lote": "34",
+    "titulo": "HONDA/CG 125 FAN KS, 2011/2011, PRETA",
+    "ano": 2011,
     "km": null,
-    "lance": 16440.0,
+    "lance": 300.0,
     "fipe": 0,
-    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
-    "descricao": "Encerramento: 2027-01-28 13:25 • Leilão: 2ª Vara Criminal de Maringá/PR — YAMAHA XT 660R YAMAHA XT 660R|Tipo:MOTOCICLETA|Cor:PRETA|Ano/Modelo:2008 / 2008|Placa FINAL 1|UF:PR|Chassi:||Motor:M307E008930|Status:CIRCULAÇÃO Localizado no pátio da 09 ª subdivisão policial de maringá. Atraves do telefone: (44) 3309-3100 0023923-51.2021.8.1",
-    "local": "Vara Criminal De Maringá - PR",
-    "data_leilao": "2027-01-28",
-    "url": "https://www.superbid.net/oferta/yamaha-xt-660r-5112386",
-    "foto_url": "https://ms.sbwebservices.net/photos/91fcdc37-2a09-47fd-8e27-d228dfc331bb.jpg",
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:15 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 FAN KS, 2011/2011, PRETA LOTE: 34 HONDA/CG 125 FAN KS, 2011/2011, PRETA, NEN8535 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-ks-2011-2011-preta-5108871",
+    "foto_url": "https://ms.sbwebservices.net/photos/29ed9b3c-96ab-4341-9dea-85ddce748a88.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/91fcdc37-2a09-47fd-8e27-d228dfc331bb.jpg"
+      "https://ms.sbwebservices.net/photos/29ed9b3c-96ab-4341-9dea-85ddce748a88.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "86",
+    "titulo": "HONDA/POP100, 2007/2008, PRETA",
+    "ano": 2007,
+    "km": null,
+    "lance": 1100.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:40 • Leilão: CTMAC - CONSERVADOS — HONDA/POP100, 2007/2008, PRETA LOTE: 86 HONDA/POP100, 2007/2008, PRETA, NFA3649 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão desvinculadas",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-pop100-2007-2008-preta-5104971",
+    "foto_url": "https://ms.sbwebservices.net/photos/0015a179-d15d-4b68-89a5-d1e8402626df.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/0015a179-d15d-4b68-89a5-d1e8402626df.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "64",
+    "titulo": "HONDA/CG 125 TITAN KS, 2000/2001, AZUL",
+    "ano": 2000,
+    "km": null,
+    "lance": 500.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:29 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 TITAN KS, 2000/2001, AZUL LOTE: 64 HONDA/CG 125 TITAN KS, 2000/2001, AZUL, NEW7030 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ ser",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-titan-ks-2000-2001-azul-5104990",
+    "foto_url": "https://ms.sbwebservices.net/photos/f374340f-61d7-4dba-8900-b916165a2ce5.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/f374340f-61d7-4dba-8900-b916165a2ce5.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "34",
+    "titulo": "CG 150 FAN ESI - HONDA, 2012/2012, PRETO",
+    "ano": 2012,
+    "km": null,
+    "lance": 2000.0,
+    "fipe": 0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:16 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 150 FAN ESI - HONDA, 2012/2012, PRETO LOTE: 34 CG 150 FAN ESI - HONDA, 2012/2012, PRETO, AVT4814, LOANDA/PR VALOR DE AVALIAÇÃO: 500 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: ALIENACAO F",
+    "local": "Loanda - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/cg-150-fan-esi-honda-2012-2012-preto-5085007",
+    "foto_url": "https://ms.sbwebservices.net/photos/e73c78c2-e355-4929-bcf8-2f4c9d298b43.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/e73c78c2-e355-4929-bcf8-2f4c9d298b43.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "100",
+    "titulo": "YAMAHA/YS150 FAZER ED, 2015/2015, VERMELHA",
+    "ano": 2015,
+    "km": null,
+    "lance": 800.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:47 • Leilão: CTMAC - CONSERVADOS — YAMAHA/YS150 FAZER ED, 2015/2015, VERMELHA LOTE: 100 YAMAHA/YS150 FAZER ED, 2015/2015, VERMELHA, QLN3674 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arremataç",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/yamaha-ys150-fazer-ed-2015-2015-vermelha-5108896",
+    "foto_url": "https://ms.sbwebservices.net/photos/b8f7fa64-b1e6-4169-b1e8-06f8f6384f5e.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/b8f7fa64-b1e6-4169-b1e8-06f8f6384f5e.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -2361,20 +2021,20 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "158",
-    "titulo": "HONDA/CG 125 FAN, 2008/2008",
-    "ano": 2008,
+    "lote": "12",
+    "titulo": "Motocicleta Yamaha FZR 1000 Genesis Sportbike",
+    "ano": 0,
     "km": null,
-    "lance": 2894.04,
+    "lance": 20000.0,
     "fipe": 0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 125 FAN, 2008/2008 Marca/Modelo: HONDA/CG 125 FAN; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2008/2008; Placa FINAL 1; ; Chassi: ; Motor: JC30E78664338. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h",
-    "local": "Pederneiras Tatuí - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-2008-2008-5103923",
-    "foto_url": "https://ms.sbwebservices.net/photos/e25e4516-e212-48a4-95e6-b53116425c65.jpg",
+    "comitente": "COMERCIO DE METAIS PALMARES LTDA",
+    "descricao": "Encerramento: 2026-12-01 10:04 • Leilão: Empilhadeiras, Gerador, Serra fita e Expositores — Motocicleta Yamaha FZR 1000 Genesis Sportbike Motocicleta Yamaha FZR 1000 Genesis na cor branca com detalhes em vermelho e azul. O veículo apresenta carenagens frontais e laterais com marcas de uso, como arranhões e pequenos desgastes, e adesivos de fábrica vi",
+    "local": "São Paulo - SP",
+    "data_leilao": "2026-12-01",
+    "url": "https://www.superbid.net/oferta/motocicleta-yamaha-fzr-1000-genesis-sportbike-5113374",
+    "foto_url": "https://ms.sbwebservices.net/photos/9024195c-d267-4cbb-8f67-301d5a32be00.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/e25e4516-e212-48a4-95e6-b53116425c65.jpg"
+      "https://ms.sbwebservices.net/photos/9024195c-d267-4cbb-8f67-301d5a32be00.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -2401,66 +2061,6 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "1",
-    "titulo": "Motocicleta Yamaha/XTZ250 Tenere, 2015/2015, azul em Curitiba/PR",
-    "ano": 2015,
-    "km": null,
-    "lance": 12000.0,
-    "fipe": 0,
-    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
-    "descricao": "Encerramento: 2027-02-27 09:55 • Leilão: 21ª VARA CÍVEL DE CURITIBA/PR — Motocicleta Yamaha/XTZ250 Tenere, 2015/2015, azul em Curitiba/PR Yamaha 250 Motocicleta Yamaha/XTZ250, Espécie/Tipo: Motocicleta -5 Chassi: Placa FINAL 2 Tenere Município: Manaus Ano de Fabricação/Modelo: 2015 / 2015 Combustível: GASOLINA Cor: Azul Categoria:",
-    "local": "Azul Em Curitiba - PR",
-    "data_leilao": "2027-02-27",
-    "url": "https://www.superbid.net/oferta/motocicleta-yamaha-xtz250-tenere-2015-2015-azul-em-curitiba-pr-5121361",
-    "foto_url": "https://ms.sbwebservices.net/photos/88efaa07-bd98-4b1d-80de-9cd91a007e25.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/88efaa07-bd98-4b1d-80de-9cd91a007e25.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "106",
-    "titulo": "HONDA/CB250F TWISTER CBS, 2018/2019, BRANCA",
-    "ano": 2018,
-    "km": null,
-    "lance": 3700.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:50 • Leilão: CTMAC - CONSERVADOS — HONDA/CB250F TWISTER CBS, 2018/2019, BRANCA LOTE: 106 HONDA/CB250F TWISTER CBS, 2018/2019, BRANCA, QLQ6326 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arremat",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-cb250f-twister-cbs-2018-2019-branca-5104937",
-    "foto_url": "https://ms.sbwebservices.net/photos/88e285c9-fa4c-433e-a5d5-f442e91bacea.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/88e285c9-fa4c-433e-a5d5-f442e91bacea.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "11",
-    "titulo": "HONDA/CG 150 SPORT, 2006/2007, CINZA",
-    "ano": 2006,
-    "km": null,
-    "lance": 1000.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:04 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 150 SPORT, 2006/2007, CINZA LOTE: 11 HONDA/CG 150 SPORT, 2006/2007, CINZA, NEL1830 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão d",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-cg-150-sport-2006-2007-cinza-5108885",
-    "foto_url": "https://ms.sbwebservices.net/photos/ec40a45f-0668-40fc-a5e3-c1f7bd883299.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/ec40a45f-0668-40fc-a5e3-c1f7bd883299.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
     "lote": "503",
     "titulo": "HONDA/CB250F TWISTER A S, 2020/2020",
     "ano": 2020,
@@ -2481,60 +2081,60 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "38",
-    "titulo": "CB 250F TWISTER - HONDA, 2017/2017, BRANCA",
-    "ano": 2017,
+    "lote": "60",
+    "titulo": "HONDA/CG 150 TITAN KS, 2007/2007",
+    "ano": 2007,
     "km": null,
-    "lance": 3600.0,
-    "fipe": 0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:18 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CB 250F TWISTER - HONDA, 2017/2017, BRANCA LOTE: 38 CB 250F TWISTER - HONDA, 2017/2017, BRANCA, BBJ5D20, MARINGA/PR VALOR DE AVALIAÇÃO: 1500 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: AL.FI",
-    "local": "Maringa - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/cb-250f-twister-honda-2017-2017-branca-5089296",
-    "foto_url": "https://ms.sbwebservices.net/photos/0d5aac4f-bda7-4a33-83d9-7f0b045a71d9.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/0d5aac4f-bda7-4a33-83d9-7f0b045a71d9.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "44",
-    "titulo": "CG 160 TITAN - HONDA, 2023/2023, VERMELHO",
-    "ano": 2023,
-    "km": null,
-    "lance": 7500.0,
-    "fipe": 0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:21 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 160 TITAN - HONDA, 2023/2023, VERMELHO LOTE: 44 CG 160 TITAN - HONDA, 2023/2023, VERMELHO, SEG2F26, MARINGA/PR VALOR DE AVALIAÇÃO: 2000 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: AL.FID.",
-    "local": "Maringa - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/cg-160-titan-honda-2023-2023-vermelho-5084995",
-    "foto_url": "https://ms.sbwebservices.net/photos/db6fc0d6-80e1-40f9-a989-a56de7c17d5a.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/db6fc0d6-80e1-40f9-a989-a56de7c17d5a.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "990",
-    "titulo": "KAWASAKI/Z800, 2015/2016 (PLACA DE SANTA CATARINA)",
-    "ano": 2015,
-    "km": null,
-    "lance": 14285.95,
+    "lance": 3107.16,
     "fipe": 0,
     "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — KAWASAKI/Z800, 2015/2016 (PLACA DE SANTA CATARINA) Veículo do Estado do Santa Catarina: Regularização conforme os procedimentos estabelecidos pelo estado de origem. Cor Diverge: Regularização por conta do arrematante. | Marca/Modelo: KAWASAKI/Z800; Cor: PRETA;",
-    "local": "Cabreuva - Boituva - SP",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 150 TITAN KS, 2007/2007 Marca/Modelo: HONDA/CG 150 TITAN KS; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2007/2007; Placa FINAL 8; ; Chassi: ; Motor: KC08E17165168. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h",
+    "local": "Pederneiras Tatuí - SP",
     "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/kawasaki-z800-2015-2016-placa-de-santa-catarina-5102935",
-    "foto_url": "https://ms.sbwebservices.net/photos/d54ba13e-73ff-4ed5-a310-993cbb2de2a8.jpg",
+    "url": "https://www.superbid.net/oferta/honda-cg-150-titan-ks-2007-2007-5103927",
+    "foto_url": "https://ms.sbwebservices.net/photos/bc0c3fdb-d49b-4ae7-bae0-da0101ff41d6.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/d54ba13e-73ff-4ed5-a310-993cbb2de2a8.jpg"
+      "https://ms.sbwebservices.net/photos/bc0c3fdb-d49b-4ae7-bae0-da0101ff41d6.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "15",
+    "titulo": "Honda Biz 110I Ano/Modelo:2020/2021",
+    "ano": 2020,
+    "km": null,
+    "lance": 8700.0,
+    "fipe": 0,
+    "comitente": "MUNICIPIO DE ITAPIRANGA",
+    "descricao": "Encerramento: 2026-12-31 09:00 • Leilão: Município de Itapiranga/SC — Honda Biz 110I Ano/Modelo:2020/2021 HONDA BIZ 110I|Tipo:Veículo|Cor:Vermelha|Ano/Modelo:2020/2021|Placa FINAL 8|UF:SC|Chassi:|Renavam:|Motor:|Status:CIRCULAÇÃO Os bens, objeto do presente leilão, poderão ser vistoriados e examinados no período de 23/11/2026 a",
+    "local": "Com A Município De Itapiranga - SC",
+    "data_leilao": "2026-12-31",
+    "url": "https://www.superbid.net/oferta/honda-biz-110i-ano-modelo-2020-2021-5085598",
+    "foto_url": "https://ms.sbwebservices.net/photos/e136a8c7-50e4-4d50-831b-5f4c6a370a52.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/e136a8c7-50e4-4d50-831b-5f4c6a370a52.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "569",
+    "titulo": "HONDA/BIZ 125 KS",
+    "ano": 2009,
+    "km": null,
+    "lance": 1680.0,
+    "fipe": 0,
+    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
+    "descricao": "Encerramento: 2027-01-28 14:40 • Leilão: Vara Criminal de Cianorte/PR — HONDA/BIZ 125 KS HONDA/BIZ 125 KS|Tipo:MOTONETA|Cor:ROSA|Ano/Modelo:2009/2010|Placa FINAL 3|UF:PR|Chassi:||Motor:JC42E1A105767|Status:CIRCULAÇÃO O veículo está localizado no pátio da Delegacia de Polícia Civil de Cianorte, contato através do telefone (44) 3637",
+    "local": "Vara Criminal De Cianorte - PR",
+    "data_leilao": "2027-01-28",
+    "url": "https://www.superbid.net/oferta/honda-biz-125-ks-5115112",
+    "foto_url": "https://ms.sbwebservices.net/photos/99d9144f-b708-44e3-a44a-3e05cd9d3084.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/99d9144f-b708-44e3-a44a-3e05cd9d3084.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -2581,6 +2181,326 @@
   },
   {
     "leiloeiro": "Superbid",
+    "lote": "158",
+    "titulo": "HONDA/CG 125 FAN, 2008/2008",
+    "ano": 2008,
+    "km": null,
+    "lance": 2894.04,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 125 FAN, 2008/2008 Marca/Modelo: HONDA/CG 125 FAN; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2008/2008; Placa FINAL 1; ; Chassi: ; Motor: JC30E78664338. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h",
+    "local": "Pederneiras Tatuí - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-2008-2008-5103923",
+    "foto_url": "https://ms.sbwebservices.net/photos/e25e4516-e212-48a4-95e6-b53116425c65.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/e25e4516-e212-48a4-95e6-b53116425c65.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "990",
+    "titulo": "KAWASAKI/Z800, 2015/2016 (PLACA DE SANTA CATARINA)",
+    "ano": 2015,
+    "km": null,
+    "lance": 14285.95,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — KAWASAKI/Z800, 2015/2016 (PLACA DE SANTA CATARINA) Veículo do Estado do Santa Catarina: Regularização conforme os procedimentos estabelecidos pelo estado de origem. Cor Diverge: Regularização por conta do arrematante. | Marca/Modelo: KAWASAKI/Z800; Cor: PRETA;",
+    "local": "Cabreuva - Boituva - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/kawasaki-z800-2015-2016-placa-de-santa-catarina-5102935",
+    "foto_url": "https://ms.sbwebservices.net/photos/d54ba13e-73ff-4ed5-a310-993cbb2de2a8.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/d54ba13e-73ff-4ed5-a310-993cbb2de2a8.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "38",
+    "titulo": "CB 250F TWISTER - HONDA, 2017/2017, BRANCA",
+    "ano": 2017,
+    "km": null,
+    "lance": 3600.0,
+    "fipe": 0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:18 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CB 250F TWISTER - HONDA, 2017/2017, BRANCA LOTE: 38 CB 250F TWISTER - HONDA, 2017/2017, BRANCA, BBJ5D20, MARINGA/PR VALOR DE AVALIAÇÃO: 1500 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: AL.FI",
+    "local": "Maringa - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/cb-250f-twister-honda-2017-2017-branca-5089296",
+    "foto_url": "https://ms.sbwebservices.net/photos/0d5aac4f-bda7-4a33-83d9-7f0b045a71d9.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/0d5aac4f-bda7-4a33-83d9-7f0b045a71d9.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "1",
+    "titulo": "Motocicleta Yamaha/XTZ250 Tenere, 2015/2015, azul em Curitiba/PR",
+    "ano": 2015,
+    "km": null,
+    "lance": 12000.0,
+    "fipe": 0,
+    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
+    "descricao": "Encerramento: 2027-02-27 09:55 • Leilão: 21ª VARA CÍVEL DE CURITIBA/PR — Motocicleta Yamaha/XTZ250 Tenere, 2015/2015, azul em Curitiba/PR Yamaha 250 Motocicleta Yamaha/XTZ250, Espécie/Tipo: Motocicleta -5 Chassi: Placa FINAL 2 Tenere Município: Manaus Ano de Fabricação/Modelo: 2015 / 2015 Combustível: GASOLINA Cor: Azul Categoria:",
+    "local": "Azul Em Curitiba - PR",
+    "data_leilao": "2027-02-27",
+    "url": "https://www.superbid.net/oferta/motocicleta-yamaha-xtz250-tenere-2015-2015-azul-em-curitiba-pr-5121361",
+    "foto_url": "https://ms.sbwebservices.net/photos/88efaa07-bd98-4b1d-80de-9cd91a007e25.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/88efaa07-bd98-4b1d-80de-9cd91a007e25.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "106",
+    "titulo": "HONDA/CB250F TWISTER CBS, 2018/2019, BRANCA",
+    "ano": 2018,
+    "km": null,
+    "lance": 3700.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:50 • Leilão: CTMAC - CONSERVADOS — HONDA/CB250F TWISTER CBS, 2018/2019, BRANCA LOTE: 106 HONDA/CB250F TWISTER CBS, 2018/2019, BRANCA, QLQ6326 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arremat",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cb250f-twister-cbs-2018-2019-branca-5104937",
+    "foto_url": "https://ms.sbwebservices.net/photos/88e285c9-fa4c-433e-a5d5-f442e91bacea.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/88e285c9-fa4c-433e-a5d5-f442e91bacea.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "41",
+    "titulo": "CG 125 FAN KS - HONDA, 2012/2013, AZUL",
+    "ano": 2012,
+    "km": null,
+    "lance": 2400.0,
+    "fipe": 0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:20 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 125 FAN KS - HONDA, 2012/2013, AZUL LOTE: 41 CG 125 FAN KS - HONDA, 2012/2013, AZUL, FAY0H92, SARANDI/PR VALOR DE AVALIAÇÃO: 800 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERVAÇÕES: O",
+    "local": "Sarandi - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/cg-125-fan-ks-honda-2012-2013-azul-5085001",
+    "foto_url": "https://ms.sbwebservices.net/photos/861e5297-71f5-48eb-8957-a70f84f9033d.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/861e5297-71f5-48eb-8957-a70f84f9033d.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "547",
+    "titulo": "HONDA CG 125 TITAN KS",
+    "ano": 2003,
+    "km": null,
+    "lance": 800.0,
+    "fipe": 0,
+    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
+    "descricao": "Encerramento: 2027-01-28 12:50 • Leilão: 3ª Vara Criminal de Ponta Grossa/PR — HONDA CG 125 TITAN KS HONDA CG 125 TITAN KS|Tipo:MOTOCICLETA|Cor:PRETA|Ano/Modelo:2003/2003|Placa FINAL 8|UF:PR|Chassi:||Motor:JC30E14803194|Status:CIRCULAÇÃO 0017971-12.2026.8.16.0019 3ª Vara Criminal de Ponta Grossa/PR",
+    "local": "Vara Criminal De Ponta Grossa - PR",
+    "data_leilao": "2027-01-28",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-titan-ks-5107884",
+    "foto_url": "https://ms.sbwebservices.net/photos/78cf65f5-fe2a-4da6-9b9a-b8b4ad084869.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/78cf65f5-fe2a-4da6-9b9a-b8b4ad084869.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "554",
+    "titulo": "YAMAHA XT 660R",
+    "ano": 2008,
+    "km": null,
+    "lance": 16440.0,
+    "fipe": 0,
+    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
+    "descricao": "Encerramento: 2027-01-28 13:25 • Leilão: 2ª Vara Criminal de Maringá/PR — YAMAHA XT 660R YAMAHA XT 660R|Tipo:MOTOCICLETA|Cor:PRETA|Ano/Modelo:2008 / 2008|Placa FINAL 1|UF:PR|Chassi:||Motor:M307E008930|Status:CIRCULAÇÃO Localizado no pátio da 09 ª subdivisão policial de maringá. Atraves do telefone: (44) 3309-3100 0023923-51.2021.8.1",
+    "local": "Vara Criminal De Maringá - PR",
+    "data_leilao": "2027-01-28",
+    "url": "https://www.superbid.net/oferta/yamaha-xt-660r-5112386",
+    "foto_url": "https://ms.sbwebservices.net/photos/91fcdc37-2a09-47fd-8e27-d228dfc331bb.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/91fcdc37-2a09-47fd-8e27-d228dfc331bb.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "44",
+    "titulo": "CG 160 TITAN - HONDA, 2023/2023, VERMELHO",
+    "ano": 2023,
+    "km": null,
+    "lance": 7500.0,
+    "fipe": 0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:21 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 160 TITAN - HONDA, 2023/2023, VERMELHO LOTE: 44 CG 160 TITAN - HONDA, 2023/2023, VERMELHO, SEG2F26, MARINGA/PR VALOR DE AVALIAÇÃO: 2000 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: AL.FID.",
+    "local": "Maringa - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/cg-160-titan-honda-2023-2023-vermelho-5084995",
+    "foto_url": "https://ms.sbwebservices.net/photos/db6fc0d6-80e1-40f9-a989-a56de7c17d5a.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/db6fc0d6-80e1-40f9-a989-a56de7c17d5a.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "40",
+    "titulo": "YAMAHA - YAMAHA, 2020/2021, PRETO",
+    "ano": 2020,
+    "km": null,
+    "lance": 2100.0,
+    "fipe": 0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:19 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — YAMAHA - YAMAHA, 2020/2021, PRETO LOTE: 40 YAMAHA - YAMAHA, 2020/2021, PRETO, BEV8H72, MARINGA/PR VALOR DE AVALIAÇÃO: 1500 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: AL.FID./BANCO PAN SA OB",
+    "local": "Maringa - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/yamaha-yamaha-2020-2021-preto-5085003",
+    "foto_url": "https://ms.sbwebservices.net/photos/eef49b29-c277-442a-b410-6b090f053278.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/eef49b29-c277-442a-b410-6b090f053278.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "109",
+    "titulo": "YAMAHA/FZ25 FAZER, 2020/2020, VERMELHA",
+    "ano": 2020,
+    "km": null,
+    "lance": 5600.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:51 • Leilão: CTMAC - CONSERVADOS — YAMAHA/FZ25 FAZER, 2020/2020, VERMELHA LOTE: 109 YAMAHA/FZ25 FAZER, 2020/2020, VERMELHA, QLS2G89 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ se",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/yamaha-fz25-fazer-2020-2020-vermelha-5108894",
+    "foto_url": "https://ms.sbwebservices.net/photos/9a5cb19a-18e9-4977-9fe8-51a564939f5d.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/9a5cb19a-18e9-4977-9fe8-51a564939f5d.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "43",
+    "titulo": "HONDA/CG 150 TITAN KS, 2007/2008, VERMELHA",
+    "ano": 2007,
+    "km": null,
+    "lance": 2000.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:20 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 150 TITAN KS, 2007/2008, VERMELHA LOTE: 43 HONDA/CG 150 TITAN KS, 2007/2008, VERMELHA, NEP6800 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arremataçã",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg-150-titan-ks-2007-2008-vermelha-5108873",
+    "foto_url": "https://ms.sbwebservices.net/photos/c9b37ec4-da48-45aa-80b3-9678ff8d5346.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/c9b37ec4-da48-45aa-80b3-9678ff8d5346.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "899",
+    "titulo": "HONDA/NX-4 FALCON, 2004/2004",
+    "ano": 2004,
+    "km": null,
+    "lance": 5220.0,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/NX-4 FALCON, 2004/2004 Marca/Modelo: HONDA/NX-4 FALCON; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2004/2004; Placa FINAL 2; ; Chassi: ; Motor: ND07E-4016229. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 1",
+    "local": "Cabreuva - Boituva - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-nx-4-falcon-2004-2004-5102941",
+    "foto_url": "https://ms.sbwebservices.net/photos/bf372241-b7f6-4aa6-8cf0-c339b10b82cf.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/bf372241-b7f6-4aa6-8cf0-c339b10b82cf.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "849",
+    "titulo": "HONDA/CG 160 FAN, 2018/2019",
+    "ano": 2018,
+    "km": null,
+    "lance": 4410.0,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 160 FAN, 2018/2019 Marca/Modelo: HONDA/CG 160 FAN; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2018/2019; Placa FINAL 9; ; Chassi: ; Motor: KC22E0K001270. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h",
+    "local": "Cabreuva - Boituva - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-cg-160-fan-2018-2019-5102944",
+    "foto_url": "https://ms.sbwebservices.net/photos/285e4bf3-3380-42d6-99e3-c8d4b6a42689.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/285e4bf3-3380-42d6-99e3-c8d4b6a42689.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "95",
+    "titulo": "HONDA/CG 150 FAN ESI, 2012/2013, AMARELO",
+    "ano": 2012,
+    "km": null,
+    "lance": 600.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:44 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 150 FAN ESI, 2012/2013, AMARELO LOTE: 95 HONDA/CG 150 FAN ESI, 2012/2013, AMARELO, NFA9342 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg-150-fan-esi-2012-2013-amarelo-5104955",
+    "foto_url": "https://ms.sbwebservices.net/photos/8dd930a0-ccb1-442a-a44e-1bcd8a2b7ee8.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/8dd930a0-ccb1-442a-a44e-1bcd8a2b7ee8.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "827",
+    "titulo": "HONDA/C100 BIZ ES, 2001/2002",
+    "ano": 2001,
+    "km": null,
+    "lance": 1959.65,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/C100 BIZ ES, 2001/2002 Marca/Modelo: HONDA/C100 BIZ ES; Cor: AZUL; Categoria: MOTONETA; Ano/Modelo: 2001/2002; Placa FINAL 8; ; Chassi: ; Motor: HA07E12013442. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h",
+    "local": "Cabreuva - Boituva - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-c100-biz-es-2001-2002-5102946",
+    "foto_url": "https://ms.sbwebservices.net/photos/3e311ed8-ce94-474a-9d5e-762c8a82090d.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/3e311ed8-ce94-474a-9d5e-762c8a82090d.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
     "lote": "1",
     "titulo": "Motocicleta Honda CG 160 Fan 2019/2020",
     "ano": 2019,
@@ -2602,39 +2522,19 @@
   {
     "leiloeiro": "Superbid",
     "lote": "1",
-    "titulo": "Motocicleta Yamaha/YBR 125E 2004",
-    "ano": 2004,
+    "titulo": "JTA/SUZUKI AN125, 07/07, Amarela",
+    "ano": 2007,
     "km": null,
-    "lance": 4000.0,
+    "lance": 3504.59,
     "fipe": 0,
-    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
-    "descricao": "Encerramento: 2026-12-01 10:00 • Leilão: 2ª Vara Descentralizada do Bairro Novo (SC) V.F — Motocicleta Yamaha/YBR 125E 2004 Yamaha YBR YAMAHA/YBR125E|TipMOTOCICLETA|Cor:PRATA|Ano/Modelo:2004/2004|Placa FINAL 4|UF:PR|Chassi:||Motor:|Status:CIRCULAÇÃO; Situação do Veículo: BLOQUEIO JUDICIAL; O veículo em regular estado de conservação, pintura desgasta",
-    "local": "São Lucas - Marechal Cândido Rondon - PR",
-    "data_leilao": "2026-12-01",
-    "url": "https://www.superbid.net/oferta/motocicleta-yamaha-ybr-125e-2004-5063221",
-    "foto_url": "https://ms.sbwebservices.net/photos/b92be604-78a0-4fe1-b185-39dde7a7f848.jpg",
+    "comitente": "Tribunal De Justiça Do Estado De São Paulo",
+    "descricao": "Encerramento: 2026-12-18 13:00 • Leilão: 2ª Vara Judicial da Comarca de Pitangueiras/SP — JTA/SUZUKI AN125, 07/07, Amarela Suzuki Yes 01 (um) veículo JTA/SUZUKI AN125, ano de fabricação/modelo 2007, cor AMARELA, placas DQZ 2848, em regular estado de conservação e em funcionamento. Débitos: &nbsp; Licenciamento 2026: R$ 174,08 Dívida Ativa: Nada con",
+    "local": "Índice De Correção Monetária Do Tj - SP",
+    "data_leilao": "2026-12-18",
+    "url": "https://www.superbid.net/oferta/jta-suzuki-an125-07-07-amarela-5069236",
+    "foto_url": "https://ms.sbwebservices.net/photos/2e8ba86d-b78b-4785-8163-8dd64de84060.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/b92be604-78a0-4fe1-b185-39dde7a7f848.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "782",
-    "titulo": "YAMAHA/FACTOR YBR125 K, 2010/2010",
-    "ano": 2010,
-    "km": null,
-    "lance": 2998.35,
-    "fipe": 0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — YAMAHA/FACTOR YBR125 K, 2010/2010 Marca/Modelo: YAMAHA/FACTOR YBR125 K; Cor: VERMELHA; Categoria: MOTOCICLO; Ano/Modelo: 2010/2010; Placa FINAL 5; ; Chassi: ; Motor: E3D1E-119267. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às",
-    "local": "Cabreuva - Boituva - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/yamaha-factor-ybr125-k-2010-2010-5103913",
-    "foto_url": "https://ms.sbwebservices.net/photos/5011b8d8-b723-4580-b6f8-0a2ecc3b2443.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/5011b8d8-b723-4580-b6f8-0a2ecc3b2443.jpg"
+      "https://ms.sbwebservices.net/photos/2e8ba86d-b78b-4785-8163-8dd64de84060.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -2662,19 +2562,59 @@
   {
     "leiloeiro": "Superbid",
     "lote": "1",
-    "titulo": "JTA/SUZUKI AN125, 07/07, Amarela",
-    "ano": 2007,
+    "titulo": "Honda/XLX 250R, ano 86/86, preta",
+    "ano": 1986,
     "km": null,
-    "lance": 3504.59,
+    "lance": 6946.48,
     "fipe": 0,
     "comitente": "Tribunal De Justiça Do Estado De São Paulo",
-    "descricao": "Encerramento: 2026-12-18 13:00 • Leilão: 2ª Vara Judicial da Comarca de Pitangueiras/SP — JTA/SUZUKI AN125, 07/07, Amarela Suzuki Yes 01 (um) veículo JTA/SUZUKI AN125, ano de fabricação/modelo 2007, cor AMARELA, placas DQZ 2848, em regular estado de conservação e em funcionamento. Débitos: &nbsp; Licenciamento 2026: R$ 174,08 Dívida Ativa: Nada con",
+    "descricao": "Encerramento: 2027-01-27 14:00 • Leilão: 3ª Vara Cível da Comarca de São Carlos/SP — Honda/XLX 250R, ano 86/86, preta Honda XLX250 Motocicleta Honda/XLX 250R, Placa FINAL 0, ano fabricação 1986, ano modelo 1986, preta, gasolina, em nome de Alex Sandro Piassi. Débitos: Licenciamento 2026: R$ 174,08; Licenciamento 2025: R$ 221,60; Licenciamento",
     "local": "Índice De Correção Monetária Do Tj - SP",
-    "data_leilao": "2026-12-18",
-    "url": "https://www.superbid.net/oferta/jta-suzuki-an125-07-07-amarela-5069236",
-    "foto_url": "https://ms.sbwebservices.net/photos/2e8ba86d-b78b-4785-8163-8dd64de84060.jpg",
+    "data_leilao": "2027-01-27",
+    "url": "https://www.superbid.net/oferta/honda-xlx-250r-ano-86-86-preta-5113783",
+    "foto_url": "https://ms.sbwebservices.net/photos/f5b58e0b-0baa-4561-995a-4a01615573b8.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/2e8ba86d-b78b-4785-8163-8dd64de84060.jpg"
+      "https://ms.sbwebservices.net/photos/f5b58e0b-0baa-4561-995a-4a01615573b8.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "1",
+    "titulo": "Motocicleta Yamaha/YBR 125E 2004",
+    "ano": 2004,
+    "km": null,
+    "lance": 4000.0,
+    "fipe": 0,
+    "comitente": "TRIBUNAL DE JUSTICA DO PARANA",
+    "descricao": "Encerramento: 2026-12-01 10:00 • Leilão: 2ª Vara Descentralizada do Bairro Novo (SC) V.F — Motocicleta Yamaha/YBR 125E 2004 Yamaha YBR YAMAHA/YBR125E|TipMOTOCICLETA|Cor:PRATA|Ano/Modelo:2004/2004|Placa FINAL 4|UF:PR|Chassi:||Motor:|Status:CIRCULAÇÃO; Situação do Veículo: BLOQUEIO JUDICIAL; O veículo em regular estado de conservação, pintura desgasta",
+    "local": "São Lucas - Marechal Cândido Rondon - PR",
+    "data_leilao": "2026-12-01",
+    "url": "https://www.superbid.net/oferta/motocicleta-yamaha-ybr-125e-2004-5063221",
+    "foto_url": "https://ms.sbwebservices.net/photos/b92be604-78a0-4fe1-b185-39dde7a7f848.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/b92be604-78a0-4fe1-b185-39dde7a7f848.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "1",
+    "titulo": "MOTOCICLETA HONDA/BIZ 125 EX 2013/2013",
+    "ano": 2013,
+    "km": null,
+    "lance": 12083.67,
+    "fipe": 0,
+    "comitente": "Tribunal De Justiça Do Estado De São Paulo",
+    "descricao": "Encerramento: 2027-02-05 15:00 • Leilão: 1ª VARA CÍVEL DA COMARCA DE ITAPEVA/SP — MOTOCICLETA HONDA/BIZ 125 EX 2013/2013 Motocicleta Honda/Biz 125 EX, cor: branca, Placa FINAL 4, ano /modelo 2013/2013, renavam 00556248767, chassi . YELUM SEGUROS S/A Lidiane de Oliveira Lima 1ª VARA CÍVEL DA COMARCA DE ITAPEVA/SP 0000041-30.2023.8.26.0270",
+    "local": "Vara Cível Da Comarca De Itapeva - SP",
+    "data_leilao": "2027-02-05",
+    "url": "https://www.superbid.net/oferta/motocicleta-honda-biz-125-ex-2013-2013-5060199",
+    "foto_url": "https://ms.sbwebservices.net/photos/c06c1d27-ad67-4352-bee1-9536ca5b9035.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/c06c1d27-ad67-4352-bee1-9536ca5b9035.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -2722,66 +2662,6 @@
   {
     "leiloeiro": "Superbid",
     "lote": "1",
-    "titulo": "MOTOCICLETA HONDA/BIZ 125 EX 2013/2013",
-    "ano": 2013,
-    "km": null,
-    "lance": 12083.67,
-    "fipe": 0,
-    "comitente": "Tribunal De Justiça Do Estado De São Paulo",
-    "descricao": "Encerramento: 2027-02-05 15:00 • Leilão: 1ª VARA CÍVEL DA COMARCA DE ITAPEVA/SP — MOTOCICLETA HONDA/BIZ 125 EX 2013/2013 Motocicleta Honda/Biz 125 EX, cor: branca, Placa FINAL 4, ano /modelo 2013/2013, renavam 00556248767, chassi . YELUM SEGUROS S/A Lidiane de Oliveira Lima 1ª VARA CÍVEL DA COMARCA DE ITAPEVA/SP 0000041-30.2023.8.26.0270",
-    "local": "Vara Cível Da Comarca De Itapeva - SP",
-    "data_leilao": "2027-02-05",
-    "url": "https://www.superbid.net/oferta/motocicleta-honda-biz-125-ex-2013-2013-5060199",
-    "foto_url": "https://ms.sbwebservices.net/photos/c06c1d27-ad67-4352-bee1-9536ca5b9035.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/c06c1d27-ad67-4352-bee1-9536ca5b9035.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "16",
-    "titulo": "Chevrolet  Spin Ano/Modelo:2022/2023",
-    "ano": 2022,
-    "km": null,
-    "lance": 40800.0,
-    "fipe": 0,
-    "comitente": "MUNICIPIO DE ITAPIRANGA",
-    "descricao": "Encerramento: 2026-12-31 09:00 • Leilão: Município de Itapiranga/SC — Chevrolet Spin Ano/Modelo:2022/2023 CHEVROLET SPIN|Tipo:Veículo|Cor:Branca|Ano/Modelo:2022/2023|Placa FINAL 3|UF:SC|Chassi:|Renavam:|Motor:|Status:CIRCULAÇÃO Os bens, objeto do presente leilão, poderão ser vistoriados e examinados no período de 23/11/2026 a 30",
-    "local": "Com A Município De Itapiranga - SC",
-    "data_leilao": "2026-12-31",
-    "url": "https://www.superbid.net/oferta/chevrolet-spin-ano-modelo-2022-2023-5085596",
-    "foto_url": "https://ms.sbwebservices.net/photos/5d6df817-c3a0-4f4e-8a1d-a03a72475d15.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/5d6df817-c3a0-4f4e-8a1d-a03a72475d15.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "1",
-    "titulo": "Honda/XLX 250R, ano 86/86, preta",
-    "ano": 1986,
-    "km": null,
-    "lance": 6946.48,
-    "fipe": 0,
-    "comitente": "Tribunal De Justiça Do Estado De São Paulo",
-    "descricao": "Encerramento: 2027-01-27 14:00 • Leilão: 3ª Vara Cível da Comarca de São Carlos/SP — Honda/XLX 250R, ano 86/86, preta Honda XLX250 Motocicleta Honda/XLX 250R, Placa FINAL 0, ano fabricação 1986, ano modelo 1986, preta, gasolina, em nome de Alex Sandro Piassi. Débitos: Licenciamento 2026: R$ 174,08; Licenciamento 2025: R$ 221,60; Licenciamento",
-    "local": "Índice De Correção Monetária Do Tj - SP",
-    "data_leilao": "2027-01-27",
-    "url": "https://www.superbid.net/oferta/honda-xlx-250r-ano-86-86-preta-5113783",
-    "foto_url": "https://ms.sbwebservices.net/photos/f5b58e0b-0baa-4561-995a-4a01615573b8.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/f5b58e0b-0baa-4561-995a-4a01615573b8.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "1",
     "titulo": "Honda C100 Biz ES, 05/05, vermelha",
     "ano": 2005,
     "km": null,
@@ -2801,80 +2681,20 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "13",
-    "titulo": "Yamaha XTZ150 Crossers Ano/Modelo:2022/2022",
-    "ano": 2022,
+    "lote": "788",
+    "titulo": "SUNDOWN/MAX 125 SED, 2007/2007",
+    "ano": 2007,
     "km": null,
-    "lance": 9900.0,
-    "fipe": 0,
-    "comitente": "MUNICIPIO DE ITAPIRANGA",
-    "descricao": "Encerramento: 2026-12-31 09:00 • Leilão: Município de Itapiranga/SC — Yamaha XTZ150 Crossers Ano/Modelo:2022/2022 YAMAHA XTZ150 CROSSERS|Tipo:Veículo|Cor:Preta|Ano/Modelo:2022/2022|Placa FINAL 1|UF:SC|Chassi:||Motor:|Status:CIRCULAÇÃO Os bens, objeto do presente leilão, poderão ser vistoriados e examinados no período de 23/11/20",
-    "local": "Com A Município De Itapiranga - SC",
-    "data_leilao": "2026-12-31",
-    "url": "https://www.superbid.net/oferta/yamaha-xtz150-crossers-ano-modelo-2022-2022-5085599",
-    "foto_url": "https://ms.sbwebservices.net/photos/c87f47c4-790b-49c6-9473-46bcee075dfd.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/c87f47c4-790b-49c6-9473-46bcee075dfd.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "565",
-    "titulo": "HONDA/POP 110I, 2024/2024",
-    "ano": 2024,
-    "km": null,
-    "lance": 4050.0,
+    "lance": 1108.44,
     "fipe": 0,
     "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/POP 110I, 2024/2024 Marca/Modelo: HONDA/POP 110I; Cor: BRANCA; Categoria: MOTOCICLO; Ano/Modelo: 2024/2024; Placa FINAL 3; ; Chassi: ; Motor: JB01E0R053140. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h30",
-    "local": "Da Ponte - Laranjal Paulista - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-pop-110i-2024-2024-5102960",
-    "foto_url": "https://ms.sbwebservices.net/photos/7573d363-e3f6-413b-b2ff-96cb192226a6.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/7573d363-e3f6-413b-b2ff-96cb192226a6.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "569",
-    "titulo": "YAMAHA/FACTOR YBR125 ED, 2012/2012",
-    "ano": 2012,
-    "km": null,
-    "lance": 2520.0,
-    "fipe": 0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — YAMAHA/FACTOR YBR125 ED, 2012/2012 Marca/Modelo: YAMAHA/FACTOR YBR125 ED; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2012/2012; Placa FINAL 8; ; Chassi: ; Motor: E3G7E-056971. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às",
-    "local": "Da Ponte - Laranjal Paulista - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/yamaha-factor-ybr125-ed-2012-2012-5102959",
-    "foto_url": "https://ms.sbwebservices.net/photos/72942a25-3607-4315-8a6b-e0511eebc688.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/72942a25-3607-4315-8a6b-e0511eebc688.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "906",
-    "titulo": "HONDA/CG 125 FAN, 2008/2008",
-    "ano": 2008,
-    "km": null,
-    "lance": 1800.0,
-    "fipe": 0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 125 FAN, 2008/2008 Marca/Modelo: HONDA/CG 125 FAN; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2008/2008; Placa FINAL 2; ; Chassi: ; Motor: JC30E78652078. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — SUNDOWN/MAX 125 SED, 2007/2007 Marca/Modelo: SUNDOWN/MAX 125 SED; Cor: VERMELHA; Categoria: MOTOCICLO; Ano/Modelo: 2007/2007; Placa FINAL 3; ; Chassi: ; Motor: JCF7057216. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e d",
     "local": "Cabreuva - Boituva - SP",
     "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-2008-2008-5102940",
-    "foto_url": "https://ms.sbwebservices.net/photos/a0503f20-b9a5-44ff-8248-7f2c6580021e.jpg",
+    "url": "https://www.superbid.net/oferta/sundown-max-125-sed-2007-2007-5102947",
+    "foto_url": "https://ms.sbwebservices.net/photos/0ad0f91e-2f16-4c00-a880-ce3731dc59f3.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/a0503f20-b9a5-44ff-8248-7f2c6580021e.jpg"
+      "https://ms.sbwebservices.net/photos/0ad0f91e-2f16-4c00-a880-ce3731dc59f3.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -2895,6 +2715,26 @@
     "foto_url": "https://ms.sbwebservices.net/photos/2ba65e1e-1df1-4497-aa5e-49b114be10cf.jpg",
     "fotos": [
       "https://ms.sbwebservices.net/photos/2ba65e1e-1df1-4497-aa5e-49b114be10cf.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "565",
+    "titulo": "HONDA/POP 110I, 2024/2024",
+    "ano": 2024,
+    "km": null,
+    "lance": 4050.0,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/POP 110I, 2024/2024 Marca/Modelo: HONDA/POP 110I; Cor: BRANCA; Categoria: MOTOCICLO; Ano/Modelo: 2024/2024; Placa FINAL 3; ; Chassi: ; Motor: JB01E0R053140. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h30",
+    "local": "Da Ponte - Laranjal Paulista - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-pop-110i-2024-2024-5102960",
+    "foto_url": "https://ms.sbwebservices.net/photos/7573d363-e3f6-413b-b2ff-96cb192226a6.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/7573d363-e3f6-413b-b2ff-96cb192226a6.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -3001,26 +2841,6 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "24",
-    "titulo": "SUZUKI INTRUDER 125 - JTA, 2008/2008, AZUL",
-    "ano": 2008,
-    "km": null,
-    "lance": 1100.0,
-    "fipe": 0,
-    "comitente": "Município de Campo Mourão",
-    "descricao": "Encerramento: 2026-12-10 10:11 • Leilão: SEIMOB - CAMPO MOURÃO - 01/2026 - CIRCULAÇÃO — SUZUKI INTRUDER 125 - JTA, 2008/2008, AZUL LOTE: 24 SUZUKI INTRUDER 125 - JTA, 2008/2008, AZUL, DZU0059, SÃO PAULO / SP VALOR DE AVALIAÇÃO: 500 CHASSI/MOTOR: GRAVAME: OBSERVAÇÕES: O prazo para liberação do veículo é de 30/60 úteis dias após o encerramento do l",
-    "local": "São Paulo - SP",
-    "data_leilao": "2026-12-10",
-    "url": "https://www.superbid.net/oferta/suzuki-intruder-125-jta-2008-2008-azul-5063524",
-    "foto_url": "https://ms.sbwebservices.net/photos/77f8676a-80a1-44a2-85e5-d737d4d1dc71.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/77f8676a-80a1-44a2-85e5-d737d4d1dc71.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
     "lote": "33",
     "titulo": "49CCJET - SHINERAY, , PRETO",
     "ano": 2026,
@@ -3041,120 +2861,160 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "926",
-    "titulo": "HONDA/CG 160 START, 2023/2024",
-    "ano": 2023,
+    "lote": "569",
+    "titulo": "YAMAHA/FACTOR YBR125 ED, 2012/2012",
+    "ano": 2012,
     "km": null,
-    "lance": 5400.0,
+    "lance": 2520.0,
     "fipe": 0,
     "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 160 START, 2023/2024 Marca/Modelo: HONDA/CG 160 START; Cor: PRATA; Categoria: MOTOCICLO; Ano/Modelo: 2023/2024; Placa FINAL 8; ; Chassi: ; Motor: KC25E0R013343. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — YAMAHA/FACTOR YBR125 ED, 2012/2012 Marca/Modelo: YAMAHA/FACTOR YBR125 ED; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2012/2012; Placa FINAL 8; ; Chassi: ; Motor: E3G7E-056971. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às",
+    "local": "Da Ponte - Laranjal Paulista - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/yamaha-factor-ybr125-ed-2012-2012-5102959",
+    "foto_url": "https://ms.sbwebservices.net/photos/72942a25-3607-4315-8a6b-e0511eebc688.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/72942a25-3607-4315-8a6b-e0511eebc688.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "906",
+    "titulo": "HONDA/CG 125 FAN, 2008/2008",
+    "ano": 2008,
+    "km": null,
+    "lance": 1800.0,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 125 FAN, 2008/2008 Marca/Modelo: HONDA/CG 125 FAN; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2008/2008; Placa FINAL 2; ; Chassi: ; Motor: JC30E78652078. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h",
     "local": "Cabreuva - Boituva - SP",
     "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-160-start-2023-2024-5103908",
-    "foto_url": "https://ms.sbwebservices.net/photos/7f598bf1-1308-40af-8961-d2d5dc83ab5c.jpg",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-2008-2008-5102940",
+    "foto_url": "https://ms.sbwebservices.net/photos/a0503f20-b9a5-44ff-8248-7f2c6580021e.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/7f598bf1-1308-40af-8961-d2d5dc83ab5c.jpg"
+      "https://ms.sbwebservices.net/photos/a0503f20-b9a5-44ff-8248-7f2c6580021e.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "1",
-    "titulo": "Uma Motocicleta Honda Biz 125 2010",
-    "ano": 2010,
+    "lote": "19",
+    "titulo": "HONDA/CG 125 FAN ES, 2013/2013",
+    "ano": 2013,
     "km": null,
-    "lance": 4397.0,
+    "lance": 2464.29,
     "fipe": 0,
-    "comitente": "TRIBUNAL DE JUSTICA DE SANTA CATARINA",
-    "descricao": "Encerramento: 2026-12-01 10:00 • Leilão: Leilão do 1º Juizado Esp Cível Blumenau — Uma Motocicleta Honda Biz 125 2010 Processo: 5003167-62.2026.8.24.0008 Exequente: BLUMENAU CLÍNICA ODONTOLOGICA EIRELI Executado: ELISA MACHADO RECH Bem penhorado: 01 motocicleta, Placa FINAL 8, marca/modelo: Honda Biz 125, ano/modelo: 2010, cor rosa, Renavam",
-    "local": "Gaspar - SC",
-    "data_leilao": "2026-12-01",
-    "url": "https://www.superbid.net/oferta/uma-motocicleta-honda-biz-125-2010-5067729",
-    "foto_url": "https://ms.sbwebservices.net/photos/bdce1a18-cdea-45ae-9d16-8b8796c05fc9.jpg",
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 125 FAN ES, 2013/2013 Marca/Modelo: HONDA/CG 125 FAN ES; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2013/2013; Placa FINAL 4; ; Chassi: ; Motor: JC41E2D543943. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e d",
+    "local": "Pederneiras Tatuí - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-es-2013-2013-5103928",
+    "foto_url": "https://ms.sbwebservices.net/photos/2d4e1753-150e-4acb-ad37-093f06017576.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/bdce1a18-cdea-45ae-9d16-8b8796c05fc9.jpg"
+      "https://ms.sbwebservices.net/photos/2d4e1753-150e-4acb-ad37-093f06017576.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "487",
-    "titulo": "HONDA/CBX 250 TWISTER, 2005/2005",
+    "lote": "65",
+    "titulo": "HONDA/CG 150 TITAN ESD, 2005/2005, AZUL",
     "ano": 2005,
     "km": null,
-    "lance": 2880.0,
-    "fipe": 0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CBX 250 TWISTER, 2005/2005 Marca/Modelo: HONDA/CBX 250 TWISTER; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2005/2005; Placa FINAL 5; ; Chassi: ; Motor: MC35E7056464. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h",
-    "local": "Da Ponte - Laranjal Paulista - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cbx-250-twister-2005-2005-5102970",
-    "foto_url": "https://ms.sbwebservices.net/photos/41533fc7-feb0-4fca-9a25-0d14cfd2a132.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/41533fc7-feb0-4fca-9a25-0d14cfd2a132.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "32",
-    "titulo": "HONDA/CG 125 FAN KS, 2011/2011, ROXA",
-    "ano": 2011,
-    "km": null,
-    "lance": 800.0,
+    "lance": 500.0,
     "fipe": 0,
     "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:14 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 FAN KS, 2011/2011, ROXA LOTE: 32 HONDA/CG 125 FAN KS, 2011/2011, ROXA, NEN6G95 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão d",
+    "descricao": "Encerramento: 2026-12-07 10:30 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 150 TITAN ESD, 2005/2005, AZUL LOTE: 65 HONDA/CG 150 TITAN ESD, 2005/2005, AZUL, NEX2712 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ s",
     "local": "Macapá - AP",
     "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-ks-2011-2011-roxa-5108869",
-    "foto_url": "https://ms.sbwebservices.net/photos/04ee6ec6-1877-4697-9383-10a0f039f291.jpg",
+    "url": "https://www.superbid.net/oferta/honda-cg-150-titan-esd-2005-2005-azul-5108926",
+    "foto_url": "https://ms.sbwebservices.net/photos/62fed08c-e053-468d-aa3e-129ad641ab9c.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/04ee6ec6-1877-4697-9383-10a0f039f291.jpg"
+      "https://ms.sbwebservices.net/photos/62fed08c-e053-468d-aa3e-129ad641ab9c.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "576",
-    "titulo": "HONDA/CG 150 TITAN KS, 2006/2006",
-    "ano": 2006,
+    "lote": "69",
+    "titulo": "HONDA/CG 150 TITAN KS, 2005/2005, PRETA",
+    "ano": 2005,
     "km": null,
-    "lance": 2250.0,
+    "lance": 900.0,
     "fipe": 0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 150 TITAN KS, 2006/2006 Marca/Modelo: HONDA/CG 150 TITAN KS; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2006/2006; Placa FINAL 3; ; Chassi: ; Motor: KC08E16857841. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h",
-    "local": "Da Ponte - Laranjal Paulista - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-150-titan-ks-2006-2006-5102958",
-    "foto_url": "https://ms.sbwebservices.net/photos/8dea2494-ac5c-4132-ae10-b33ab4ef0883.jpg",
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:32 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 150 TITAN KS, 2005/2005, PRETA LOTE: 69 HONDA/CG 150 TITAN KS, 2005/2005, PRETA, NEX7786 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ s",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg-150-titan-ks-2005-2005-preta-5108922",
+    "foto_url": "https://ms.sbwebservices.net/photos/71ce206e-2228-4b9c-a18d-7c11203afdf1.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/8dea2494-ac5c-4132-ae10-b33ab4ef0883.jpg"
+      "https://ms.sbwebservices.net/photos/71ce206e-2228-4b9c-a18d-7c11203afdf1.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "1",
-    "titulo": "MOTOCICLETA HONDA/C100 2002",
-    "ano": 2002,
+    "lote": "89",
+    "titulo": "HONDA/CG 150 TITAN EX, 2012/2012, PRETA",
+    "ano": 2012,
     "km": null,
-    "lance": 3920.0,
+    "lance": 2000.0,
     "fipe": 0,
-    "comitente": "Tribunal De Justiça Do Estado De São Paulo",
-    "descricao": "Encerramento: 2027-01-18 13:00 • Leilão: Leilão Judicial JEC - Tupã — MOTOCICLETA HONDA/C100 2002 UMA MOTOCICLETA HONDA/C100, cor azul, ano de fabricação 2001, modelo 2002, Placa FINAL 2. Leilão Judicial JEC - Tupã 1011977-98.2023.8.26.0637",
-    "local": "São Carlos",
-    "data_leilao": "2027-01-18",
-    "url": "https://www.superbid.net/oferta/motocicleta-honda-c100-2002-5115694",
-    "foto_url": "https://ms.sbwebservices.net/photos/e123d8b1-6cd4-4983-acd8-ba0a71180efb.jpg",
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:42 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 150 TITAN EX, 2012/2012, PRETA LOTE: 89 HONDA/CG 150 TITAN EX, 2012/2012, PRETA, NFA6264 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ s",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg-150-titan-ex-2012-2012-preta-5108900",
+    "foto_url": "https://ms.sbwebservices.net/photos/5bbed2dc-fc73-46c5-a157-d905e0d5270c.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/e123d8b1-6cd4-4983-acd8-ba0a71180efb.jpg"
+      "https://ms.sbwebservices.net/photos/5bbed2dc-fc73-46c5-a157-d905e0d5270c.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "29",
+    "titulo": "CG150 TITAN MIX KS - HONDA, 2009/2009, PRETO",
+    "ano": 2009,
+    "km": null,
+    "lance": 2000.0,
+    "fipe": 0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:14 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG150 TITAN MIX KS - HONDA, 2009/2009, PRETO LOTE: 29 CG150 TITAN MIX KS - HONDA, 2009/2009, PRETO, ARU5B78, MARINGA/PR VALOR DE AVALIAÇÃO: 800 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OB",
+    "local": "Maringa - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/cg150-titan-mix-ks-honda-2009-2009-preto-5089308",
+    "foto_url": "https://ms.sbwebservices.net/photos/fdbb9396-85a8-4c64-a6d1-f6d695a65d62.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/fdbb9396-85a8-4c64-a6d1-f6d695a65d62.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "2",
+    "titulo": "BMW G 310 GS - ANO FAB./MOD.: 2024/2024 - PLACA FINAL 9",
+    "ano": 2024,
+    "km": null,
+    "lance": 16605.0,
+    "fipe": 0,
+    "comitente": "Tribunal de Justiça de São Paulo",
+    "descricao": "Encerramento: 2026-12-17 14:00 • Leilão: LEILÃO JUDICIAL - BMW G 310 GS — BMW G 310 GS - ANO FAB./MOD.: 2024/2024 - PLACA FINAL 9 Categoria: Motos Subcategoria: Motocicleta Marca: BMW Modelo: G 310 GS Ano Fab./ Mod.: 2024/2024 Placa Final: 9 Chassi Final: 0421 VALOR DA AVALIAÇÃO: R$ 33.210,00, referente ao da avaliação de fl. 149 1ª",
+    "local": "São Paulo - SP",
+    "data_leilao": "2026-12-17",
+    "url": "https://www.superbid.net/oferta/bmw-g-310-gs-ano-fab-mod-2024-2024-placa-final-9-5075220",
+    "foto_url": "https://ms.sbwebservices.net/photos/6b1fcd50-f2cf-47fa-94fa-f770390368a4.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/6b1fcd50-f2cf-47fa-94fa-f770390368a4.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -3175,26 +3035,6 @@
     "foto_url": "https://ms.sbwebservices.net/photos/034da327-0e51-4526-ba2b-29098c08e764.jpg",
     "fotos": [
       "https://ms.sbwebservices.net/photos/034da327-0e51-4526-ba2b-29098c08e764.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "84",
-    "titulo": "HONDA/BIZ 125 ES, 2006/2007, AZUL",
-    "ano": 2006,
-    "km": null,
-    "lance": 600.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:39 • Leilão: CTMAC - CONSERVADOS — HONDA/BIZ 125 ES, 2006/2007, AZUL LOTE: 84 HONDA/BIZ 125 ES, 2006/2007, AZUL, NEZ7821 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão desvinc",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-biz-125-es-2006-2007-azul-5108904",
-    "foto_url": "https://ms.sbwebservices.net/photos/f8888ea1-444b-4414-8826-3ef6aa3e644d.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/f8888ea1-444b-4414-8826-3ef6aa3e644d.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -3275,26 +3115,6 @@
     "foto_url": "https://ms.sbwebservices.net/photos/ca64ba15-7954-490c-a5d3-141cfd11f8f2.jpg",
     "fotos": [
       "https://ms.sbwebservices.net/photos/ca64ba15-7954-490c-a5d3-141cfd11f8f2.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "22",
-    "titulo": "HONDA/CG 125 FAN KS, 2009/2009, VERMELHA",
-    "ano": 2009,
-    "km": null,
-    "lance": 1000.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:10 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 FAN KS, 2009/2009, VERMELHA LOTE: 22 HONDA/CG 125 FAN KS, 2009/2009, VERMELHA, NEN0426 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-ks-2009-2009-vermelha-5108865",
-    "foto_url": "https://ms.sbwebservices.net/photos/7aabc31d-7df5-414e-a231-c28f54709f8f.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/7aabc31d-7df5-414e-a231-c28f54709f8f.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -3461,26 +3281,6 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "93",
-    "titulo": "HONDA/CG150 FAN ESDI, 2012/2012, VERMELHA",
-    "ano": 2012,
-    "km": null,
-    "lance": 1600.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:43 • Leilão: CTMAC - CONSERVADOS — HONDA/CG150 FAN ESDI, 2012/2012, VERMELHA LOTE: 93 HONDA/CG150 FAN ESDI, 2012/2012, VERMELHA, NFA8616 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-cg150-fan-esdi-2012-2012-vermelha-5104959",
-    "foto_url": "https://ms.sbwebservices.net/photos/4edd6156-32ae-487a-92f7-1267911ad528.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/4edd6156-32ae-487a-92f7-1267911ad528.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
     "lote": "96",
     "titulo": "HONDA/CB 300R, 2013/2013, VERMELHA",
     "ano": 2013,
@@ -3521,46 +3321,6 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "21",
-    "titulo": "HONDA/CG 125 FAN ESD, 2014/2014, AMARELO",
-    "ano": 2014,
-    "km": null,
-    "lance": 1200.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:09 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 FAN ESD, 2014/2014, AMARELO LOTE: 21 HONDA/CG 125 FAN ESD, 2014/2014, AMARELO, NEM7274 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-esd-2014-2014-amarelo-5104857",
-    "foto_url": "https://ms.sbwebservices.net/photos/73b2aaa5-c1b8-4d4d-8abd-1471b694cfa6.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/73b2aaa5-c1b8-4d4d-8abd-1471b694cfa6.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "17",
-    "titulo": "125 - HONDA, 1984/1984, BRANCA",
-    "ano": 1984,
-    "km": null,
-    "lance": 4000.0,
-    "fipe": 0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:08 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — 125 - HONDA, 1984/1984, BRANCA LOTE: 17 125 - HONDA, 1984/1984, BRANCA, AFU3F76, MANDAGUARI/PR VALOR DE AVALIAÇÃO: 300 CHASSI/MOTOR: Motor: Numeracao divergente da que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERVAÇÕES: O p",
-    "local": "Mandaguari - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/125-honda-1984-1984-branca-5085017",
-    "foto_url": "https://ms.sbwebservices.net/photos/11e32eeb-e6c4-4d9e-afad-3be8f9ed9e01.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/11e32eeb-e6c4-4d9e-afad-3be8f9ed9e01.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
     "lote": "107",
     "titulo": "HONDA/POP 110I, 2019/2019, PRETA",
     "ano": 2019,
@@ -3575,26 +3335,6 @@
     "foto_url": "https://ms.sbwebservices.net/photos/cc35125b-8083-45f4-8d58-5cbbe0f88522.jpg",
     "fotos": [
       "https://ms.sbwebservices.net/photos/cc35125b-8083-45f4-8d58-5cbbe0f88522.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "110",
-    "titulo": "YAMAHA/YS150 FAZER SED, 2020/2021, PRETA",
-    "ano": 2020,
-    "km": null,
-    "lance": 2200.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:52 • Leilão: CTMAC - CONSERVADOS — YAMAHA/YS150 FAZER SED, 2020/2021, PRETA LOTE: 110 YAMAHA/YS150 FAZER SED, 2020/2021, PRETA, QLS3B99 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação S",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/yamaha-ys150-fazer-sed-2020-2021-preta-5104931",
-    "foto_url": "https://ms.sbwebservices.net/photos/9b2d49f4-9558-4055-a2dd-9c927e8736dc.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/9b2d49f4-9558-4055-a2dd-9c927e8736dc.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -3821,26 +3561,6 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "25",
-    "titulo": "HONDA/CG 125 FAN KS, 2011/2011, VERMELHA",
-    "ano": 2011,
-    "km": null,
-    "lance": 1100.0,
-    "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:11 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 FAN KS, 2011/2011, VERMELHA LOTE: 25 HONDA/CG 125 FAN KS, 2011/2011, VERMELHA, NEN4481 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-ks-2011-2011-vermelha-5104861",
-    "foto_url": "https://ms.sbwebservices.net/photos/e23b9593-ab59-4560-9167-1a74e8bafc59.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/e23b9593-ab59-4560-9167-1a74e8bafc59.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
     "lote": "17",
     "titulo": "HONDA/BIZ 125 ES, 2009/2009, VERMELHA",
     "ano": 2009,
@@ -3861,120 +3581,20 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "869",
-    "titulo": "HONDA/CG 160 START, 2024/2024",
-    "ano": 2024,
+    "lote": "97",
+    "titulo": "YAMAHA/FACTOR YBR125 K, 2010/2010, VERMELHA",
+    "ano": 2010,
     "km": null,
-    "lance": 5490.0,
+    "lance": 500.0,
     "fipe": 0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 160 START, 2024/2024 Marca/Modelo: HONDA/CG 160 START; Cor: PRATA; Categoria: MOTOCICLO; Ano/Modelo: 2024/2024; Placa FINAL 5; ; Chassi: ; Motor: KC25E0R101649. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das",
-    "local": "Cabreuva - Boituva - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg-160-start-2024-2024-5102942",
-    "foto_url": "https://ms.sbwebservices.net/photos/a8c05f4e-c2f0-4cb6-a8e2-d02d5911da39.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/a8c05f4e-c2f0-4cb6-a8e2-d02d5911da39.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "288",
-    "titulo": "MOTOCICLETA SUZUKI BANDIT 1200CC ID: #3724359/AZ",
-    "ano": 2005,
-    "km": null,
-    "lance": 18000.0,
-    "fipe": 0,
-    "comitente": "ME TRANSPORTES LTDA",
-    "descricao": "Encerramento: 2026-12-01 14:27 • Leilão: 42° LEILÃO FORÇA MÁXIMA — MOTOCICLETA SUZUKI BANDIT 1200CC ID: #3724359/AZ Suzuki Bandit ATENÇÃO LEIA ANTES DE OFERTAR Os lances efetuados são irretratáveis e não poderão ser cancelados por erro, engano ou desistência do arrematante. Leia atentamente a descrição do lote e consulte as f",
-    "local": "Barretos",
-    "data_leilao": "2026-12-01",
-    "url": "https://www.superbid.net/oferta/motocicleta-suzuki-bandit-1200cc-id-3724359-az-5115457",
-    "foto_url": "https://ms.sbwebservices.net/photos/d6241ccd-390f-4575-a256-2dc7cda20400.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/d6241ccd-390f-4575-a256-2dc7cda20400.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "6",
-    "titulo": "HONDA/CG150 TITAN MIX KS, 2009/2009",
-    "ano": 2009,
-    "km": null,
-    "lance": 3277.08,
-    "fipe": 0,
-    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG150 TITAN MIX KS, 2009/2009 Marca/Modelo: HONDA/CG150 TITAN MIX KS; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2009/2009; Placa FINAL 0; ; Chassi: ; Motor: KC16E19039900. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h",
-    "local": "Pederneiras Tatuí - SP",
-    "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/honda-cg150-titan-mix-ks-2009-2009-5102974",
-    "foto_url": "https://ms.sbwebservices.net/photos/c075604a-3af1-4ee0-8acc-c6ac9f695e40.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/c075604a-3af1-4ee0-8acc-c6ac9f695e40.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "6",
-    "titulo": "HONDA CG 125 FAN ES",
-    "ano": 2011,
-    "km": null,
-    "lance": 3250.0,
-    "fipe": 0,
-    "comitente": "16 Vara Federal de Curitiba-PR",
-    "descricao": "Encerramento: 2026-11-30 14:02 • Leilão: 16ª Vara Federal de Curitiba — HONDA CG 125 FAN ES Motocicleta Honda/CG 125 Fan ES, ano/modelo 2011/2012, cor preta, gasolina, Placa FINAL 9, cilindrada de 124 cm³, com partida elétrica, rodas raiadas e freio a tambor. Apresenta desgaste geral, com riscos e perda de brilho na pintura, banco",
-    "local": "Curitiba - PR",
-    "data_leilao": "2026-11-30",
-    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-es-5112235",
-    "foto_url": "https://ms.sbwebservices.net/photos/01ed5082-8370-4961-933b-f4c40e11b4e1.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/01ed5082-8370-4961-933b-f4c40e11b4e1.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "28",
-    "titulo": "CG 125 FAN - HONDA, 2008/2008, CINZA",
-    "ano": 2008,
-    "km": null,
-    "lance": 1200.0,
-    "fipe": 0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:13 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 125 FAN - HONDA, 2008/2008, CINZA LOTE: 28 CG 125 FAN - HONDA, 2008/2008, CINZA, AQJ1391, MARINGA/PR VALOR DE AVALIAÇÃO: 800 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERVAÇÕES: O pra",
-    "local": "Maringa - PR",
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:45 • Leilão: CTMAC - CONSERVADOS — YAMAHA/FACTOR YBR125 K, 2010/2010, VERMELHA LOTE: 97 YAMAHA/FACTOR YBR125 K, 2010/2010, VERMELHA, NSR1D98 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arremata",
+    "local": "Macapá - AP",
     "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/cg-125-fan-honda-2008-2008-cinza-5085011",
-    "foto_url": "https://ms.sbwebservices.net/photos/99ce3228-87cf-4b1f-b135-3dcc04acff39.jpg",
+    "url": "https://www.superbid.net/oferta/yamaha-factor-ybr125-k-2010-2010-vermelha-5108898",
+    "foto_url": "https://ms.sbwebservices.net/photos/2a32a934-387b-4ec4-add4-9a34045b128b.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/99ce3228-87cf-4b1f-b135-3dcc04acff39.jpg"
-    ],
-    "doc_url": "",
-    "doc_nome": ""
-  },
-  {
-    "leiloeiro": "Superbid",
-    "lote": "45",
-    "titulo": "CG 160 FAN - HONDA, 2025/2026, PRATA",
-    "ano": 2025,
-    "km": null,
-    "lance": 10500.0,
-    "fipe": 0,
-    "comitente": "MUNICÍPIO DE MARINGA",
-    "descricao": "Encerramento: 2026-12-07 10:22 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 160 FAN - HONDA, 2025/2026, PRATA LOTE: 45 CG 160 FAN - HONDA, 2025/2026, PRATA, UAZ4D46, MARINGA/PR VALOR DE AVALIAÇÃO: 2500 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: AL.FID./BANCO PAN",
-    "local": "Maringa - PR",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/cg-160-fan-honda-2025-2026-prata-5084993",
-    "foto_url": "https://ms.sbwebservices.net/photos/a53845e8-9d8a-4348-9ed8-7ec1c643174e.jpg",
-    "fotos": [
-      "https://ms.sbwebservices.net/photos/a53845e8-9d8a-4348-9ed8-7ec1c643174e.jpg"
+      "https://ms.sbwebservices.net/photos/2a32a934-387b-4ec4-add4-9a34045b128b.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -3982,19 +3602,19 @@
   {
     "leiloeiro": "Superbid",
     "lote": "15",
-    "titulo": "HONDA/CG 125 TITAN ES, 2001/2001, PRATA",
-    "ano": 2001,
+    "titulo": "C100 BIZ - HONDA, 1999/2000, VERMELHO",
+    "ano": 1999,
     "km": null,
-    "lance": 600.0,
+    "lance": 1000.0,
     "fipe": 0,
-    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
-    "descricao": "Encerramento: 2026-12-07 10:06 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 TITAN ES, 2001/2001, PRATA LOTE: 15 HONDA/CG 125 TITAN ES, 2001/2001, PRATA, NEM0109 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ s",
-    "local": "Macapá - AP",
-    "data_leilao": "2026-12-07",
-    "url": "https://www.superbid.net/oferta/honda-cg-125-titan-es-2001-2001-prata-5108857",
-    "foto_url": "https://ms.sbwebservices.net/photos/bddac29d-304f-4a06-b881-fe44be0c3570.jpg",
+    "comitente": "Município de Campo Mourão",
+    "descricao": "Encerramento: 2026-12-10 10:07 • Leilão: SEIMOB - CAMPO MOURÃO - 01/2026 - CIRCULAÇÃO — C100 BIZ - HONDA, 1999/2000, VERMELHO LOTE: 15 C100 BIZ - HONDA, 1999/2000, VERMELHO, AJF1E03, PR/UMUARAMA VALOR DE AVALIAÇÃO: 500 CHASSI/MOTOR: GRAVAME: OBSERVAÇÕES: O prazo para liberação do veículo é de 30/60 úteis dias após o encerramento do leilão, confor",
+    "local": "Campo Mourão",
+    "data_leilao": "2026-12-10",
+    "url": "https://www.superbid.net/oferta/c100-biz-honda-1999-2000-vermelho-5063532",
+    "foto_url": "https://ms.sbwebservices.net/photos/b93603ac-18aa-4d27-9750-5aa562f1f7b5.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/bddac29d-304f-4a06-b881-fe44be0c3570.jpg"
+      "https://ms.sbwebservices.net/photos/b93603ac-18aa-4d27-9750-5aa562f1f7b5.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
@@ -4021,6 +3641,266 @@
   },
   {
     "leiloeiro": "Superbid",
+    "lote": "646",
+    "titulo": "IROS/ONE 125, 2013/2013",
+    "ano": 2013,
+    "km": null,
+    "lance": 1080.0,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — IROS/ONE 125, 2013/2013 Marca/Modelo: IROS/ONE 125; Cor: PRATA; Categoria: MOTOCICLO; Ano/Modelo: 2013/2013; Placa FINAL 0; ; Chassi: ; Motor: 157FMIDM007090. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h30 às 1",
+    "local": "São Francisco - Cerquilho - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/iros-one-125-2013-2013-5102952",
+    "foto_url": "https://ms.sbwebservices.net/photos/d107bc7c-c54d-4505-87e2-5e0b34cfe1a0.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/d107bc7c-c54d-4505-87e2-5e0b34cfe1a0.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "32",
+    "titulo": "HONDA/CG 125 FAN KS, 2011/2011, ROXA",
+    "ano": 2011,
+    "km": null,
+    "lance": 800.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:14 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 FAN KS, 2011/2011, ROXA LOTE: 32 HONDA/CG 125 FAN KS, 2011/2011, ROXA, NEN6G95 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão d",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-ks-2011-2011-roxa-5108869",
+    "foto_url": "https://ms.sbwebservices.net/photos/04ee6ec6-1877-4697-9383-10a0f039f291.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/04ee6ec6-1877-4697-9383-10a0f039f291.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "21",
+    "titulo": "HONDA/CG 125 FAN ESD, 2014/2014, AMARELO",
+    "ano": 2014,
+    "km": null,
+    "lance": 1200.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:09 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 FAN ESD, 2014/2014, AMARELO LOTE: 21 HONDA/CG 125 FAN ESD, 2014/2014, AMARELO, NEM7274 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-esd-2014-2014-amarelo-5104857",
+    "foto_url": "https://ms.sbwebservices.net/photos/73b2aaa5-c1b8-4d4d-8abd-1471b694cfa6.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/73b2aaa5-c1b8-4d4d-8abd-1471b694cfa6.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "6",
+    "titulo": "HONDA/CG150 TITAN MIX KS, 2009/2009",
+    "ano": 2009,
+    "km": null,
+    "lance": 3277.08,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG150 TITAN MIX KS, 2009/2009 Marca/Modelo: HONDA/CG150 TITAN MIX KS; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2009/2009; Placa FINAL 0; ; Chassi: ; Motor: KC16E19039900. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h",
+    "local": "Pederneiras Tatuí - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-cg150-titan-mix-ks-2009-2009-5102974",
+    "foto_url": "https://ms.sbwebservices.net/photos/c075604a-3af1-4ee0-8acc-c6ac9f695e40.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/c075604a-3af1-4ee0-8acc-c6ac9f695e40.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "487",
+    "titulo": "HONDA/CBX 250 TWISTER, 2005/2005",
+    "ano": 2005,
+    "km": null,
+    "lance": 2880.0,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CBX 250 TWISTER, 2005/2005 Marca/Modelo: HONDA/CBX 250 TWISTER; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2005/2005; Placa FINAL 5; ; Chassi: ; Motor: MC35E7056464. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h",
+    "local": "Da Ponte - Laranjal Paulista - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-cbx-250-twister-2005-2005-5102970",
+    "foto_url": "https://ms.sbwebservices.net/photos/41533fc7-feb0-4fca-9a25-0d14cfd2a132.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/41533fc7-feb0-4fca-9a25-0d14cfd2a132.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "497",
+    "titulo": "HONDA/CG 150 JOB, 2007/2008",
+    "ano": 2007,
+    "km": null,
+    "lance": 2700.0,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 150 JOB, 2007/2008 Marca/Modelo: HONDA/CG 150 JOB; Cor: BRANCA; Categoria: MOTOCICLO; Ano/Modelo: 2007/2008; Placa FINAL 7; ; Chassi: ; Motor: KC08E38003530. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13",
+    "local": "Da Ponte - Laranjal Paulista - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-cg-150-job-2007-2008-5103920",
+    "foto_url": "https://ms.sbwebservices.net/photos/f3d934d1-41ce-4aee-971f-51cda317197b.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/f3d934d1-41ce-4aee-971f-51cda317197b.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "15",
+    "titulo": "HONDA/CG 125 TITAN ES, 2001/2001, PRATA",
+    "ano": 2001,
+    "km": null,
+    "lance": 600.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:06 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 TITAN ES, 2001/2001, PRATA LOTE: 15 HONDA/CG 125 TITAN ES, 2001/2001, PRATA, NEM0109 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ s",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-titan-es-2001-2001-prata-5108857",
+    "foto_url": "https://ms.sbwebservices.net/photos/bddac29d-304f-4a06-b881-fe44be0c3570.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/bddac29d-304f-4a06-b881-fe44be0c3570.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "45",
+    "titulo": "CG 160 FAN - HONDA, 2025/2026, PRATA",
+    "ano": 2025,
+    "km": null,
+    "lance": 10500.0,
+    "fipe": 0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:22 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 160 FAN - HONDA, 2025/2026, PRATA LOTE: 45 CG 160 FAN - HONDA, 2025/2026, PRATA, UAZ4D46, MARINGA/PR VALOR DE AVALIAÇÃO: 2500 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: AL.FID./BANCO PAN",
+    "local": "Maringa - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/cg-160-fan-honda-2025-2026-prata-5084993",
+    "foto_url": "https://ms.sbwebservices.net/photos/a53845e8-9d8a-4348-9ed8-7ec1c643174e.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/a53845e8-9d8a-4348-9ed8-7ec1c643174e.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "28",
+    "titulo": "CG 125 FAN - HONDA, 2008/2008, CINZA",
+    "ano": 2008,
+    "km": null,
+    "lance": 1200.0,
+    "fipe": 0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:13 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 125 FAN - HONDA, 2008/2008, CINZA LOTE: 28 CG 125 FAN - HONDA, 2008/2008, CINZA, AQJ1391, MARINGA/PR VALOR DE AVALIAÇÃO: 800 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERVAÇÕES: O pra",
+    "local": "Maringa - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/cg-125-fan-honda-2008-2008-cinza-5085011",
+    "foto_url": "https://ms.sbwebservices.net/photos/99ce3228-87cf-4b1f-b135-3dcc04acff39.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/99ce3228-87cf-4b1f-b135-3dcc04acff39.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "288",
+    "titulo": "MOTOCICLETA SUZUKI BANDIT 1200CC ID: #3724359/AZ",
+    "ano": 2005,
+    "km": null,
+    "lance": 18000.0,
+    "fipe": 0,
+    "comitente": "ME TRANSPORTES LTDA",
+    "descricao": "Encerramento: 2026-12-01 14:27 • Leilão: 42° LEILÃO FORÇA MÁXIMA — MOTOCICLETA SUZUKI BANDIT 1200CC ID: #3724359/AZ Suzuki Bandit ATENÇÃO LEIA ANTES DE OFERTAR Os lances efetuados são irretratáveis e não poderão ser cancelados por erro, engano ou desistência do arrematante. Leia atentamente a descrição do lote e consulte as f",
+    "local": "Barretos",
+    "data_leilao": "2026-12-01",
+    "url": "https://www.superbid.net/oferta/motocicleta-suzuki-bandit-1200cc-id-3724359-az-5115457",
+    "foto_url": "https://ms.sbwebservices.net/photos/d6241ccd-390f-4575-a256-2dc7cda20400.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/d6241ccd-390f-4575-a256-2dc7cda20400.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "24",
+    "titulo": "SUZUKI INTRUDER 125 - JTA, 2008/2008, AZUL",
+    "ano": 2008,
+    "km": null,
+    "lance": 1100.0,
+    "fipe": 0,
+    "comitente": "Município de Campo Mourão",
+    "descricao": "Encerramento: 2026-12-10 10:11 • Leilão: SEIMOB - CAMPO MOURÃO - 01/2026 - CIRCULAÇÃO — SUZUKI INTRUDER 125 - JTA, 2008/2008, AZUL LOTE: 24 SUZUKI INTRUDER 125 - JTA, 2008/2008, AZUL, DZU0059, SÃO PAULO / SP VALOR DE AVALIAÇÃO: 500 CHASSI/MOTOR: GRAVAME: OBSERVAÇÕES: O prazo para liberação do veículo é de 30/60 úteis dias após o encerramento do l",
+    "local": "São Paulo - SP",
+    "data_leilao": "2026-12-10",
+    "url": "https://www.superbid.net/oferta/suzuki-intruder-125-jta-2008-2008-azul-5063524",
+    "foto_url": "https://ms.sbwebservices.net/photos/77f8676a-80a1-44a2-85e5-d737d4d1dc71.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/77f8676a-80a1-44a2-85e5-d737d4d1dc71.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "110",
+    "titulo": "YAMAHA/YS150 FAZER SED, 2020/2021, PRETA",
+    "ano": 2020,
+    "km": null,
+    "lance": 2200.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:52 • Leilão: CTMAC - CONSERVADOS — YAMAHA/YS150 FAZER SED, 2020/2021, PRETA LOTE: 110 YAMAHA/YS150 FAZER SED, 2020/2021, PRETA, QLS3B99 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação S",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/yamaha-ys150-fazer-sed-2020-2021-preta-5104931",
+    "foto_url": "https://ms.sbwebservices.net/photos/9b2d49f4-9558-4055-a2dd-9c927e8736dc.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/9b2d49f4-9558-4055-a2dd-9c927e8736dc.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "1",
+    "titulo": "MOTOCICLETA HONDA/C100 2002",
+    "ano": 2002,
+    "km": null,
+    "lance": 3920.0,
+    "fipe": 0,
+    "comitente": "Tribunal De Justiça Do Estado De São Paulo",
+    "descricao": "Encerramento: 2027-01-18 13:00 • Leilão: Leilão Judicial JEC - Tupã — MOTOCICLETA HONDA/C100 2002 UMA MOTOCICLETA HONDA/C100, cor azul, ano de fabricação 2001, modelo 2002, Placa FINAL 2. Leilão Judicial JEC - Tupã 1011977-98.2023.8.26.0637",
+    "local": "São Carlos",
+    "data_leilao": "2027-01-18",
+    "url": "https://www.superbid.net/oferta/motocicleta-honda-c100-2002-5115694",
+    "foto_url": "https://ms.sbwebservices.net/photos/e123d8b1-6cd4-4983-acd8-ba0a71180efb.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/e123d8b1-6cd4-4983-acd8-ba0a71180efb.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
     "lote": "1",
     "titulo": "HONDA/CBX 250 TWISTER 2008/2008",
     "ano": 2008,
@@ -4041,20 +3921,220 @@
   },
   {
     "leiloeiro": "Superbid",
-    "lote": "646",
-    "titulo": "IROS/ONE 125, 2013/2013",
-    "ano": 2013,
+    "lote": "27",
+    "titulo": "XY500 - SHINERAY, , VERMELHO",
+    "ano": 2026,
     "km": null,
-    "lance": 1080.0,
+    "lance": 600.0,
+    "fipe": 0,
+    "comitente": "Município de Campo Mourão",
+    "descricao": "Encerramento: 2026-12-10 10:13 • Leilão: SEIMOB - CAMPO MOURÃO - 01/2026 - CIRCULAÇÃO — XY500 - SHINERAY, , VERMELHO LOTE: 27 XY500 - SHINERAY, , VERMELHO, SPL 02, VALOR DE AVALIAÇÃO: 300 CHASSI/MOTOR: GRAVAME: OBSERVAÇÕES: O prazo para liberação do veículo é de 30/60 úteis dias após o encerramento do leilão, conforme edital. Avarias poderão e de",
+    "local": "Campo Mourão",
+    "data_leilao": "2026-12-10",
+    "url": "https://www.superbid.net/oferta/xy500-shineray-vermelho-5063518",
+    "foto_url": "https://ms.sbwebservices.net/photos/4f23d9f9-8bb9-4f48-8282-e34c43a9ea53.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/4f23d9f9-8bb9-4f48-8282-e34c43a9ea53.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "93",
+    "titulo": "HONDA/CG150 FAN ESDI, 2012/2012, VERMELHA",
+    "ano": 2012,
+    "km": null,
+    "lance": 1600.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:43 • Leilão: CTMAC - CONSERVADOS — HONDA/CG150 FAN ESDI, 2012/2012, VERMELHA LOTE: 93 HONDA/CG150 FAN ESDI, 2012/2012, VERMELHA, NFA8616 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg150-fan-esdi-2012-2012-vermelha-5104959",
+    "foto_url": "https://ms.sbwebservices.net/photos/4edd6156-32ae-487a-92f7-1267911ad528.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/4edd6156-32ae-487a-92f7-1267911ad528.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "84",
+    "titulo": "HONDA/BIZ 125 ES, 2006/2007, AZUL",
+    "ano": 2006,
+    "km": null,
+    "lance": 600.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:39 • Leilão: CTMAC - CONSERVADOS — HONDA/BIZ 125 ES, 2006/2007, AZUL LOTE: 84 HONDA/BIZ 125 ES, 2006/2007, AZUL, NEZ7821 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ serão desvinc",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-biz-125-es-2006-2007-azul-5108904",
+    "foto_url": "https://ms.sbwebservices.net/photos/f8888ea1-444b-4414-8826-3ef6aa3e644d.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/f8888ea1-444b-4414-8826-3ef6aa3e644d.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "25",
+    "titulo": "HONDA/CG 125 FAN KS, 2011/2011, VERMELHA",
+    "ano": 2011,
+    "km": null,
+    "lance": 1100.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:11 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 FAN KS, 2011/2011, VERMELHA LOTE: 25 HONDA/CG 125 FAN KS, 2011/2011, VERMELHA, NEN4481 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-ks-2011-2011-vermelha-5104861",
+    "foto_url": "https://ms.sbwebservices.net/photos/e23b9593-ab59-4560-9167-1a74e8bafc59.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/e23b9593-ab59-4560-9167-1a74e8bafc59.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "35",
+    "titulo": "CG 150 FAN ESI HONDA, 2012/2013, VERMELHO",
+    "ano": 2012,
+    "km": null,
+    "lance": 2700.0,
+    "fipe": 0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:17 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 150 FAN ESI HONDA, 2012/2013, VERMELHO LOTE: 35 CG 150 FAN ESI HONDA, 2012/2013, VERMELHO, AWY5J02, MARIALVA/PR VALOR DE AVALIAÇÃO: 1000 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: OBSERV",
+    "local": "Marialva - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/cg-150-fan-esi-honda-2012-2013-vermelho-5089300",
+    "foto_url": "https://ms.sbwebservices.net/photos/249928d9-5434-4752-a549-1d18135f64d8.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/249928d9-5434-4752-a549-1d18135f64d8.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "37",
+    "titulo": "CG 160 FAN ESDI - HONDA, 2016/2016, PRETO",
+    "ano": 2016,
+    "km": null,
+    "lance": 3300.0,
+    "fipe": 0,
+    "comitente": "MUNICÍPIO DE MARINGA",
+    "descricao": "Encerramento: 2026-12-07 10:18 • Leilão: SEMOB - MARINGA 15/2026 - CIRCULAÇÃO — CG 160 FAN ESDI - HONDA, 2016/2016, PRETO LOTE: 37 CG 160 FAN ESDI - HONDA, 2016/2016, PRETO, BAQ3352, SARANDI/PR VALOR DE AVALIAÇÃO: 1000 CHASSI/MOTOR: Numeracao e a mesma que consta registrada nos bancos de dados dos orgaos competentes (BIN) GRAVAME: AL.FID.",
+    "local": "Sarandi - PR",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/cg-160-fan-esdi-honda-2016-2016-preto-5085005",
+    "foto_url": "https://ms.sbwebservices.net/photos/e4026b9a-5438-4498-86b3-d7e12bdae694.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/e4026b9a-5438-4498-86b3-d7e12bdae694.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "782",
+    "titulo": "YAMAHA/FACTOR YBR125 K, 2010/2010",
+    "ano": 2010,
+    "km": null,
+    "lance": 2998.35,
     "fipe": 0,
     "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
-    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — IROS/ONE 125, 2013/2013 Marca/Modelo: IROS/ONE 125; Cor: PRATA; Categoria: MOTOCICLO; Ano/Modelo: 2013/2013; Placa FINAL 0; ; Chassi: ; Motor: 157FMIDM007090. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das 13h30 às 1",
-    "local": "São Francisco - Cerquilho - SP",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — YAMAHA/FACTOR YBR125 K, 2010/2010 Marca/Modelo: YAMAHA/FACTOR YBR125 K; Cor: VERMELHA; Categoria: MOTOCICLO; Ano/Modelo: 2010/2010; Placa FINAL 5; ; Chassi: ; Motor: E3D1E-119267. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às",
+    "local": "Cabreuva - Boituva - SP",
     "data_leilao": "2027-01-06",
-    "url": "https://www.superbid.net/oferta/iros-one-125-2013-2013-5102952",
-    "foto_url": "https://ms.sbwebservices.net/photos/d107bc7c-c54d-4505-87e2-5e0b34cfe1a0.jpg",
+    "url": "https://www.superbid.net/oferta/yamaha-factor-ybr125-k-2010-2010-5103913",
+    "foto_url": "https://ms.sbwebservices.net/photos/5011b8d8-b723-4580-b6f8-0a2ecc3b2443.jpg",
     "fotos": [
-      "https://ms.sbwebservices.net/photos/d107bc7c-c54d-4505-87e2-5e0b34cfe1a0.jpg"
+      "https://ms.sbwebservices.net/photos/5011b8d8-b723-4580-b6f8-0a2ecc3b2443.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "92",
+    "titulo": "HONDA/CG 160 START, 2022/2022",
+    "ano": 2022,
+    "km": null,
+    "lance": 4074.03,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 160 START, 2022/2022 Marca/Modelo: HONDA/CG 160 START; Cor: PRETA; Categoria: MOTOCICLO; Ano/Modelo: 2022/2022; Placa FINAL 6; ; Chassi: ; Motor: KC25E0N110474. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das",
+    "local": "Pederneiras Tatuí - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-cg-160-start-2022-2022-5103926",
+    "foto_url": "https://ms.sbwebservices.net/photos/2f1872d5-bba8-41a5-8e3e-153d59358925.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/2f1872d5-bba8-41a5-8e3e-153d59358925.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "926",
+    "titulo": "HONDA/CG 160 START, 2023/2024",
+    "ano": 2023,
+    "km": null,
+    "lance": 5400.0,
+    "fipe": 0,
+    "comitente": "DEPARTAMENTO ESTADUAL DE TRANSITO",
+    "descricao": "Encerramento: 2027-01-06 10:00 • Leilão: Leilão Detran-SP - Veículos para Circulação — HONDA/CG 160 START, 2023/2024 Marca/Modelo: HONDA/CG 160 START; Cor: PRATA; Categoria: MOTOCICLO; Ano/Modelo: 2023/2024; Placa FINAL 8; ; Chassi: ; Motor: KC25E0R013343. A visitação será realizada de 30 de novembro a 04 de dezembro de 2026, das 9h às 12h e das",
+    "local": "Cabreuva - Boituva - SP",
+    "data_leilao": "2027-01-06",
+    "url": "https://www.superbid.net/oferta/honda-cg-160-start-2023-2024-5103908",
+    "foto_url": "https://ms.sbwebservices.net/photos/7f598bf1-1308-40af-8961-d2d5dc83ab5c.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/7f598bf1-1308-40af-8961-d2d5dc83ab5c.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "22",
+    "titulo": "HONDA/CG 125 FAN KS, 2009/2009, VERMELHA",
+    "ano": 2009,
+    "km": null,
+    "lance": 1000.0,
+    "fipe": 0,
+    "comitente": "COMPANHIA DE TRÂNSITO E TRANSPORTE DE MACAPÁ",
+    "descricao": "Encerramento: 2026-12-07 10:10 • Leilão: CTMAC - CONSERVADOS — HONDA/CG 125 FAN KS, 2009/2009, VERMELHA LOTE: 22 HONDA/CG 125 FAN KS, 2009/2009, VERMELHA, NEN0426 CHASSI/MOTOR: - GRAVAME: - OBSERVAÇÕES: O veículo deverá ser retirado do pátio como carga (transportado/guinchado). DÉBITOS: Débitos anteriores à arrematação SÓ",
+    "local": "Macapá - AP",
+    "data_leilao": "2026-12-07",
+    "url": "https://www.superbid.net/oferta/honda-cg-125-fan-ks-2009-2009-vermelha-5108865",
+    "foto_url": "https://ms.sbwebservices.net/photos/7aabc31d-7df5-414e-a231-c28f54709f8f.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/7aabc31d-7df5-414e-a231-c28f54709f8f.jpg"
+    ],
+    "doc_url": "",
+    "doc_nome": ""
+  },
+  {
+    "leiloeiro": "Superbid",
+    "lote": "1",
+    "titulo": "Uma Motocicleta Honda Biz 125 2010",
+    "ano": 2010,
+    "km": null,
+    "lance": 4397.0,
+    "fipe": 0,
+    "comitente": "TRIBUNAL DE JUSTICA DE SANTA CATARINA",
+    "descricao": "Encerramento: 2026-12-01 10:00 • Leilão: Leilão do 1º Juizado Esp Cível Blumenau — Uma Motocicleta Honda Biz 125 2010 Processo: 5003167-62.2026.8.24.0008 Exequente: BLUMENAU CLÍNICA ODONTOLOGICA EIRELI Executado: ELISA MACHADO RECH Bem penhorado: 01 motocicleta, Placa FINAL 8, marca/modelo: Honda Biz 125, ano/modelo: 2010, cor rosa, Renavam",
+    "local": "Gaspar - SC",
+    "data_leilao": "2026-12-01",
+    "url": "https://www.superbid.net/oferta/uma-motocicleta-honda-biz-125-2010-5067729",
+    "foto_url": "https://ms.sbwebservices.net/photos/bdce1a18-cdea-45ae-9d16-8b8796c05fc9.jpg",
+    "fotos": [
+      "https://ms.sbwebservices.net/photos/bdce1a18-cdea-45ae-9d16-8b8796c05fc9.jpg"
     ],
     "doc_url": "",
     "doc_nome": ""
