@@ -4,7 +4,7 @@ Coletor de lotes de motos de leilão -> gera lotes.json para o painel.
 Fontes integradas:
     - Superbid Exchange (API JSON de ofertas de motocicletas)
     - Copart Brasil (Playwright: FINANCIAMENTO, FROTA e USO NORMAL)
-    - Sodré Santoro (API JSON /api/search-lots filtrando motos não-sucata)
+    - Sodré Santoro (Playwright via /api/search-lots no contexto do navegador + fallback DOM)
 
 Uso:
     pip install requests beautifulsoup4 playwright
@@ -578,7 +578,8 @@ def adaptador_copart(max_paginas=5):
                         corpo["page"] = pagina
                         corpo["start"] = pagina * tam
                         r = pg.evaluate(JS_BUSCA_COPART, [url_busca, json.dumps(corpo)])
-                        conteudo += r["data"]["results"]["content"]
+                        if isinstance(r, dict) and r.get("data"):
+                            conteudo += (r["data"].get("results") or {}).get("content") or []
                         time.sleep(PAUSA)
                 except Exception as erro:
                     print(f"[copart] {nome}: só a primeira página ({erro})")
@@ -595,7 +596,7 @@ def adaptador_copart(max_paginas=5):
 
 
 # ============================================================== SODRÉ SANTORO
-URL_SODRE_SEARCH = "https://www.sodresantoro.com.br/api/search-lots"
+URL_SODRE_LISTAGEM = "https://www.sodresantoro.com.br/veiculos/lotes?lot_category=motos"
 
 
 def _local_sodre(item):
@@ -639,113 +640,226 @@ def _montar_titulo_sodre(item):
     return f"{marca} {modelo}{sufixo_ano}".strip().upper()
 
 
-def adaptador_sodre_santoro(per_page=100, max_paginas=40):
-    """Sodré Santoro via POST /api/search-lots coletando todas as motos não-sucata."""
-    lotes, vistos = [], set()
-    sess = requests.Session()
-    sess.headers.update(HEADERS_JSON)
+def _converter_item_sodre(item):
+    lot_id = str(item.get("lot_id") or item.get("id") or "").strip()
+    auction_id = str(item.get("auction_id") or "").strip()
+    if not lot_id:
+        return None
 
-    for pagina in range(1, max_paginas + 1):
-        resp = sess.post(
-            URL_SODRE_SEARCH,
-            json={"page": pagina, "perPage": per_page},
-            timeout=30,
+    categoria = _sem_acentos(str(item.get("lot_category") or "")).strip().lower()
+    is_vehicle = bool(item.get("lot_is_vehicle"))
+    is_scrap = bool(item.get("lot_is_scrap"))
+    if not is_vehicle or (categoria and categoria != "motos") or is_scrap:
+        return None
+
+    lance_atual = num(item.get("bid_actual"))
+    lance_inicial = num(item.get("bid_initial"))
+    lance = lance_atual if lance_atual > 0 else lance_inicial
+    if lance <= 0:
+        return None
+
+    titulo = _montar_titulo_sodre(item)
+    km_raw = item.get("lot_km")
+    try:
+        km_val = (
+            int(float(str(km_raw).replace(".", "").replace(",", ".")))
+            if km_raw not in (None, "", "null")
+            else None
         )
-        resp.raise_for_status()
-        payload = resp.json()
+    except ValueError:
+        km_val = None
 
-        resultados = payload.get("results") or []
-        if not resultados:
-            break
+    partes_desc = []
+    if item.get("lot_origin"):
+        partes_desc.append(f"Origem: {str(item.get('lot_origin')).strip().upper()}")
+    if item.get("lot_sinister"):
+        partes_desc.append(f"Sinistro: {str(item.get('lot_sinister')).strip().upper()}")
+    if item.get("lot_tags"):
+        partes_desc.append(f"Selo: {str(item.get('lot_tags')).strip()}")
+    if item.get("lot_fuel") and str(item.get("lot_fuel")).lower() != "indefinido":
+        partes_desc.append(f"Combustível: {str(item.get('lot_fuel')).strip()}")
+    if item.get("lot_color"):
+        partes_desc.append(f"Cor: {str(item.get('lot_color')).strip()}")
+    if item.get("lot_plate"):
+        partes_desc.append(f"Placa: {str(item.get('lot_plate')).strip()}")
 
-        for item in resultados:
-            lot_id = str(item.get("lot_id") or item.get("id") or "").strip()
-            auction_id = str(item.get("auction_id") or "").strip()
-            if not lot_id or lot_id in vistos:
-                continue
+    obs = (item.get("lot_obs_after") or item.get("lot_obs_old") or "").strip()
+    if obs:
+        partes_desc.append(f"Obs.: {_limpar_html(obs)[:180]}")
 
-            categoria = _sem_acentos(str(item.get("lot_category") or "")).strip().lower()
-            is_vehicle = bool(item.get("lot_is_vehicle"))
-            is_scrap = bool(item.get("lot_is_scrap"))
-            if not is_vehicle or categoria != "motos" or is_scrap:
-                continue
+    desc_txt = _limpar_html(item.get("lot_description") or "")
+    if desc_txt:
+        partes_desc.append(desc_txt[:220])
 
-            lance_atual = num(item.get("bid_actual"))
-            lance_inicial = num(item.get("bid_initial"))
-            lance = lance_atual if lance_atual > 0 else lance_inicial
-            if lance <= 0:
-                continue
+    data_fim = str(
+        item.get("lot_date_end")
+        or item.get("auction_date_end")
+        or item.get("auction_date_init")
+        or ""
+    )
+    fotos = [
+        u
+        for u in (item.get("lot_pictures") or [])
+        if isinstance(u, str) and u.startswith("http")
+    ][:8]
 
-            vistos.add(lot_id)
-            titulo = _montar_titulo_sodre(item)
-            km_raw = item.get("lot_km")
-            try:
-                km_val = int(float(str(km_raw).replace(".", "").replace(",", "."))) if km_raw not in (None, "", "null") else None
-            except ValueError:
-                km_val = None
+    url_lote = (
+        f"https://leilao.sodresantoro.com.br/leilao/{auction_id}/lote/{lot_id}/"
+        if auction_id
+        else "https://www.sodresantoro.com.br/veiculos/lotes?lot_category=motos"
+    )
 
-            partes_desc = []
-            if item.get("lot_origin"):
-                partes_desc.append(f"Origem: {str(item.get('lot_origin')).strip().upper()}")
-            if item.get("lot_sinister"):
-                partes_desc.append(f"Sinistro: {str(item.get('lot_sinister')).strip().upper()}")
-            if item.get("lot_tags"):
-                partes_desc.append(f"Selo: {str(item.get('lot_tags')).strip()}")
-            if item.get("lot_fuel") and str(item.get("lot_fuel")).lower() != "indefinido":
-                partes_desc.append(f"Combustível: {str(item.get('lot_fuel')).strip()}")
-            if item.get("lot_color"):
-                partes_desc.append(f"Cor: {str(item.get('lot_color')).strip()}")
-            if item.get("lot_plate"):
-                partes_desc.append(f"Placa: {str(item.get('lot_plate')).strip()}")
+    return {
+        "leiloeiro": "Sodré Santoro",
+        "lote": str(item.get("lot_number") or lot_id).strip(),
+        "titulo": titulo,
+        "ano": _ano_sodre(item),
+        "km": km_val,
+        "lance": lance,
+        "fipe": 0,
+        "comitente": str(
+            item.get("client_name") or item.get("auction_name") or ""
+        ).strip().upper(),
+        "descricao": " • ".join(partes_desc),
+        "local": _local_sodre(item),
+        "data_leilao": data_fim[:10],
+        "url": url_lote,
+        "foto_url": fotos[0] if fotos else "",
+        "fotos": fotos,
+        "doc_url": "",
+        "doc_nome": "",
+    }
 
-            obs = (item.get("lot_obs_after") or item.get("lot_obs_old") or "").strip()
-            if obs:
-                partes_desc.append(f"Obs.: {_limpar_html(obs)[:180]}")
 
-            desc_txt = _limpar_html(item.get("lot_description") or "")
-            if desc_txt:
-                partes_desc.append(desc_txt[:220])
+def _extrair_dom_sodre(pg):
+    """Fallback caso /api/search-lots bloqueie o fetch no runner: lê cards do DOM."""
+    cards = pg.evaluate(
+        """() => {
+            const links = [...document.querySelectorAll("a[href*='/lote/']")];
+            const vistos = new Set();
+            const out = [];
+            for (const a of links) {
+                const href = a.getAttribute("href") || "";
+                const fullUrl = href.startsWith("http") ? href : ("https://leilao.sodresantoro.com.br" + href);
+                if (vistos.has(fullUrl)) continue;
+                vistos.add(fullUrl);
+                const box = a.closest("article, li, .card, .lot-card, div") || a;
+                const img = box.querySelector("img");
+                const foto = img ? (img.getAttribute("src") || img.getAttribute("data-src") || "") : "";
+                out.push({
+                    url: fullUrl,
+                    texto: (box.innerText || a.innerText || "").trim(),
+                    foto: foto
+                });
+            }
+            return out;
+        }"""
+    )
+    lotes = []
+    for c in cards or []:
+        url_lote = c.get("url") or ""
+        m_id = re.search(r"/lote/(\d+)", url_lote)
+        lot_id = m_id.group(1) if m_id else ""
+        if not lot_id:
+            continue
+        linhas = [x.strip() for x in (c.get("texto") or "").splitlines() if x.strip()]
+        bloco = " • ".join(linhas)
+        if re.search(r"\b(sucata|inserv[ií]vel)\b", bloco, re.IGNORECASE):
+            continue
+        lances = re.findall(r"R\$\s*[\d.]+(?:,\d{2})?", bloco)
+        lance = num(lances[-1]) if lances else 0.0
+        if lance <= 0:
+            continue
+        titulo = linhas[0].upper() if linhas else f"MOTO LOTE {lot_id}"
+        foto = c.get("foto") or ""
+        lotes.append({
+            "leiloeiro": "Sodré Santoro",
+            "lote": lot_id,
+            "titulo": titulo,
+            "ano": _ano_texto(titulo, bloco),
+            "km": None,
+            "lance": lance,
+            "fipe": 0,
+            "comitente": "",
+            "descricao": bloco[:350],
+            "local": _local_superbid({}, bloco),
+            "data_leilao": "",
+            "url": url_lote,
+            "foto_url": foto if foto.startswith("http") else "",
+            "fotos": [foto] if foto.startswith("http") else [],
+            "doc_url": "",
+            "doc_nome": "",
+        })
+    return lotes
 
-            data_fim = str(
-                item.get("lot_date_end")
-                or item.get("auction_date_end")
-                or item.get("auction_date_init")
-                or ""
+
+def adaptador_sodre_santoro(per_page=100, max_paginas=25):
+    """Sodré Santoro via Playwright (fetch em /api/search-lots na sessão + fallback DOM)."""
+    from playwright.sync_api import sync_playwright
+
+    lotes, vistos = [], set()
+    api_ok = False
+
+    with sync_playwright() as p:
+        nav = p.chromium.launch(headless=True)
+        pg = nav.new_page(user_agent=HEADERS["User-Agent"])
+        try:
+            abrir(pg, URL_SODRE_LISTAGEM, "sodre_santoro_listagem")
+        except Exception as erro:
+            print(f"[sodre_santoro] falha ao abrir listagem: {erro}")
+
+        for pagina in range(1, max_paginas + 1):
+            res_api = pg.evaluate(
+                """async ([pagina, perPage]) => {
+                    try {
+                        const r = await fetch("/api/search-lots", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Accept": "application/json, text/plain, */*"
+                            },
+                            body: JSON.stringify({ page: pagina, perPage })
+                        });
+                        const txt = await r.text();
+                        if (!r.ok) return { ok: false, status: r.status, preview: txt.slice(0, 180) };
+                        return { ok: true, status: r.status, data: JSON.parse(txt) };
+                    } catch (e) {
+                        return { ok: false, status: 0, preview: String(e) };
+                    }
+                }""",
+                [pagina, per_page],
             )
-            fotos = [
-                u for u in (item.get("lot_pictures") or [])
-                if isinstance(u, str) and u.startswith("http")
-            ][:8]
+            if not isinstance(res_api, dict) or not res_api.get("ok"):
+                status = res_api.get("status") if isinstance(res_api, dict) else "?"
+                preview = res_api.get("preview") if isinstance(res_api, dict) else ""
+                if pagina == 1:
+                    print(f"[sodre_santoro] /api/search-lots retornou {status}: {preview}")
+                break
 
-            url_lote = (
-                f"https://leilao.sodresantoro.com.br/leilao/{auction_id}/lote/{lot_id}/"
-                if auction_id
-                else f"https://www.sodresantoro.com.br/veiculos/lotes?lot_category=motos"
-            )
+            api_ok = True
+            payload = res_api.get("data") or {}
+            resultados = payload.get("results") or []
+            if not resultados:
+                break
 
-            lotes.append({
-                "leiloeiro": "Sodré Santoro",
-                "lote": str(item.get("lot_number") or lot_id).strip(),
-                "titulo": titulo,
-                "ano": _ano_sodre(item),
-                "km": km_val,
-                "lance": lance,
-                "fipe": 0,
-                "comitente": str(item.get("client_name") or item.get("auction_name") or "").strip().upper(),
-                "descricao": " • ".join(partes_desc),
-                "local": _local_sodre(item),
-                "data_leilao": data_fim[:10],
-                "url": url_lote,
-                "foto_url": fotos[0] if fotos else "",
-                "fotos": fotos,
-                "doc_url": "",
-                "doc_nome": "",
-            })
+            for item in resultados:
+                lot_id = str(item.get("lot_id") or item.get("id") or "").strip()
+                if not lot_id or lot_id in vistos:
+                    continue
+                convertido = _converter_item_sodre(item)
+                if convertido:
+                    vistos.add(lot_id)
+                    lotes.append(convertido)
 
-        total = int(payload.get("total") or 0)
-        if total > 0 and pagina * per_page >= total:
-            break
-        time.sleep(0.5)
+            total = int(payload.get("total") or 0)
+            if total > 0 and pagina * per_page >= total:
+                break
+            time.sleep(0.5)
+
+        if not api_ok and not lotes:
+            lotes = _extrair_dom_sodre(pg)
+
+        nav.close()
 
     print(f"[sodre_santoro] {len(lotes)} lotes coletados")
     return lotes
