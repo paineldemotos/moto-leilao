@@ -413,20 +413,33 @@
       if (/financiamento|retomada|banco|aliena[cç][aã]o|financeira|cons[oó]rcio/.test(texto)) {
         return "financiamento";
       }
+      if (/frota|uso normal/.test(texto)) {
+        return "uso_normal";
+      }
       return "indefinida";
     }
 
     function calcularNota(l, origem) {
       let nota = 50;
-      if (origem === "financiamento") nota += 20;
-      if (origem === "sinistro") nota -= 50;
+      const condTexto = `${l.condicao || ""} ${l.descricao || ""}`.toLowerCase();
+
+      if (origem === "financiamento") {
+        nota += 20;
+      } else if (origem === "sinistro") {
+        nota -= 50;
+      } else if (origem === "uso_normal" || /\bfrota\b|uso normal/.test(condTexto)) {
+        nota += 12;
+      }
+
       if (l.fipe > 0 && l.lance > 0 && l.lance < l.fipe) {
         const desc = ((l.fipe - l.lance) / l.fipe) * 100;
-        nota += Math.min(25, Math.round(desc * 0.6));
+        nota += Math.min(35, Math.round(desc * 0.8));
       }
+
       if (l.ano >= 2022) nota += 5;
       if (l.km > 0 && l.km < 25000) nota += 5;
       if ((l.descricao || "").toLowerCase().includes("motor dá partida e engrena")) nota += 5;
+
       return Math.max(0, Math.min(100, nota));
     }
 
