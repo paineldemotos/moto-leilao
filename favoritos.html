@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Moto de Leilão -(Favoritos)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+    .container { max-width: 1240px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .nav-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    button:hover, .nav-btn:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+
+    .layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
+    .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; position: sticky; top: 16px; }
+    .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .sidebar-header h2 { margin: 0; font-size: 1rem; }
+    .btn-limpar { padding: 5px 10px; font-size: 0.78rem; }
+    .btn-toggle-filtros { display: none; width: 100%; margin-bottom: 12px; }
+    .campo { margin-bottom: 12px; }
+    .campo label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    .campo select, .campo input[type="text"] {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 10px; border-radius: 6px; font-size: 0.86rem;
+    }
+    .filtros-check { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px; font-size: 0.85rem; }
+    .filtros-check label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+    .stats { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-top-right { display: flex; align-items: center; gap: 6px; }
+    .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 99px; font-weight: 600; text-transform: uppercase; }
+    .badge.financiamento { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+    .badge.frota, .badge.uso-normal { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+    .badge.sinistro { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+    .badge.indefinida { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+    .nota { background: var(--bg); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; color: var(--accent); }
+    .btn-fav {
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 8px; border-radius: 6px; font-size: 1rem; line-height: 1; cursor: pointer;
+    }
+    .btn-fav:hover { border-color: var(--red); color: var(--red); }
+    .btn-fav.ativo {
+      background: rgba(239, 68, 68, 0.16); border-color: var(--red); color: var(--red);
+    }
+    .titulo { font-size: 1.05rem; font-weight: 700; margin: 6px 0 8px; }
+
+    .galeria { margin: 6px 0 10px; }
+    .foto-principal-wrap { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #090d16; aspect-ratio: 16 / 10; cursor: zoom-in; }
+    .foto-principal { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .foto-contador { position: absolute; right: 8px; bottom: 8px; background: rgba(15, 23, 42, 0.82); color: var(--text); font-size: 0.72rem; padding: 2px 7px; border-radius: 99px; border: 1px solid rgba(148, 163, 184, 0.3); }
+    .miniaturas { display: flex; gap: 6px; margin-top: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .miniatura-btn { padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; width: 54px; height: 38px; flex: 0 0 auto; background: #090d16; }
+    .miniatura-btn.ativa { border-color: var(--accent); }
+    .miniatura-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .meta { color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+    .desc { font-size: 0.8rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.6); padding: 8px; border-radius: 6px; margin-top: 8px; line-height: 1.35; }
+    .valores { display: flex; justify-content: space-between; background: var(--bg); padding: 10px; border-radius: 6px; font-size: 0.85rem; }
+    .valores span strong { display: block; font-size: 1rem; margin-top: 2px; }
+    .checks { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 0.85rem; }
+    .checks label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .btn-lote { display: inline-block; text-align: center; width: 100%; background: rgba(56, 189, 248, 0.15); color: var(--accent); text-decoration: none; padding: 8px; border-radius: 6px; font-weight: 600; font-size: 0.88rem; margin-top: 10px; }
+    .btn-lote:hover { background: rgba(56, 189, 248, 0.25); }
+    .btn-doc { display: inline-block; text-align: center; width: 100%; background: rgba(34, 197, 94, 0.14); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); text-decoration: none; padding: 8px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; margin-top: 8px; }
+    .btn-doc:hover { background: rgba(34, 197, 94, 0.24); }
+    .aviso { text-align: center; padding: 40px; color: var(--muted); background: var(--card); border-radius: 10px; border: 1px dashed var(--border); grid-column: 1 / -1; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.aberto { display: flex; }
+    .modal-box { position: relative; max-width: 920px; width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .modal-img { width: 100%; max-height: 76vh; object-fit: contain; border-radius: 8px; background: #090d16; display: block; }
+    .modal-barra { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; flex-wrap: wrap; }
+    .modal-titulo { font-size: 0.9rem; color: var(--muted); }
+    .modal-controles { display: flex; gap: 8px; }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .btn-toggle-filtros { display: block; }
+      .sidebar-corpo.recolhido { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Painel Moto de Leilão -(Favoritos)</h1>
+        <div class="subtitle" id="status-carga">Carregando motos favoritas...</div>
+      </div>
+      <div class="actions">
+        <a class="nav-btn primary" href="./index.html">← Voltar ao painel</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>Filtros</h2>
+          <button type="button" class="btn-limpar" onclick="limparFiltros()">Limpar</button>
+        </div>
+        <button type="button" class="btn-toggle-filtros" id="btn-toggle-filtros" onclick="alternarFiltrosMobile()">Mostrar / Ocultar filtros</button>
+        <div class="sidebar-corpo" id="sidebar-corpo">
+          <div class="campo">
+            <label for="filtro-leilao">Leilão</label>
+            <select id="filtro-leilao" onchange="renderizar()">
+              <option value="">Todos os leilões</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="filtro-condicao">Condição</label>
+            <select id="filtro-condicao" onchange="renderizar()">
+              <option value="">Todas as condições</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="filtro-estado">Estado</label>
+            <select id="filtro-estado" onchange="renderizar()">
+              <option value="">Todos os estados</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="filtro-modelo">Modelo</label>
+            <select id="filtro-modelo" onchange="renderizar()">
+              <option value="">Todos os modelos</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="filtro-data">Data do leilão</label>
+            <select id="filtro-data" onchange="renderizar()">
+              <option value="">Todas as datas</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="busca">Busca rápida</label>
+            <input type="text" id="busca" placeholder="Lote, banco, pátio..." oninput="renderizar()" />
+          </div>
+          <div class="filtros-check">
+            <label><input type="checkbox" id="so-historico" onchange="renderizar()" /> Histórico conferido</label>
+            <label><input type="checkbox" id="so-seguro" onchange="renderizar()" /> Seguro aceito</label>
+          </div>
+        </div>
+      </aside>
+
+      <main class="conteudo">
+        <div class="stats" id="stats"></div>
+        <div class="grid" id="grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-foto" onclick="fecharModalBackdrop(event)">
+    <div class="modal-box">
+      <img class="modal-img" id="modal-img" src="" alt="Foto ampliada da moto" />
+      <div class="modal-barra">
+        <div class="modal-titulo" id="modal-titulo"></div>
+        <div class="modal-controles">
+          <button type="button" onclick="navegarModal(-1)">← Anterior</button>
+          <button type="button" onclick="navegarModal(1)">Próxima →</button>
+          <button type="button" onclick="fecharModal()">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lotes = [];
+    let marcacoes = JSON.parse(localStorage.getItem("moto_leilao_marcacoes") || "{}");
+    let favoritosMap = JSON.parse(localStorage.getItem("moto_leilao_favoritos") || "{}");
+    let fotoAtivaPorChave = {};
+    let modalFotos = [];
+    let modalIndice = 0;
+    let modalLegenda = "";
+
+    function alternarFiltrosMobile() {
+      document.getElementById("sidebar-corpo").classList.toggle("recolhido");
+    }
+
+    function chaveLote(l) {
+      return l.url || `${l.leiloeiro}-${l.lote}`;
+    }
+
+    function salvarFavoritos() {
+      localStorage.setItem("moto_leilao_favoritos", JSON.stringify(favoritosMap));
+    }
+
+    function alternarFavorito(chave, btnEl) {
+      if (favoritosMap[chave]) {
+        delete favoritosMap[chave];
+        if (btnEl) {
+          btnEl.classList.remove("ativo");
+          btnEl.textContent = "☆";
+          btnEl.title = "Adicionar aos favoritos";
+        }
+      } else {
+        const loteEncontrado = lotes.find(item => chaveLote(item) === chave);
+        favoritosMap[chave] = loteEncontrado || { url: chave };
+        if (btnEl) {
+          btnEl.classList.add("ativo");
+          btnEl.textContent = "★";
+          btnEl.title = "Remover dos favoritos";
+        }
+      }
+      salvarFavoritos();
+    }
+
+    function obterFotosLote(l) {
+      const lista = [];
+      const vistos = new Set();
+      const add = u => {
+        if (typeof u !== "string") return;
+        const s = u.trim();
+        if (!s || vistos.has(s)) return;
+        vistos.add(s);
+        lista.push(s);
+      };
+      if (Array.isArray(l.fotos)) l.fotos.forEach(add);
+      add(l.foto_url);
+      return lista;
+    }
+
+    function selecionarFoto(chave, idx) {
+      fotoAtivaPorChave[chave] = idx;
+      renderizar();
+    }
+
+    function abrirModal(fotos, idx, legenda) {
+      if (!Array.isArray(fotos) || !fotos.length) return;
+      modalFotos = fotos;
+      modalIndice = Math.max(0, Math.min(idx || 0, fotos.length - 1));
+      modalLegenda = legenda || "";
+      atualizarModal();
+      document.getElementById("modal-foto").classList.add("aberto");
+    }
+
+    function atualizarModal() {
+      document.getElementById("modal-img").src = modalFotos[modalIndice];
+      document.getElementById("modal-titulo").textContent =
+        `${modalLegenda} • Foto ${modalIndice + 1} de ${modalFotos.length}`;
+    }
+
+    function navegarModal(delta) {
+      if (!modalFotos.length) return;
+      modalIndice = (modalIndice + delta + modalFotos.length) % modalFotos.length;
+      atualizarModal();
+    }
+
+    function fecharModal() {
+      document.getElementById("modal-foto").classList.remove("aberto");
+    }
+
+    function fecharModalBackdrop(event) {
+      if (event.target.id === "modal-foto") fecharModal();
+    }
+
+    document.addEventListener("keydown", e => {
+      const aberto = document.getElementById("modal-foto").classList.contains("aberto");
+      if (!aberto) return;
+      if (e.key === "Escape") fecharModal();
+      if (e.key === "ArrowLeft") navegarModal(-1);
+      if (e.key === "ArrowRight") navegarModal(1);
+    });
+
+    function extrairCondicao(l) {
+      if (l.condicao && String(l.condicao).trim()) {
+        return String(l.condicao).trim().toUpperCase();
+      }
+      const desc = String(l.descricao || "");
+      const m = desc.match(/Condi[cç][aã]o:\s*([^.(\n]+)/i);
+      if (m && m[1].trim()) return m[1].trim().toUpperCase();
+      const orig = String(l.origem || "").trim().toUpperCase();
+      return orig || "";
+    }
+
+    function extrairUF(l) {
+      const localStr = String(l.local || "");
+      const mLocal = localStr.match(/(?:^|[\s/–-])([A-Z]{2})$/i) ||
+                     localStr.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/i);
+      if (mLocal) return mLocal[1].toUpperCase();
+
+      const localNorm = localStr.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+      if (/\b(EMBU|ITAQUAQUECETUBA|OSASCO|BARUERI|SAO PAULO|CAMPINAS|SOROCABA)\b/.test(localNorm)) {
+        return "SP";
+      }
+
+      const texto = `${l.local || ""} ${l.descricao || ""}`;
+      const m = texto.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/i);
+      return m ? m[1].toUpperCase() : "";
+    }
+
+    function extrairModeloBase(l) {
+      const t = (l.titulo || "").trim();
+      if (!t) return "";
+      const partes = t.split(/\s+/);
+      return partes.slice(0, 3).join(" ").toUpperCase();
+    }
+
+    function parseDataEncerramento(l) {
+      if (l.data_encerramento) {
+        const mBr = String(l.data_encerramento).match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+às\s+(\d{2}:\d{2}(?::\d{2})?))?/);
+        if (mBr) {
+          const hora = mBr[4] || "23:59:59";
+          const dt = new Date(`${mBr[3]}-${mBr[2]}-${mBr[1]}T${hora}`);
+          if (!Number.isNaN(dt.getTime())) return dt;
+        }
+      }
+      if (l.data_leilao) {
+        const iso = String(l.data_leilao).trim();
+        const dt = new Date(iso.length <= 10 ? `${iso}T23:59:59` : iso);
+        if (!Number.isNaN(dt.getTime())) return dt;
+      }
+      return null;
+    }
+
+    function formatarTempoRestante(l) {
+      const dt = parseDataEncerramento(l);
+      if (!dt) return "—";
+      const diffMs = dt.getTime() - Date.now();
+      if (diffMs <= 0) return "Encerrado";
+      const totalMin = Math.floor(diffMs / 60000);
+      const dias = Math.floor(totalMin / (60 * 24));
+      const horas = Math.floor((totalMin % (60 * 24)) / 60);
+      const mins = totalMin % 60;
+      if (dias > 0) return `${dias}d ${horas}h ${mins}min`;
+      return `${horas}h ${mins}min`;
+    }
+
+    function popularFiltros() {
+      const leiloes = [...new Set(lotes.map(l => l.leiloeiro).filter(Boolean))].sort();
+      const condicoes = [...new Set(lotes.map(extrairCondicao).filter(Boolean))].sort();
+      const estados = [...new Set(lotes.map(extrairUF).filter(Boolean))].sort();
+      const modelos = [...new Set(lotes.map(extrairModeloBase).filter(Boolean))].sort();
+      const datas = [...new Set(lotes.map(l => l.data_leilao).filter(Boolean))].sort();
+
+      const fill = (id, items, placeholder) => {
+        const el = document.getElementById(id);
+        const atual = el.value;
+        el.innerHTML = `<option value="">${placeholder}</option>` +
+          items.map(v => `<option value="${v}">${v}</option>`).join("");
+        if (items.includes(atual)) el.value = atual;
+      };
+
+      fill("filtro-leilao", leiloes, "Todos os leilões");
+      fill("filtro-condicao", condicoes, "Todas as condições");
+      fill("filtro-estado", estados, "Todos os estados");
+      fill("filtro-modelo", modelos, "Todos os modelos");
+      fill("filtro-data", datas, "Todas as datas");
+    }
+
+    function limparFiltros() {
+      document.getElementById("filtro-leilao").value = "";
+      document.getElementById("filtro-condicao").value = "";
+      document.getElementById("filtro-estado").value = "";
+      document.getElementById("filtro-modelo").value = "";
+      document.getElementById("filtro-data").value = "";
+      document.getElementById("busca").value = "";
+      document.getElementById("so-historico").checked = false;
+      document.getElementById("so-seguro").checked = false;
+      renderizar();
+    }
+
+    function detectarOrigem(l) {
+      if (l.origem) return l.origem;
+      const texto = `${l.condicao || ""} ${l.comitente || ""} ${l.descricao || ""} ${l.titulo || ""}`.toLowerCase();
+      if (/sinistro|colis[aã]o|roubo|furto|enchente|pequena monta|m[eé]dia monta|grande monta|sucata/.test(texto)) {
+        return "sinistro";
+      }
+      if (/financiamento|retomada|banco|aliena[cç][aã]o|financeira|cons[oó]rcio/.test(texto)) {
+        return "financiamento";
+      }
+      return "indefinida";
+    }
+
+    function calcularNota(l, origem) {
+      if (typeof l.nota === "number") return l.nota;
+      let nota = 50;
+      if (origem === "financiamento") nota += 20;
+      if (origem === "sinistro") nota -= 50;
+      if (l.fipe > 0 && l.lance > 0 && l.lance < l.fipe) {
+        const desc = ((l.fipe - l.lance) / l.fipe) * 100;
+        nota += Math.min(25, Math.round(desc * 0.6));
+      }
+      if (l.ano >= 2022) nota += 5;
+      if (l.km > 0 && l.km < 25000) nota += 5;
+      if ((l.descricao || "").toLowerCase().includes("motor dá partida e engrena")) nota += 5;
+      return Math.max(0, Math.min(100, nota));
+    }
+
+    function formatarMoeda(v) {
+      if (!v || v <= 0) return "—";
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    }
+
+    function alternarMarcacao(chave, campo) {
+      if (!marcacoes[chave]) marcacoes[chave] = {};
+      marcacoes[chave][campo] = !marcacoes[chave][campo];
+      localStorage.setItem("moto_leilao_marcacoes", JSON.stringify(marcacoes));
+      renderizar();
+    }
+
+    function badgeClasse(condicao, origem) {
+      const c = (condicao || "").toLowerCase();
+      if (c.includes("financiamento") || origem === "financiamento") return "financiamento";
+      if (c.includes("frota")) return "frota";
+      if (c.includes("uso normal")) return "uso-normal";
+      if (origem === "sinistro") return "sinistro";
+      return origem || "indefinida";
+    }
+
+    function carregarFavoritos() {
+      favoritosMap = JSON.parse(localStorage.getItem("moto_leilao_favoritos") || "{}");
+      const lista = Object.values(favoritosMap).filter(l => l && l.titulo);
+      lotes = lista.map(l => {
+        const origem = detectarOrigem(l);
+        return { ...l, origem, nota: calcularNota(l, origem) };
+      }).sort((a, b) => b.nota - a.nota);
+      popularFiltros();
+      document.getElementById("status-carga").textContent = `${lotes.length} motos salvas nos favoritos`;
+      renderizar();
+    }
+
+    function renderizar() {
+      const leilaoSel = document.getElementById("filtro-leilao").value;
+      const condicaoSel = document.getElementById("filtro-condicao").value;
+      const estadoSel = document.getElementById("filtro-estado").value;
+      const modeloSel = document.getElementById("filtro-modelo").value;
+      const dataSel = document.getElementById("filtro-data").value;
+      const texto = document.getElementById("busca").value.toLowerCase().trim();
+      const soHist = document.getElementById("so-historico").checked;
+      const soSeg = document.getElementById("so-seguro").checked;
+
+      const filtrados = lotes.filter(l => {
+        const ch = chaveLote(l);
+        const m = marcacoes[ch] || {};
+        const cond = extrairCondicao(l);
+        if (soHist && !m.historico) return false;
+        if (soSeg && !m.seguro) return false;
+        if (leilaoSel && l.leiloeiro !== leilaoSel) return false;
+        if (condicaoSel && cond !== condicaoSel) return false;
+        if (estadoSel && extrairUF(l) !== estadoSel) return false;
+        if (modeloSel && extrairModeloBase(l) !== modeloSel) return false;
+        if (dataSel && l.data_leilao !== dataSel) return false;
+        if (texto) {
+          const alvo = `${l.titulo} ${l.local} ${l.comitente} ${l.descricao} ${l.leiloeiro} ${l.lote} ${cond}`.toLowerCase();
+          if (!alvo.includes(texto)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("stats").textContent = `Mostrando ${filtrados.length} de ${lotes.length} motos favoritas`;
+      const grid = document.getElementById("grid");
+
+      if (!filtrados.length) {
+        grid.innerHTML = `<div class="aviso">Nenhuma moto favoritada encontrada. Marque ★ em qualquer card no painel principal.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtrados.map(l => {
+        const ch = chaveLote(l);
+        const m = marcacoes[ch] || {};
+        const isFav = Boolean(favoritosMap[ch]);
+        const condRotulo = extrairCondicao(l) || l.origem;
+        const classeBadge = badgeClasse(condRotulo, l.origem);
+        const descFipe = (l.fipe > 0 && l.lance > 0 && l.lance < l.fipe)
+          ? ` (-${Math.round(((l.fipe - l.lance) / l.fipe) * 100)}%)`
+          : "";
+        const fotos = obterFotosLote(l);
+        const idxAtiva = Math.max(0, Math.min(fotoAtivaPorChave[ch] || 0, Math.max(0, fotos.length - 1)));
+        const fotoAtual = fotos[idxAtiva] || "";
+        const tituloExibicao = `${l.titulo || "Moto sem título"} (${l.ano || "—"})`;
+        const fotosEncoded = encodeURIComponent(JSON.stringify(fotos));
+        const legendaEncoded = encodeURIComponent(`${tituloExibicao} • ${l.leiloeiro} Lote ${l.lote}`);
+
+        const galeriaHtml = fotoAtual ? `
+          <div class="galeria">
+            <div class="foto-principal-wrap" onclick="abrirModal(JSON.parse(decodeURIComponent('${fotosEncoded}')), ${idxAtiva}, decodeURIComponent('${legendaEncoded}'))">
+              <img class="foto-principal" src="${fotoAtual}" alt="${tituloExibicao}" loading="lazy" onerror="this.closest('.galeria').style.display='none'" />
+              ${fotos.length > 1 ? `<span class="foto-contador">${idxAtiva + 1}/${fotos.length}</span>` : ""}
+            </div>
+            ${fotos.length > 1 ? `
+              <div class="miniaturas">
+                ${fotos.map((f, i) => `
+                  <button type="button" class="miniatura-btn ${i === idxAtiva ? "ativa" : ""}" onclick="selecionarFoto('${ch}', ${i})" title="Foto ${i + 1}">
+                    <img src="${f}" alt="Miniatura ${i + 1}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+                  </button>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+        ` : "";
+
+        return `
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge ${classeBadge}">${condRotulo}</span>
+                <div class="card-top-right">
+                  <span class="nota">Nota ${l.nota}</span>
+                  <button type="button" class="btn-fav ${isFav ? "ativo" : ""}" onclick="alternarFavorito('${ch}', this)" title="${isFav ? "Remover dos favoritos" : "Adicionar aos favoritos"}">${isFav ? "★" : "☆"}</button>
+                </div>
+              </div>
+              <div class="titulo">${tituloExibicao}</div>
+              ${galeriaHtml}
+              <div class="meta">
+                <strong>${l.leiloeiro}</strong> • Lote ${l.lote}<br>
+                Pátio: <strong>${l.local || "—"}</strong> • Data: ${l.data_leilao || "—"}<br>
+                Encerra em: <strong>${formatarTempoRestante(l)}</strong><br>
+                KM: ${l.km ? l.km.toLocaleString("pt-BR") + " km" : "Não informado"}<br>
+                Comitente: ${l.comitente || "Não informado"}
+              </div>
+              ${l.descricao ? `<div class="desc">${l.descricao}</div>` : ""}
+            </div>
+            <div>
+              <div class="valores">
+                <span>Lance atual<strong>${formatarMoeda(l.lance)}${descFipe}</strong></span>
+                <span>Ref. / FIPE<strong>${formatarMoeda(l.fipe)}</strong></span>
+              </div>
+              <div class="checks">
+                <label><input type="checkbox" ${m.historico ? "checked" : ""} onchange="alternarMarcacao('${ch}', 'historico')" /> Histórico conferido (sem leilão/sinistro)</label>
+                <label><input type="checkbox" ${m.seguro ? "checked" : ""} onchange="alternarMarcacao('${ch}', 'seguro')" /> Seguro aceito na cotação</label>
+              </div>
+              <a class="btn-lote" href="${l.url}" target="_blank">Abrir lote no leiloeiro ↗</a>
+              ${l.doc_url ? `<a class="btn-doc" href="${l.doc_url}" target="_blank" rel="noopener noreferrer">Baixar documento${l.doc_nome ? ` (${l.doc_nome})` : " (PDF)"}</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    carregarFavoritos();
+  </script>
+</body>
+</html>
