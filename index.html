@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moto de Leilão - Financiamento</title>
+  <title>Painel Moto de Leilão</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -23,13 +23,13 @@
     h1 { margin: 0; font-size: 1.5rem; }
     .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button, .file-btn {
+    button, .file-btn, .nav-btn {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
       padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
-    button:hover, .file-btn:hover { border-color: var(--accent); }
+    button:hover, .file-btn:hover, .nav-btn:hover { border-color: var(--accent); }
     button.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
-    input[type="file"] { display: none; }
 
     .fontes { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 0.85rem; }
     .fontes a { color: var(--accent); text-decoration: none; background: rgba(56, 189, 248, 0.1); padding: 4px 10px; border-radius: 4px; }
@@ -53,13 +53,22 @@
     .stats { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-top-right { display: flex; align-items: center; gap: 6px; }
     .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 99px; font-weight: 600; text-transform: uppercase; }
     .badge.financiamento { background: rgba(34, 197, 94, 0.15); color: var(--green); }
     .badge.frota, .badge.uso-normal { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
     .badge.sinistro { background: rgba(239, 68, 68, 0.15); color: var(--red); }
     .badge.indefinida { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
     .nota { background: var(--bg); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; color: var(--accent); }
+    .btn-fav {
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 8px; border-radius: 6px; font-size: 1rem; line-height: 1; cursor: pointer;
+    }
+    .btn-fav:hover { border-color: var(--red); color: var(--red); }
+    .btn-fav.ativo {
+      background: rgba(239, 68, 68, 0.16); border-color: var(--red); color: var(--red);
+    }
     .titulo { font-size: 1.05rem; font-weight: 700; margin: 6px 0 8px; }
 
     .galeria { margin: 6px 0 10px; }
@@ -107,11 +116,8 @@
         <div class="subtitle" id="status-carga">Buscando lotes.json automático...</div>
       </div>
       <div class="actions">
-        <button class="primary" onclick="carregarAutomatico()">Atualizar agora</button>
-        <label class="file-btn">
-          Carregar lotes.json manual
-          <input type="file" accept=".json" onchange="lerArquivoManual(event)" />
-        </label>
+        <button type="button" class="primary" onclick="carregarAutomatico()">Atualizar agora</button>
+        <a class="nav-btn" href="./favoritos.html">★ Favoritos (<span id="contador-fav">0</span>)</a>
       </div>
     </header>
 
@@ -195,6 +201,7 @@
   <script>
     let lotes = [];
     let marcacoes = JSON.parse(localStorage.getItem("moto_leilao_marcacoes") || "{}");
+    let favoritosMap = JSON.parse(localStorage.getItem("moto_leilao_favoritos") || "{}");
     let fotoAtivaPorChave = {};
     let modalFotos = [];
     let modalIndice = 0;
@@ -206,6 +213,37 @@
 
     function chaveLote(l) {
       return l.url || `${l.leiloeiro}-${l.lote}`;
+    }
+
+    function salvarFavoritos() {
+      localStorage.setItem("moto_leilao_favoritos", JSON.stringify(favoritosMap));
+      atualizarContadorFavoritos();
+    }
+
+    function atualizarContadorFavoritos() {
+      const total = Object.keys(favoritosMap).length;
+      const el = document.getElementById("contador-fav");
+      if (el) el.textContent = total;
+    }
+
+    function alternarFavorito(chave, btnEl) {
+      if (favoritosMap[chave]) {
+        delete favoritosMap[chave];
+        if (btnEl) {
+          btnEl.classList.remove("ativo");
+          btnEl.textContent = "☆";
+          btnEl.title = "Adicionar aos favoritos";
+        }
+      } else {
+        const loteEncontrado = lotes.find(item => chaveLote(item) === chave);
+        favoritosMap[chave] = loteEncontrado || { url: chave };
+        if (btnEl) {
+          btnEl.classList.add("ativo");
+          btnEl.textContent = "★";
+          btnEl.title = "Remover dos favoritos";
+        }
+      }
+      salvarFavoritos();
     }
 
     function obterFotosLote(l) {
@@ -401,6 +439,18 @@
       renderizar();
     }
 
+    function sincronizarFavoritosComLotes() {
+      let alterou = false;
+      lotes.forEach(l => {
+        const ch = chaveLote(l);
+        if (favoritosMap[ch]) {
+          favoritosMap[ch] = l;
+          alterou = true;
+        }
+      });
+      if (alterou) salvarFavoritos();
+    }
+
     function processarDados(dados, fonteTexto) {
       const lista = Array.isArray(dados) ? dados : (dados.lotes || []);
       lotes = lista.map(l => {
@@ -408,6 +458,7 @@
         return { ...l, origem, nota: calcularNota(l, origem) };
       }).sort((a, b) => b.nota - a.nota);
       localStorage.setItem("moto_leilao_dados", JSON.stringify(lotes));
+      sincronizarFavoritosComLotes();
       popularFiltros();
       document.getElementById("status-carga").textContent = `${lotes.length} lotes carregados (${fonteTexto})`;
       renderizar();
@@ -425,6 +476,7 @@
         const cache = localStorage.getItem("moto_leilao_dados");
         if (cache) {
           lotes = JSON.parse(cache);
+          sincronizarFavoritosComLotes();
           popularFiltros();
           status.textContent = `Usando dados salvos no navegador (${lotes.length} lotes)`;
           renderizar();
@@ -432,20 +484,6 @@
           status.textContent = "Nenhum lotes.json encontrado ainda.";
         }
       }
-    }
-
-    function lerArquivoManual(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          processarDados(JSON.parse(e.target.result), "arquivo manual");
-        } catch {
-          alert("Arquivo JSON inválido.");
-        }
-      };
-      reader.readAsText(file);
     }
 
     function badgeClasse(condicao, origem) {
@@ -496,6 +534,7 @@
       grid.innerHTML = filtrados.map(l => {
         const ch = chaveLote(l);
         const m = marcacoes[ch] || {};
+        const isFav = Boolean(favoritosMap[ch]);
         const condRotulo = extrairCondicao(l) || l.origem;
         const classeBadge = badgeClasse(condRotulo, l.origem);
         const descFipe = (l.fipe > 0 && l.lance > 0 && l.lance < l.fipe)
@@ -531,7 +570,10 @@
             <div>
               <div class="card-top">
                 <span class="badge ${classeBadge}">${condRotulo}</span>
-                <span class="nota">Nota ${l.nota}</span>
+                <div class="card-top-right">
+                  <span class="nota">Nota ${l.nota}</span>
+                  <button type="button" class="btn-fav ${isFav ? "ativo" : ""}" onclick="alternarFavorito('${ch}', this)" title="${isFav ? "Remover dos favoritos" : "Adicionar aos favoritos"}">${isFav ? "★" : "☆"}</button>
+                </div>
               </div>
               <div class="titulo">${tituloExibicao}</div>
               ${galeriaHtml}
@@ -561,6 +603,7 @@
       }).join("");
     }
 
+    atualizarContadorFavoritos();
     carregarAutomatico();
   </script>
 </body>
