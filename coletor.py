@@ -732,7 +732,7 @@ def _converter_item_sodre(item):
 
 
 def _extrair_dom_sodre(pg):
-    """Fallback caso /api/search-lots bloqueie o fetch no runner: lê cards do DOM."""
+    """Extrai os lotes renderizados diretamente no DOM caso a API falhe ou bloqueie."""
     cards = pg.evaluate(
         """() => {
             const links = [...document.querySelectorAll("a[href*='/lote/']")];
@@ -740,12 +740,16 @@ def _extrair_dom_sodre(pg):
             const out = [];
             for (const a of links) {
                 const href = a.getAttribute("href") || "";
-                const fullUrl = href.startsWith("http") ? href : ("https://leilao.sodresantoro.com.br" + href);
+                const fullUrl = href.startsWith("http")
+                    ? href
+                    : ("https://leilao.sodresantoro.com.br" + href);
                 if (vistos.has(fullUrl)) continue;
                 vistos.add(fullUrl);
                 const box = a.closest("article, li, .card, .lot-card, div") || a;
                 const img = box.querySelector("img");
-                const foto = img ? (img.getAttribute("src") || img.getAttribute("data-src") || "") : "";
+                const foto = img
+                    ? (img.getAttribute("src") || img.getAttribute("data-src") || "")
+                    : "";
                 out.push({
                     url: fullUrl,
                     texto: (box.innerText || a.innerText || "").trim(),
@@ -794,7 +798,7 @@ def _extrair_dom_sodre(pg):
 
 
 def adaptador_sodre_santoro(per_page=100, max_paginas=25):
-    """Sodré Santoro via Playwright (fetch em /api/search-lots na sessão + fallback DOM)."""
+    """Sodré Santoro via Playwright (espera de rede/DOM, /api/search-lots e fallback DOM)."""
     from playwright.sync_api import sync_playwright
 
     lotes, vistos = [], set()
@@ -805,6 +809,25 @@ def adaptador_sodre_santoro(per_page=100, max_paginas=25):
         pg = nav.new_page(user_agent=HEADERS["User-Agent"])
         try:
             abrir(pg, URL_SODRE_LISTAGEM, "sodre_santoro_listagem")
+            try:
+                pg.wait_for_load_state("networkidle", timeout=15000)
+            except Exception:
+                pass
+            try:
+                pg.wait_for_selector("a[href*='/lote/']", timeout=10000)
+            except Exception:
+                pass
+
+            titulo_pg = (pg.title() or "").strip()
+            trecho_pg = re.sub(
+                r"\s+", " ", (pg.inner_text("body") or "")[:240]
+            ).strip()
+            print(
+                f"[sodre_santoro] página carregada: '{titulo_pg}' | texto: '{trecho_pg}'"
+            )
+            if DIAG:
+                DIAG[-1]["sodre_titulo"] = titulo_pg
+                DIAG[-1]["sodre_trecho"] = trecho_pg
         except Exception as erro:
             print(f"[sodre_santoro] falha ao abrir listagem: {erro}")
 
@@ -821,7 +844,9 @@ def adaptador_sodre_santoro(per_page=100, max_paginas=25):
                             body: JSON.stringify({ page: pagina, perPage })
                         });
                         const txt = await r.text();
-                        if (!r.ok) return { ok: false, status: r.status, preview: txt.slice(0, 180) };
+                        if (!r.ok) {
+                            return { ok: false, status: r.status, preview: txt.slice(0, 180) };
+                        }
                         return { ok: true, status: r.status, data: JSON.parse(txt) };
                     } catch (e) {
                         return { ok: false, status: 0, preview: String(e) };
@@ -856,14 +881,18 @@ def adaptador_sodre_santoro(per_page=100, max_paginas=25):
                 break
             time.sleep(0.5)
 
-        if not api_ok and not lotes:
-            lotes = _extrair_dom_sodre(pg)
+        if not api_ok or not lotes:
+            lotes_dom = _extrair_dom_sodre(pg)
+            if lotes_dom:
+                lotes = lotes_dom
+                print(
+                    f"[sodre_santoro] fallback DOM recolheu {len(lotes)} lotes"
+                )
 
         nav.close()
 
     print(f"[sodre_santoro] {len(lotes)} lotes coletados")
     return lotes
-
 
 ADAPTADORES = [
     adaptador_superbid,
