@@ -66,14 +66,20 @@
       background: #334155;
       border-color: var(--accent);
     }
-    button.primary {
+    button.primary, .btn-link.primary {
       background: #0284c7;
       border-color: #0ea5e9;
       color: #fff;
       font-weight: 600;
     }
-    button.primary:hover {
+    button.primary:hover, .btn-link.primary:hover {
       background: #0369a1;
+    }
+    .btn-fav-header {
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+    .btn-fav-header .star-red {
+      color: var(--danger);
     }
     .container {
       max-width: 1280px;
@@ -198,10 +204,34 @@
     .badge.frota { background: rgba(56, 189, 248, 0.16); border-color: #38bdf8; color: #7dd3fc; }
     .badge.normal { background: rgba(168, 85, 247, 0.16); border-color: #a855f7; color: #d8b4fe; }
     .badge.sinistro { background: rgba(239, 68, 68, 0.18); border-color: #ef4444; color: #fca5a5; }
+    .nota-fav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
     .nota {
       font-weight: 700;
       font-size: 0.85rem;
       color: var(--accent);
+    }
+    .btn-fav {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 1.15rem;
+      line-height: 1.2;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn-fav:hover {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.1);
+    }
+    .btn-fav.ativo {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.12);
     }
     .titulo {
       margin: 0;
@@ -313,7 +343,6 @@
       text-align: center;
       color: var(--muted);
     }
-    /* Modal de ampliação de foto */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -351,10 +380,9 @@
     <h1>🏍️ Moto de Leilão - Financiamento</h1>
     <div class="header-actions">
       <button id="btnRecarregar" class="primary">↻ Recarregar lotes.json</button>
-      <label class="btn-link">
-        📂 Carregar JSON local
-        <input type="file" id="inputArquivo" accept=".json" hidden />
-      </label>
+      <a class="btn-link btn-fav-header" href="./favoritos.html" id="linkFavoritos">
+        <span class="star-red">★</span> Favoritos (<span id="qtdFavoritos">0</span>)
+      </a>
       <button id="btnExemplo">🧪 Ver exemplo</button>
     </div>
   </header>
@@ -428,6 +456,8 @@
 
   <script>
     const STORAGE_KEY = "moto_leilao_marcas_v1";
+    const FAV_STORAGE_KEY = "moto_leilao_favoritos";
+
     const EXEMPLO_LOTES = [
       {
         leiloeiro: "Sodré Santoro",
@@ -469,6 +499,7 @@
 
     let todosLotes = [];
     let marcasUsuario = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let favoritosUsuario = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "{}");
 
     const UFS_VALIDAS = new Set([
       "AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG",
@@ -478,6 +509,17 @@
 
     function salvarMarcas() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(marcasUsuario));
+    }
+
+    function salvarFavoritos() {
+      localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favoritosUsuario));
+      atualizarContadorFavoritos();
+    }
+
+    function atualizarContadorFavoritos() {
+      const total = Object.values(favoritosUsuario).filter(Boolean).length;
+      const el = document.getElementById("qtdFavoritos");
+      if (el) el.textContent = String(total);
     }
 
     function chaveLote(l) {
@@ -613,7 +655,9 @@
 
       container.innerHTML = filtrados.map((l, idx) => {
         const k = chaveLote(l);
+        const kEsc = k.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         const m = marcasUsuario[k] || {};
+        const ehFav = Boolean(favoritosUsuario[k]);
         const lance = Number(l.lance || 0);
         const fipe = Number(l.fipe || 0);
         const descPct = (fipe > 0 && lance > 0) ? Math.round(((fipe - lance) / fipe) * 100) : null;
@@ -660,7 +704,12 @@
                 <span class="badge ${badgeClass}">${l._cond}</span>
                 ${l._sinistro ? `<span class="badge sinistro">SINISTRO</span>` : ""}
               </div>
-              <span class="nota">Nota ${l._nota}/99</span>
+              <div class="nota-fav">
+                <span class="nota">Nota ${l._nota}/99</span>
+                <button type="button" class="btn-fav ${ehFav ? "ativo" : ""}"
+                  title="${ehFav ? "Remover dos favoritos" : "Salvar nos favoritos"}"
+                  onclick="toggleFavorito('${kEsc}')">${ehFav ? "★" : "☆"}</button>
+              </div>
             </div>
 
             <h2 class="titulo">${l.titulo || "Sem título"} ${l.ano ? `(${l.ano})` : ""}</h2>
@@ -683,8 +732,7 @@
             <div class="meta">
               <div><strong>Local:</strong> ${l.local || "—"}</div>
               <div><strong>Data do leilão:</strong> ${l.data_leilao || "—"}${encerraHora ? ` • <strong>Encerra em:</strong> ${encerraHora}` : ""}</div>
-              ${l.km ? `<div><strong>KM:</strong> ${Number(l.km).toLocaleString("pt-BR")} km</div>` : ""}
-              ${l.comitente ? `<div><strong>Comitente:</strong> ${l.comitente}</div>` : ""}
+              ${l.km ? `<div><strong>KM:</strong> ${Number(l.km).toLocaleString("pt-BR")} km</div>` : ""} ${l.comitente ? `<div><strong>Comitente:</strong> ${l.comitente}</div>` : ""}
             </div>
 
             ${l.descricao ? `<div class="descricao">${l.descricao}</div>` : ""}
@@ -692,12 +740,12 @@
             <div class="checklist">
               <label>
                 <input type="checkbox" ${m.historico ? "checked" : ""}
-                  onchange="toggleMarca('${k.replace(/'/g, "\\'")}', 'historico', this.checked)" />
+                  onchange="toggleMarca('${kEsc}', 'historico', this.checked)" />
                 Histórico conferido
               </label>
               <label>
                 <input type="checkbox" ${m.seguro ? "checked" : ""}
-                  onchange="toggleMarca('${k.replace(/'/g, "\\'")}', 'seguro', this.checked)" />
+                  onchange="toggleMarca('${kEsc}', 'seguro', this.checked)" />
                 Seguro aceito
               </label>
             </div>
@@ -735,6 +783,16 @@
       renderizar();
     };
 
+    window.toggleFavorito = function(chave) {
+      if (favoritosUsuario[chave]) {
+        delete favoritosUsuario[chave];
+      } else {
+        favoritosUsuario[chave] = true;
+      }
+      salvarFavoritos();
+      renderizar();
+    };
+
     async function carregarLotesJson() {
       const statusEl = document.getElementById("statusAtualizacao");
       statusEl.textContent = "Buscando lotes.json...";
@@ -762,23 +820,6 @@
       popularFiltros();
       renderizar();
       document.getElementById("statusAtualizacao").textContent = "Modo exemplo ativo";
-    });
-    document.getElementById("inputArquivo").addEventListener("change", (e) => {
-      const arq = e.target.files?.[0];
-      if (!arq) return;
-      const leitor = new FileReader();
-      leitor.onload = () => {
-        try {
-          const parsed = JSON.parse(leitor.result);
-          todosLotes = Array.isArray(parsed) ? parsed : (parsed.lotes || []);
-          popularFiltros();
-          renderizar();
-          document.getElementById("statusAtualizacao").textContent = `Arquivo: ${arq.name}`;
-        } catch (err) {
-          alert("JSON inválido: " + err.message);
-        }
-      };
-      leitor.readAsText(arq);
     });
 
     document.getElementById("btnLimpar").addEventListener("click", () => {
@@ -810,6 +851,7 @@
       if (e.target.id === "modalFoto") e.currentTarget.classList.remove("aberto");
     });
 
+    atualizarContadorFavoritos();
     carregarLotesJson();
   </script>
 </body>
