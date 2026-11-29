@@ -3,624 +3,814 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel Moto de Leilão</title>
+  <title>Moto de Leilão - Financiamento</title>
   <style>
     :root {
       --bg: #0f172a;
-      --card: #1e293b;
+      --surface: #1e293b;
+      --surface-2: #273549;
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --red: #ef4444;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
-    .container { max-width: 1240px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
-    h1 { margin: 0; font-size: 1.5rem; }
-    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button, .file-btn, .nav-btn {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
     }
-    button:hover, .file-btn:hover, .nav-btn:hover { border-color: var(--accent); }
-    button.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
-
-    .layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
-    .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; position: sticky; top: 16px; }
-    .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .sidebar-header h2 { margin: 0; font-size: 1rem; }
-    .btn-limpar { padding: 5px 10px; font-size: 0.78rem; }
-    .btn-toggle-filtros { display: none; width: 100%; margin-bottom: 12px; }
-    .campo { margin-bottom: 12px; }
-    .campo label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
-    .campo select, .campo input[type="text"] {
-      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 7px 10px; border-radius: 6px; font-size: 0.86rem;
+    header {
+      background: #0b1120;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .filtros-check { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px; font-size: 0.85rem; }
-    .filtros-check label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-
-    .fontes-sidebar { display: flex; flex-direction: column; gap: 7px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; font-size: 0.82rem; }
-    .fontes-sidebar strong { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
-    .fontes-sidebar a {
-      color: var(--accent); text-decoration: none; background: rgba(56, 189, 248, 0.1);
-      padding: 6px 10px; border-radius: 5px; display: block;
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .fontes-sidebar a:hover { background: rgba(56, 189, 248, 0.2); text-decoration: underline; }
-
-    .stats { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .card-top-right { display: flex; align-items: center; gap: 6px; }
-    .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 99px; font-weight: 600; text-transform: uppercase; }
-    .badge.financiamento { background: rgba(34, 197, 94, 0.15); color: var(--green); }
-    .badge.frota, .badge.uso-normal { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
-    .badge.sinistro { background: rgba(239, 68, 68, 0.15); color: var(--red); }
-    .badge.indefinida { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
-    .nota { background: var(--bg); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; color: var(--accent); }
-    .btn-fav {
-      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
-      padding: 4px 8px; border-radius: 6px; font-size: 1rem; line-height: 1; cursor: pointer;
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
-    .btn-fav:hover { border-color: var(--red); color: var(--red); }
-    .btn-fav.ativo {
-      background: rgba(239, 68, 68, 0.16); border-color: var(--red); color: var(--red);
+    button, .btn-link {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .titulo { font-size: 1.05rem; font-weight: 700; margin: 6px 0 8px; }
-
-    .galeria { margin: 6px 0 10px; }
-    .foto-principal-wrap { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #090d16; aspect-ratio: 16 / 10; cursor: zoom-in; }
-    .foto-principal { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .foto-contador { position: absolute; right: 8px; bottom: 8px; background: rgba(15, 23, 42, 0.82); color: var(--text); font-size: 0.72rem; padding: 2px 7px; border-radius: 99px; border: 1px solid rgba(148, 163, 184, 0.3); }
-    .miniaturas { display: flex; gap: 6px; margin-top: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .miniatura-btn { padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; width: 54px; height: 38px; flex: 0 0 auto; background: #090d16; }
-    .miniatura-btn.ativa { border-color: var(--accent); }
-    .miniatura-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .meta { color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
-    .desc { font-size: 0.8rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.6); padding: 8px; border-radius: 6px; margin-top: 8px; line-height: 1.35; }
-    .valores { display: flex; justify-content: space-between; background: var(--bg); padding: 10px; border-radius: 6px; font-size: 0.85rem; }
-    .valores span strong { display: block; font-size: 1rem; margin-top: 2px; }
-    .checks { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 0.85rem; }
-    .checks label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .btn-lote { display: inline-block; text-align: center; width: 100%; background: rgba(56, 189, 248, 0.15); color: var(--accent); text-decoration: none; padding: 8px; border-radius: 6px; font-weight: 600; font-size: 0.88rem; margin-top: 10px; }
-    .btn-lote:hover { background: rgba(56, 189, 248, 0.25); }
-    .btn-doc { display: inline-block; text-align: center; width: 100%; background: rgba(34, 197, 94, 0.14); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); text-decoration: none; padding: 8px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; margin-top: 8px; }
-    .btn-doc:hover { background: rgba(34, 197, 94, 0.24); }
-    .aviso { text-align: center; padding: 40px; color: var(--muted); background: var(--card); border-radius: 10px; border: 1px dashed var(--border); grid-column: 1 / -1; }
-
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
-    .modal-backdrop.aberto { display: flex; }
-    .modal-box { position: relative; max-width: 920px; width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .modal-img { width: 100%; max-height: 76vh; object-fit: contain; border-radius: 8px; background: #090d16; display: block; }
-    .modal-barra { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; flex-wrap: wrap; }
-    .modal-titulo { font-size: 0.9rem; color: var(--muted); }
-    .modal-controles { display: flex; gap: 8px; }
-
-    @media (max-width: 820px) {
-      .layout { grid-template-columns: 1fr; }
-      .sidebar { position: static; }
-      .btn-toggle-filtros { display: block; }
-      .sidebar-corpo.recolhido { display: none; }
+    button:hover, .btn-link:hover {
+      background: #334155;
+      border-color: var(--accent);
+    }
+    button.primary {
+      background: #0284c7;
+      border-color: #0ea5e9;
+      color: #fff;
+      font-weight: 600;
+    }
+    button.primary:hover {
+      background: #0369a1;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    .fontes-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+    .fontes-bar strong {
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .filtros-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .filtros-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .campo label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .campo input, .campo select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+    .filtros-flags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .flags-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.88rem;
+    }
+    .flags-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .resumo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .grid-lotes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .badge.fin { background: rgba(34, 197, 94, 0.16); border-color: #22c55e; color: #86efac; }
+    .badge.frota { background: rgba(56, 189, 248, 0.16); border-color: #38bdf8; color: #7dd3fc; }
+    .badge.normal { background: rgba(168, 85, 247, 0.16); border-color: #a855f7; color: #d8b4fe; }
+    .badge.sinistro { background: rgba(239, 68, 68, 0.18); border-color: #ef4444; color: #fca5a5; }
+    .nota {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+    .titulo {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .galeria {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .foto-principal {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      background: #0b1120;
+    }
+    .thumbs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .thumb {
+      width: 48px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      opacity: 0.75;
+      flex-shrink: 0;
+    }
+    .thumb.ativa, .thumb:hover {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+    .valores {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .val-item span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .val-item strong {
+      font-size: 0.96rem;
+    }
+    .desconto {
+      color: var(--accent-2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .descricao {
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.35);
+      border-radius: 8px;
+      padding: 8px 10px;
+      word-break: break-word;
+    }
+    .checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.83rem;
+      padding-top: 4px;
+    }
+    .checklist label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .vazio {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 36px;
+      text-align: center;
+      color: var(--muted);
+    }
+    /* Modal de ampliação de foto */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .modal-backdrop.aberto {
+      display: flex;
+    }
+    .modal-box {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-box img {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .modal-fechar {
+      align-self: flex-end;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Painel Moto de Leilão</h1>
-        <div class="subtitle" id="status-carga">Buscando lotes.json automático...</div>
-      </div>
-      <div class="actions">
-        <button type="button" class="primary" onclick="carregarAutomatico()">Atualizar agora</button>
-        <a class="nav-btn" href="./favoritos.html">★ Favoritos (<span id="contador-fav">0</span>)</a>
-      </div>
-    </header>
-
-    <div class="layout">
-      <aside class="sidebar">
-        <div class="sidebar-header">
-          <h2>Filtros</h2>
-          <button type="button" class="btn-limpar" onclick="limparFiltros()">Limpar</button>
-        </div>
-        <button type="button" class="btn-toggle-filtros" id="btn-toggle-filtros" onclick="alternarFiltrosMobile()">Mostrar / Ocultar filtros</button>
-        <div class="sidebar-corpo" id="sidebar-corpo">
-          <div class="campo">
-            <label for="filtro-leilao">Leilão</label>
-            <select id="filtro-leilao" onchange="renderizar()">
-              <option value="">Todos os leilões</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label for="filtro-condicao">Condição</label>
-            <select id="filtro-condicao" onchange="renderizar()">
-              <option value="">Todas as condições</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label for="filtro-estado">Estado</label>
-            <select id="filtro-estado" onchange="renderizar()">
-              <option value="">Todos os estados</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label for="filtro-modelo">Modelo</label>
-            <select id="filtro-modelo" onchange="renderizar()">
-              <option value="">Todos os modelos</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label for="filtro-data">Data do leilão</label>
-            <select id="filtro-data" onchange="renderizar()">
-              <option value="">Todas as datas</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label for="busca">Busca rápida</label>
-            <input type="text" id="busca" placeholder="Lote, banco, pátio..." oninput="renderizar()" />
-          </div>
-          <div class="filtros-check">
-            <label><input type="checkbox" id="so-historico" onchange="renderizar()" /> Histórico conferido</label>
-            <label><input type="checkbox" id="so-seguro" onchange="renderizar()" /> Seguro aceito</label>
-          </div>
-          <div class="fontes-sidebar">
-            <strong>Buscas diretas:</strong>
-            <a href="https://www.superbid.net/categorias/carros-motos/motos/motocicletas/sao-paulo-sp?searchType=opened&pageNumber=1&pageSize=30&orderBy=score:desc" target="_blank">Superbid (Motos SP)</a>
-            <a href="https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22%23PhysicalYardNo:2%22%5D%7D" target="_blank">Copart Embu (Financiamento)</a>
-            <a href="https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22%23PhysicalYardNo:46%22%5D%7D" target="_blank">Copart Itaquaquecetuba (Financiamento)</a>
-          </div>
-        </div>
-      </aside>
-
-      <main class="conteudo">
-        <div class="stats" id="stats"></div>
-        <div class="grid" id="grid"></div>
-      </main>
+  <header>
+    <h1>🏍️ Moto de Leilão - Financiamento</h1>
+    <div class="header-actions">
+      <button id="btnRecarregar" class="primary">↻ Recarregar lotes.json</button>
+      <label class="btn-link">
+        📂 Carregar JSON local
+        <input type="file" id="inputArquivo" accept=".json" hidden />
+      </label>
+      <button id="btnExemplo">🧪 Ver exemplo</button>
     </div>
+  </header>
+
+  <div class="container">
+    <div class="fontes-bar">
+      <strong>Fontes:</strong>
+      <a class="btn-link" href="https://www.superbid.net/categorias/carros-motos/motos/motocicletas/sao-paulo-sp?searchType=opened&pageNumber=1&pageSize=30&orderBy=score:desc" target="_blank" rel="noopener">Superbid Motos SP</a>
+      <a class="btn-link" href="https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22%23PhysicalYardNo:2%22%5D,%22sortByZip%22:false,%22buyerEnteredZip%22:null,%22milesAway%22:null%7D%20&displayStr=Motos,%5B2016%20TO%202027%5D,FINANCIAMENTO,EMB%C3%9A%20DAS%20ARTES%20-%20SP" target="_blank" rel="noopener">Copart Embu das Artes</a>
+      <a class="btn-link" href="https://www.sodresantoro.com.br/veiculos/lotes?lot_category=motos&sort=auction_date_init_asc" target="_blank" rel="noopener">Sodré Santoro Motos</a>
+    </div>
+
+    <section class="filtros-panel">
+      <div class="filtros-grid">
+        <div class="campo">
+          <label for="filtroLeiloeiro">Leiloeiro</label>
+          <select id="filtroLeiloeiro">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtroEstado">Estado (UF)</label>
+          <select id="filtroEstado">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtroCondicao">Condição / Origem</label>
+          <select id="filtroCondicao">
+            <option value="">Todas as condições</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtroModelo">Modelo / Marca</label>
+          <input type="text" id="filtroModelo" placeholder="Ex.: CG 160, Fazer, Bros..." />
+        </div>
+        <div class="campo">
+          <label for="filtroData">Data do leilão (até)</label>
+          <input type="date" id="filtroData" />
+        </div>
+        <div class="campo">
+          <label for="filtroBusca">Busca geral</label>
+          <input type="text" id="filtroBusca" placeholder="Lote, cidade, observação..." />
+        </div>
+      </div>
+
+      <div class="filtros-flags">
+        <div class="flags-group">
+          <label><input type="checkbox" id="flagHistorico" /> Histórico conferido</label>
+          <label><input type="checkbox" id="flagSeguro" /> Seguro aceito</label>
+          <label><input type="checkbox" id="flagMostrarSinistro" /> Exibir sinistros</label>
+        </div>
+        <button id="btnLimpar">Limpar filtros</button>
+      </div>
+    </section>
+
+    <div class="resumo">
+      <div id="contadorLotes">Carregando lotes...</div>
+      <div id="statusAtualizacao"></div>
+    </div>
+
+    <div id="listaLotes" class="grid-lotes"></div>
   </div>
 
-  <div class="modal-backdrop" id="modal-foto" onclick="fecharModalBackdrop(event)">
+  <div id="modalFoto" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <img class="modal-img" id="modal-img" src="" alt="Foto ampliada da moto" />
-      <div class="modal-barra">
-        <div class="modal-titulo" id="modal-titulo"></div>
-        <div class="modal-controles">
-          <button type="button" onclick="navegarModal(-1)">← Anterior</button>
-          <button type="button" onclick="navegarModal(1)">Próxima →</button>
-          <button type="button" onclick="fecharModal()">Fechar</button>
-        </div>
-      </div>
+      <button id="btnFecharModal" class="modal-fechar">✕ Fechar</button>
+      <img id="imgModal" src="" alt="Foto ampliada do lote" />
     </div>
   </div>
 
   <script>
-    let lotes = [];
-    let marcacoes = JSON.parse(localStorage.getItem("moto_leilao_marcacoes") || "{}");
-    let favoritosMap = JSON.parse(localStorage.getItem("moto_leilao_favoritos") || "{}");
-    let fotoAtivaPorChave = {};
-    let modalFotos = [];
-    let modalIndice = 0;
-    let modalLegenda = "";
+    const STORAGE_KEY = "moto_leilao_marcas_v1";
+    const EXEMPLO_LOTES = [
+      {
+        leiloeiro: "Sodré Santoro",
+        lote: "0005",
+        titulo: "HONDA CG 160 FAN 25/26",
+        ano: 2026,
+        km: 1420,
+        lance: 15060,
+        fipe: 18950,
+        comitente: "BANCO, SEGURADORAS, ETC",
+        descricao: "Origem: FINANCIAMENTO • Combustível: FLEX • Retomado de financiamento",
+        local: "Guarulhos - SP",
+        data_leilao: "2026-11-30",
+        url: "https://leilao.sodresantoro.com.br/leilao/29249/lote/2831555/",
+        foto_url: "",
+        fotos: [],
+        doc_url: "",
+        doc_nome: ""
+      },
+      {
+        leiloeiro: "Copart",
+        lote: "1187052",
+        titulo: "VOLTZ EVS",
+        ano: 2021,
+        km: 8300,
+        lance: 6400,
+        fipe: 11200,
+        comitente: "BANCO PAN",
+        descricao: "Condição: FROTA. Documento: DOCUMENTO DE TRANSFERÊNCIA. Complemento: IPVA 2026 PAGO - RETOMADO",
+        local: "EMBÚ DAS ARTES - SP",
+        data_leilao: "2026-12-03",
+        url: "https://www.copart.com.br/lot/1187052",
+        foto_url: "",
+        fotos: [],
+        doc_url: "",
+        doc_nome: ""
+      }
+    ];
 
-    function alternarFiltrosMobile() {
-      document.getElementById("sidebar-corpo").classList.toggle("recolhido");
+    let todosLotes = [];
+    let marcasUsuario = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    const UFS_VALIDAS = new Set([
+      "AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG",
+      "PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"
+    ]);
+    const PATIOS_SP = ["EMBU", "EMBÚ", "ITAQUAQUECETUBA", "OSASCO", "BARUERI", "GUARULHOS", "CAIEIRAS"];
+
+    function salvarMarcas() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(marcasUsuario));
     }
 
     function chaveLote(l) {
-      return l.url || `${l.leiloeiro}-${l.lote}`;
-    }
-
-    function salvarFavoritos() {
-      localStorage.setItem("moto_leilao_favoritos", JSON.stringify(favoritosMap));
-      atualizarContadorFavoritos();
-    }
-
-    function atualizarContadorFavoritos() {
-      const total = Object.keys(favoritosMap).length;
-      const el = document.getElementById("contador-fav");
-      if (el) el.textContent = total;
-    }
-
-    function alternarFavorito(chave, btnEl) {
-      if (favoritosMap[chave]) {
-        delete favoritosMap[chave];
-        if (btnEl) {
-          btnEl.classList.remove("ativo");
-          btnEl.textContent = "☆";
-          btnEl.title = "Adicionar aos favoritos";
-        }
-      } else {
-        const loteEncontrado = lotes.find(item => chaveLote(item) === chave);
-        favoritosMap[chave] = loteEncontrado || { url: chave };
-        if (btnEl) {
-          btnEl.classList.add("ativo");
-          btnEl.textContent = "★";
-          btnEl.title = "Remover dos favoritos";
-        }
-      }
-      salvarFavoritos();
-    }
-
-    function obterFotosLote(l) {
-      const lista = [];
-      const vistos = new Set();
-      const add = u => {
-        if (typeof u !== "string") return;
-        const s = u.trim();
-        if (!s || vistos.has(s)) return;
-        vistos.add(s);
-        lista.push(s);
-      };
-      if (Array.isArray(l.fotos)) l.fotos.forEach(add);
-      add(l.foto_url);
-      return lista;
-    }
-
-    function selecionarFoto(chave, idx) {
-      fotoAtivaPorChave[chave] = idx;
-      renderizar();
-    }
-
-    function abrirModal(fotos, idx, legenda) {
-      if (!Array.isArray(fotos) || !fotos.length) return;
-      modalFotos = fotos;
-      modalIndice = Math.max(0, Math.min(idx || 0, fotos.length - 1));
-      modalLegenda = legenda || "";
-      atualizarModal();
-      document.getElementById("modal-foto").classList.add("aberto");
-    }
-
-    function atualizarModal() {
-      document.getElementById("modal-img").src = modalFotos[modalIndice];
-      document.getElementById("modal-titulo").textContent =
-        `${modalLegenda} • Foto ${modalIndice + 1} de ${modalFotos.length}`;
-    }
-
-    function navegarModal(delta) {
-      if (!modalFotos.length) return;
-      modalIndice = (modalIndice + delta + modalFotos.length) % modalFotos.length;
-      atualizarModal();
-    }
-
-    function fecharModal() {
-      document.getElementById("modal-foto").classList.remove("aberto");
-    }
-
-    function fecharModalBackdrop(event) {
-      if (event.target.id === "modal-foto") fecharModal();
-    }
-
-    document.addEventListener("keydown", e => {
-      const aberto = document.getElementById("modal-foto").classList.contains("aberto");
-      if (!aberto) return;
-      if (e.key === "Escape") fecharModal();
-      if (e.key === "ArrowLeft") navegarModal(-1);
-      if (e.key === "ArrowRight") navegarModal(1);
-    });
-
-    function extrairCondicao(l) {
-      if (l.condicao && String(l.condicao).trim()) {
-        return String(l.condicao).trim().toUpperCase();
-      }
-      const desc = String(l.descricao || "");
-      const m = desc.match(/Condi[cç][aã]o:\s*([^.(\n]+)/i);
-      if (m && m[1].trim()) return m[1].trim().toUpperCase();
-      const orig = String(l.origem || "").trim().toUpperCase();
-      return orig || "";
-    }
-
-    function extrairUF(l) {
-      const localStr = String(l.local || "");
-      const mLocal = localStr.match(/(?:^|[\s/–-])([A-Z]{2})$/i) ||
-                     localStr.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/i);
-      if (mLocal) return mLocal[1].toUpperCase();
-
-      const localNorm = localStr.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
-      if (/\b(EMBU|ITAQUAQUECETUBA|OSASCO|BARUERI|SAO PAULO|CAMPINAS|SOROCABA)\b/.test(localNorm)) {
-        return "SP";
-      }
-
-      const texto = `${l.local || ""} ${l.descricao || ""}`;
-      const m = texto.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/i);
-      return m ? m[1].toUpperCase() : "";
-    }
-
-    function extrairModeloBase(l) {
-      const t = (l.titulo || "").trim();
-      if (!t) return "";
-      const partes = t.split(/\s+/);
-      return partes.slice(0, 3).join(" ").toUpperCase();
-    }
-
-    function parseDataEncerramento(l) {
-      if (l.data_encerramento) {
-        const mBr = String(l.data_encerramento).match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+às\s+(\d{2}:\d{2}(?::\d{2})?))?/);
-        if (mBr) {
-          const hora = mBr[4] || "23:59:59";
-          const dt = new Date(`${mBr[3]}-${mBr[2]}-${mBr[1]}T${hora}`);
-          if (!Number.isNaN(dt.getTime())) return dt;
-        }
-      }
-      if (l.data_leilao) {
-        const iso = String(l.data_leilao).trim();
-        const dt = new Date(iso.length <= 10 ? `${iso}T23:59:59` : iso);
-        if (!Number.isNaN(dt.getTime())) return dt;
-      }
-      return null;
-    }
-
-    function formatarTempoRestante(l) {
-      const dt = parseDataEncerramento(l);
-      if (!dt) return "—";
-      const diffMs = dt.getTime() - Date.now();
-      if (diffMs <= 0) return "Encerrado";
-      const totalMin = Math.floor(diffMs / 60000);
-      const dias = Math.floor(totalMin / (60 * 24));
-      const horas = Math.floor((totalMin % (60 * 24)) / 60);
-      const mins = totalMin % 60;
-      if (dias > 0) return `${dias}d ${horas}h ${mins}min`;
-      return `${horas}h ${mins}min`;
-    }
-
-    function popularFiltros() {
-      const leiloes = [...new Set(lotes.map(l => l.leiloeiro).filter(Boolean))].sort();
-      const condicoes = [...new Set(lotes.map(extrairCondicao).filter(Boolean))].sort();
-      const estados = [...new Set(lotes.map(extrairUF).filter(Boolean))].sort();
-      const modelos = [...new Set(lotes.map(extrairModeloBase).filter(Boolean))].sort();
-      const datas = [...new Set(lotes.map(l => l.data_leilao).filter(Boolean))].sort();
-
-      const fill = (id, items, placeholder) => {
-        const el = document.getElementById(id);
-        const atual = el.value;
-        el.innerHTML = `<option value="">${placeholder}</option>` +
-          items.map(v => `<option value="${v}">${v}</option>`).join("");
-        if (items.includes(atual)) el.value = atual;
-      };
-
-      fill("filtro-leilao", leiloes, "Todos os leilões");
-      fill("filtro-condicao", condicoes, "Todas as condições");
-      fill("filtro-estado", estados, "Todos os estados");
-      fill("filtro-modelo", modelos, "Todos os modelos");
-      fill("filtro-data", datas, "Todas as datas");
-    }
-
-    function limparFiltros() {
-      document.getElementById("filtro-leilao").value = "";
-      document.getElementById("filtro-condicao").value = "";
-      document.getElementById("filtro-estado").value = "";
-      document.getElementById("filtro-modelo").value = "";
-      document.getElementById("filtro-data").value = "";
-      document.getElementById("busca").value = "";
-      document.getElementById("so-historico").checked = false;
-      document.getElementById("so-seguro").checked = false;
-      renderizar();
-    }
-
-    function detectarOrigem(l) {
-      if (l.origem) return l.origem;
-      const texto = `${l.condicao || ""} ${l.comitente || ""} ${l.descricao || ""} ${l.titulo || ""}`.toLowerCase();
-      if (/sinistro|colis[aã]o|roubo|furto|enchente|pequena monta|m[eé]dia monta|grande monta|sucata/.test(texto)) {
-        return "sinistro";
-      }
-      if (/financiamento|retomada|banco|aliena[cç][aã]o|financeira|cons[oó]rcio/.test(texto)) {
-        return "financiamento";
-      }
-      if (/frota|uso normal/.test(texto)) {
-        return "uso_normal";
-      }
-      return "indefinida";
-    }
-
-    function calcularNota(l, origem) {
-      let nota = 50;
-      const condTexto = `${l.condicao || ""} ${l.descricao || ""}`.toLowerCase();
-
-      if (origem === "financiamento") {
-        nota += 20;
-      } else if (origem === "sinistro") {
-        nota -= 50;
-      } else if (origem === "uso_normal" || /\bfrota\b|uso normal/.test(condTexto)) {
-        nota += 12;
-      }
-
-      if (l.fipe > 0 && l.lance > 0 && l.lance < l.fipe) {
-        const desc = ((l.fipe - l.lance) / l.fipe) * 100;
-        nota += Math.min(35, Math.round(desc * 0.8));
-      }
-
-      if (l.ano >= 2022) nota += 5;
-      if (l.km > 0 && l.km < 25000) nota += 5;
-      if ((l.descricao || "").toLowerCase().includes("motor dá partida e engrena")) nota += 5;
-
-      return Math.max(0, Math.min(100, nota));
+      return `${l.leiloeiro || ""}__${l.lote || ""}__${l.titulo || ""}`;
     }
 
     function formatarMoeda(v) {
-      if (!v || v <= 0) return "—";
-      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+      const n = Number(v || 0);
+      if (!n) return "—";
+      return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
-    function alternarMarcacao(chave, campo) {
-      if (!marcacoes[chave]) marcacoes[chave] = {};
-      marcacoes[chave][campo] = !marcacoes[chave][campo];
-      localStorage.setItem("moto_leilao_marcacoes", JSON.stringify(marcacoes));
-      renderizar();
-    }
-
-    function sincronizarFavoritosComLotes() {
-      let alterou = false;
-      lotes.forEach(l => {
-        const ch = chaveLote(l);
-        if (favoritosMap[ch]) {
-          favoritosMap[ch] = l;
-          alterou = true;
-        }
-      });
-      if (alterou) salvarFavoritos();
-    }
-
-    function processarDados(dados, fonteTexto) {
-      const lista = Array.isArray(dados) ? dados : (dados.lotes || []);
-      lotes = lista.map(l => {
-        const origem = detectarOrigem(l);
-        return { ...l, origem, nota: calcularNota(l, origem) };
-      }).sort((a, b) => b.nota - a.nota);
-      localStorage.setItem("moto_leilao_dados", JSON.stringify(lotes));
-      sincronizarFavoritosComLotes();
-      popularFiltros();
-      document.getElementById("status-carga").textContent = `${lotes.length} lotes carregados (${fonteTexto})`;
-      renderizar();
-    }
-
-    async function carregarAutomatico() {
-      const status = document.getElementById("status-carga");
-      status.textContent = "Carregando lotes.json do repositório...";
-      try {
-        const resp = await fetch("./lotes.json?t=" + Date.now());
-        if (!resp.ok) throw new Error("Arquivo não encontrado");
-        const dados = await resp.json();
-        processarDados(dados, "sincronizado com GitHub");
-      } catch (e) {
-        const cache = localStorage.getItem("moto_leilao_dados");
-        if (cache) {
-          lotes = JSON.parse(cache);
-          sincronizarFavoritosComLotes();
-          popularFiltros();
-          status.textContent = `Usando dados salvos no navegador (${lotes.length} lotes)`;
-          renderizar();
-        } else {
-          status.textContent = "Nenhum lotes.json encontrado ainda.";
-        }
+    function extrairUF(l) {
+      const loc = (l.local || "").toUpperCase();
+      const mHifen = loc.match(/[-/]\s*([A-Z]{2})\b/);
+      if (mHifen && UFS_VALIDAS.has(mHifen[1])) return mHifen[1];
+      const tokens = loc.split(/[\s,/()-]+/).filter(Boolean);
+      for (let i = tokens.length - 1; i >= 0; i--) {
+        if (UFS_VALIDAS.has(tokens[i])) return tokens[i];
       }
+      if (PATIOS_SP.some(p => loc.includes(p))) return "SP";
+      return "";
     }
 
-    function badgeClasse(condicao, origem) {
-      const c = (condicao || "").toLowerCase();
-      if (c.includes("financiamento") || origem === "financiamento") return "financiamento";
-      if (c.includes("frota")) return "frota";
-      if (c.includes("uso normal")) return "uso-normal";
-      if (origem === "sinistro") return "sinistro";
-      return origem || "indefinida";
+    function ehSinistro(l) {
+      const txt = `${l.descricao || ""} ${l.comitente || ""} ${l.titulo || ""}`.toUpperCase();
+      return /(SINISTRO|COLIS[ÃA]O|ROUBO|FURTO|ENCHENTE|QUEIMADO|SUCATA|INSERV[IÍ]VEL|PEQUENA MONTA|M[ÉE]DIA MONTA|GRANDE MONTA)/.test(txt);
+    }
+
+    function extrairCondicao(l) {
+      const txt = `${l.descricao || ""} ${l.comitente || ""}`.toUpperCase();
+      if (/COND[IÍ][ÇC][ÃA]O:\s*FINANCIAMENTO/.test(txt) || /(FINANCIAMENTO|RETOMAD|ALIENA[ÇC][ÃA]O|BANCO|FINANCEIRA)/.test(txt)) {
+        return "FINANCIAMENTO";
+      }
+      if (/COND[IÍ][ÇC][ÃA]O:\s*FROTA/.test(txt) || /\bFROTA\b/.test(txt)) {
+        return "FROTA";
+      }
+      if (/COND[IÍ][ÇC][ÃA]O:\s*USO NORMAL/.test(txt) || /USO NORMAL/.test(txt)) {
+        return "USO NORMAL";
+      }
+      if (/SEGURO|SEGURADORA/.test(txt)) {
+        return "SEGURO";
+      }
+      return "OUTROS";
+    }
+
+    function calcularNota(l) {
+      let score = 50;
+      const lance = Number(l.lance || 0);
+      const fipe = Number(l.fipe || 0);
+      if (fipe > 0 && lance > 0) {
+        const pctDesconto = ((fipe - lance) / fipe) * 100;
+        score += Math.max(-25, Math.min(35, pctDesconto * 0.7));
+      }
+      const ano = Number(l.ano || 0);
+      if (ano >= 2024) score += 10;
+      else if (ano >= 2020) score += 6;
+      else if (ano >= 2016) score += 2;
+
+      if (extrairCondicao(l) === "FINANCIAMENTO") score += 8;
+      if (ehSinistro(l)) score -= 40;
+      return Math.max(0, Math.min(99, Math.round(score)));
+    }
+
+    function extrairEncerraEm(desc) {
+      if (!desc) return "";
+      const m = desc.match(/Encerramento:\s*([^\s•—]+(?:\s+\d{2}:\d{2})?)/i);
+      return m ? m[1] : "";
+    }
+
+    function popularFiltros() {
+      const selLeilao = document.getElementById("filtroLeiloeiro");
+      const selEstado = document.getElementById("filtroEstado");
+      const selCond = document.getElementById("filtroCondicao");
+
+      const valLeilao = selLeilao.value;
+      const valEstado = selEstado.value;
+      const valCond = selCond.value;
+
+      const leiloes = [...new Set(todosLotes.map(l => l.leiloeiro).filter(Boolean))].sort();
+      const estados = [...new Set(todosLotes.map(extrairUF).filter(Boolean))].sort();
+      const condicoes = [...new Set(todosLotes.map(extrairCondicao).filter(Boolean))].sort();
+
+      selLeilao.innerHTML = `<option value="">Todos</option>` + leiloes.map(x => `<option value="${x}">${x}</option>`).join("");
+      selEstado.innerHTML = `<option value="">Todos</option>` + estados.map(x => `<option value="${x}">${x}</option>`).join("");
+      selCond.innerHTML = `<option value="">Todas as condições</option>` + condicoes.map(x => `<option value="${x}">${x}</option>`).join("");
+
+      if (leiloes.includes(valLeilao)) selLeilao.value = valLeilao;
+      if (estados.includes(valEstado)) selEstado.value = valEstado;
+      if (condicoes.includes(valCond)) selCond.value = valCond;
     }
 
     function renderizar() {
-      const leilaoSel = document.getElementById("filtro-leilao").value;
-      const condicaoSel = document.getElementById("filtro-condicao").value;
-      const estadoSel = document.getElementById("filtro-estado").value;
-      const modeloSel = document.getElementById("filtro-modelo").value;
-      const dataSel = document.getElementById("filtro-data").value;
-      const texto = document.getElementById("busca").value.toLowerCase().trim();
-      const soHist = document.getElementById("so-historico").checked;
-      const soSeg = document.getElementById("so-seguro").checked;
+      const leiloeiro = document.getElementById("filtroLeiloeiro").value;
+      const estado = document.getElementById("filtroEstado").value;
+      const condicao = document.getElementById("filtroCondicao").value;
+      const modelo = document.getElementById("filtroModelo").value.trim().toLowerCase();
+      const dataLimite = document.getElementById("filtroData").value;
+      const busca = document.getElementById("filtroBusca").value.trim().toLowerCase();
+      const soHistorico = document.getElementById("flagHistorico").checked;
+      const soSeguro = document.getElementById("flagSeguro").checked;
+      const mostrarSinistro = document.getElementById("flagMostrarSinistro").checked;
 
-      const filtrados = lotes.filter(l => {
-        const ch = chaveLote(l);
-        const m = marcacoes[ch] || {};
-        const cond = extrairCondicao(l);
-        if (soHist && !m.historico) return false;
-        if (soSeg && !m.seguro) return false;
-        if (leilaoSel && l.leiloeiro !== leilaoSel) return false;
-        if (condicaoSel && cond !== condicaoSel) return false;
-        if (estadoSel && extrairUF(l) !== estadoSel) return false;
-        if (modeloSel && extrairModeloBase(l) !== modeloSel) return false;
-        if (dataSel && l.data_leilao !== dataSel) return false;
-        if (texto) {
-          const alvo = `${l.titulo} ${l.local} ${l.comitente} ${l.descricao} ${l.leiloeiro} ${l.lote} ${cond}`.toLowerCase();
-          if (!alvo.includes(texto)) return false;
-        }
-        return true;
-      });
+      const filtrados = todosLotes
+        .map(l => ({ ...l, _nota: calcularNota(l), _cond: extrairCondicao(l), _sinistro: ehSinistro(l) }))
+        .filter(l => {
+          if (!mostrarSinistro && l._sinistro) return false;
+          if (leiloeiro && l.leiloeiro !== leiloeiro) return false;
+          if (estado && extrairUF(l) !== estado) return false;
+          if (condicao && l._cond !== condicao) return false;
+          if (modelo && !(l.titulo || "").toLowerCase().includes(modelo)) return false;
+          if (dataLimite && l.data_leilao && l.data_leilao > dataLimite) return false;
+          if (busca) {
+            const alvo = `${l.lote || ""} ${l.titulo || ""} ${l.local || ""} ${l.comitente || ""} ${l.descricao || ""}`.toLowerCase();
+            if (!alvo.includes(busca)) return false;
+          }
+          const k = chaveLote(l);
+          const m = marcasUsuario[k] || {};
+          if (soHistorico && !m.historico) return false;
+          if (soSeguro && !m.seguro) return false;
+          return true;
+        })
+        .sort((a, b) => b._nota - a._nota);
 
-      document.getElementById("stats").textContent = `Mostrando ${filtrados.length} de ${lotes.length} motos`;
-      const grid = document.getElementById("grid");
+      document.getElementById("contadorLotes").textContent =
+        `Exibindo ${filtrados.length} de ${todosLotes.length} lotes coletados`;
 
+      const container = document.getElementById("listaLotes");
       if (!filtrados.length) {
-        grid.innerHTML = `<div class="aviso">Nenhuma moto encontrada com os filtros atuais.</div>`;
+        container.innerHTML = `<div class="vazio">Nenhum lote encontrado com os filtros atuais.</div>`;
         return;
       }
 
-      grid.innerHTML = filtrados.map(l => {
-        const ch = chaveLote(l);
-        const m = marcacoes[ch] || {};
-        const isFav = Boolean(favoritosMap[ch]);
-        const condRotulo = extrairCondicao(l) || l.origem;
-        const classeBadge = badgeClasse(condRotulo, l.origem);
-        const descFipe = (l.fipe > 0 && l.lance > 0 && l.lance < l.fipe)
-          ? ` (-${Math.round(((l.fipe - l.lance) / l.fipe) * 100)}%)`
+      container.innerHTML = filtrados.map((l, idx) => {
+        const k = chaveLote(l);
+        const m = marcasUsuario[k] || {};
+        const lance = Number(l.lance || 0);
+        const fipe = Number(l.fipe || 0);
+        const descPct = (fipe > 0 && lance > 0) ? Math.round(((fipe - lance) / fipe) * 100) : null;
+        const badgeClass = l._sinistro
+          ? "sinistro"
+          : l._cond === "FINANCIAMENTO"
+          ? "fin"
+          : l._cond === "FROTA"
+          ? "frota"
+          : l._cond === "USO NORMAL"
+          ? "normal"
           : "";
-        const fotos = obterFotosLote(l);
-        const idxAtiva = Math.max(0, Math.min(fotoAtivaPorChave[ch] || 0, Math.max(0, fotos.length - 1)));
-        const fotoAtual = fotos[idxAtiva] || "";
-        const tituloExibicao = `${l.titulo || "Moto sem título"} (${l.ano || "—"})`;
-        const fotosEncoded = encodeURIComponent(JSON.stringify(fotos));
-        const legendaEncoded = encodeURIComponent(`${tituloExibicao} • ${l.leiloeiro} Lote ${l.lote}`);
 
-        const galeriaHtml = fotoAtual ? `
-          <div class="galeria">
-            <div class="foto-principal-wrap" onclick="abrirModal(JSON.parse(decodeURIComponent('${fotosEncoded}')), ${idxAtiva}, decodeURIComponent('${legendaEncoded}'))">
-              <img class="foto-principal" src="${fotoAtual}" alt="${tituloExibicao}" loading="lazy" onerror="this.closest('.galeria').style.display='none'" />
-              ${fotos.length > 1 ? `<span class="foto-contador">${idxAtiva + 1}/${fotos.length}</span>` : ""}
-            </div>
+        const fotos = Array.isArray(l.fotos) && l.fotos.length
+          ? l.fotos
+          : (l.foto_url ? [l.foto_url] : []);
+        const fotoCapa = fotos[0] || "";
+        const encerraHora = extrairEncerraEm(l.descricao || "");
+
+        const galeriaHtml = fotos.length ? `
+          <div class="galeria" data-card-idx="${idx}">
+            <img class="foto-principal" src="${fotoCapa}" alt="${l.titulo || "Moto"}" onclick="abrirModal(this.src)" onerror="this.style.display='none'" />
             ${fotos.length > 1 ? `
-              <div class="miniaturas">
-                ${fotos.map((f, i) => `
-                  <button type="button" class="miniatura-btn ${i === idxAtiva ? "ativa" : ""}" onclick="selecionarFoto('${ch}', ${i})" title="Foto ${i + 1}">
-                    <img src="${f}" alt="Miniatura ${i + 1}" loading="lazy" onerror="this.parentElement.style.display='none'" />
-                  </button>
+              <div class="thumbs">
+                ${fotos.map((u, i) => `
+                  <img class="thumb ${i === 0 ? "ativa" : ""}" src="${u}" alt="Foto ${i + 1}"
+                    onclick="trocarFoto(${idx}, '${u}', this)" onerror="this.style.display='none'" />
                 `).join("")}
               </div>
             ` : ""}
           </div>
         ` : "";
 
+        const docBtnHtml = l.doc_url
+          ? `<a class="btn-link" href="${l.doc_url}" target="_blank" rel="noopener">📄 Baixar documento${l.doc_nome ? ` (${l.doc_nome})` : ""}</a>`
+          : "";
+
         return `
-          <div class="card">
-            <div>
-              <div class="card-top">
-                <span class="badge ${classeBadge}">${condRotulo}</span>
-                <div class="card-top-right">
-                  <span class="nota">Nota ${l.nota}</span>
-                  <button type="button" class="btn-fav ${isFav ? "ativo" : ""}" onclick="alternarFavorito('${ch}', this)" title="${isFav ? "Remover dos favoritos" : "Adicionar aos favoritos"}">${isFav ? "★" : "☆"}</button>
-                </div>
+          <article class="card">
+            <div class="card-top">
+              <div class="badges">
+                <span class="badge">${l.leiloeiro || "Leilão"}</span>
+                <span class="badge">Lote ${l.lote || "—"}</span>
+                <span class="badge ${badgeClass}">${l._cond}</span>
+                ${l._sinistro ? `<span class="badge sinistro">SINISTRO</span>` : ""}
               </div>
-              <div class="titulo">${tituloExibicao}</div>
-              ${galeriaHtml}
-              <div class="meta">
-                <strong>${l.leiloeiro}</strong> • Lote ${l.lote}<br>
-                Pátio: <strong>${l.local || "—"}</strong> • Data: ${l.data_leilao || "—"}<br>
-                Encerra em: <strong>${formatarTempoRestante(l)}</strong><br>
-                KM: ${l.km ? l.km.toLocaleString("pt-BR") + " km" : "Não informado"}<br>
-                Comitente: ${l.comitente || "Não informado"}
-              </div>
-              ${l.descricao ? `<div class="desc">${l.descricao}</div>` : ""}
+              <span class="nota">Nota ${l._nota}/99</span>
             </div>
-            <div>
-              <div class="valores">
-                <span>Lance atual<strong>${formatarMoeda(l.lance)}${descFipe}</strong></span>
-                <span>Ref. / FIPE<strong>${formatarMoeda(l.fipe)}</strong></span>
+
+            <h2 class="titulo">${l.titulo || "Sem título"} ${l.ano ? `(${l.ano})` : ""}</h2>
+            ${galeriaHtml}
+
+            <div class="valores">
+              <div class="val-item">
+                <span>Lance atual</span>
+                <strong>${formatarMoeda(lance)}</strong>
               </div>
-              <div class="checks">
-                <label><input type="checkbox" ${m.historico ? "checked" : ""} onchange="alternarMarcacao('${ch}', 'historico')" /> Histórico conferido (sem leilão/sinistro)</label>
-                <label><input type="checkbox" ${m.seguro ? "checked" : ""} onchange="alternarMarcacao('${ch}', 'seguro')" /> Seguro aceito na cotação</label>
+              <div class="val-item">
+                <span>Ref. / FIPE</span>
+                <strong>
+                  ${formatarMoeda(fipe)}
+                  ${descPct !== null ? `<span class="desconto">(${descPct >= 0 ? `-${descPct}%` : `+${Math.abs(descPct)}%`})</span>` : ""}
+                </strong>
               </div>
-              <a class="btn-lote" href="${l.url}" target="_blank">Abrir lote no leiloeiro ↗</a>
-              ${l.doc_url ? `<a class="btn-doc" href="${l.doc_url}" target="_blank" rel="noopener noreferrer">Baixar documento${l.doc_nome ? ` (${l.doc_nome})` : " (PDF)"}</a>` : ""}
             </div>
-          </div>
+
+            <div class="meta">
+              <div><strong>Local:</strong> ${l.local || "—"}</div>
+              <div><strong>Data do leilão:</strong> ${l.data_leilao || "—"}${encerraHora ? ` • <strong>Encerra em:</strong> ${encerraHora}` : ""}</div>
+              ${l.km ? `<div><strong>KM:</strong> ${Number(l.km).toLocaleString("pt-BR")} km</div>` : ""}
+              ${l.comitente ? `<div><strong>Comitente:</strong> ${l.comitente}</div>` : ""}
+            </div>
+
+            ${l.descricao ? `<div class="descricao">${l.descricao}</div>` : ""}
+
+            <div class="checklist">
+              <label>
+                <input type="checkbox" ${m.historico ? "checked" : ""}
+                  onchange="toggleMarca('${k.replace(/'/g, "\\'")}', 'historico', this.checked)" />
+                Histórico conferido
+              </label>
+              <label>
+                <input type="checkbox" ${m.seguro ? "checked" : ""}
+                  onchange="toggleMarca('${k.replace(/'/g, "\\'")}', 'seguro', this.checked)" />
+                Seguro aceito
+              </label>
+            </div>
+
+            <div class="card-footer">
+              ${l.url ? `<a class="btn-link primary" href="${l.url}" target="_blank" rel="noopener">🔗 Abrir lote</a>` : ""}
+              ${docBtnHtml}
+            </div>
+          </article>
         `;
       }).join("");
     }
 
-    atualizarContadorFavoritos();
-    carregarAutomatico();
+    window.trocarFoto = function(cardIdx, url, elThumb) {
+      const gal = document.querySelector(`.galeria[data-card-idx="${cardIdx}"]`);
+      if (!gal) return;
+      const mainImg = gal.querySelector(".foto-principal");
+      if (mainImg) {
+        mainImg.style.display = "";
+        mainImg.src = url;
+      }
+      gal.querySelectorAll(".thumb").forEach(t => t.classList.remove("ativa"));
+      if (elThumb) elThumb.classList.add("ativa");
+    };
+
+    window.abrirModal = function(src) {
+      if (!src) return;
+      document.getElementById("imgModal").src = src;
+      document.getElementById("modalFoto").classList.add("aberto");
+    };
+
+    window.toggleMarca = function(chave, campo, valor) {
+      marcasUsuario[chave] = { ...(marcasUsuario[chave] || {}), [campo]: valor };
+      salvarMarcas();
+      renderizar();
+    };
+
+    async function carregarLotesJson() {
+      const statusEl = document.getElementById("statusAtualizacao");
+      statusEl.textContent = "Buscando lotes.json...";
+      try {
+        const resp = await fetch(`./lotes.json?t=${Date.now()}`);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const dados = await resp.json();
+        todosLotes = Array.isArray(dados) ? dados : (dados.lotes || []);
+        popularFiltros();
+        renderizar();
+        statusEl.textContent = `Atualizado às ${new Date().toLocaleTimeString("pt-BR")}`;
+      } catch (err) {
+        statusEl.textContent = `Aviso: ${err.message} (carregando exemplo)`;
+        if (!todosLotes.length) {
+          todosLotes = EXEMPLO_LOTES;
+          popularFiltros();
+          renderizar();
+        }
+      }
+    }
+
+    document.getElementById("btnRecarregar").addEventListener("click", carregarLotesJson);
+    document.getElementById("btnExemplo").addEventListener("click", () => {
+      todosLotes = EXEMPLO_LOTES;
+      popularFiltros();
+      renderizar();
+      document.getElementById("statusAtualizacao").textContent = "Modo exemplo ativo";
+    });
+    document.getElementById("inputArquivo").addEventListener("change", (e) => {
+      const arq = e.target.files?.[0];
+      if (!arq) return;
+      const leitor = new FileReader();
+      leitor.onload = () => {
+        try {
+          const parsed = JSON.parse(leitor.result);
+          todosLotes = Array.isArray(parsed) ? parsed : (parsed.lotes || []);
+          popularFiltros();
+          renderizar();
+          document.getElementById("statusAtualizacao").textContent = `Arquivo: ${arq.name}`;
+        } catch (err) {
+          alert("JSON inválido: " + err.message);
+        }
+      };
+      leitor.readAsText(arq);
+    });
+
+    document.getElementById("btnLimpar").addEventListener("click", () => {
+      document.getElementById("filtroLeiloeiro").value = "";
+      document.getElementById("filtroEstado").value = "";
+      document.getElementById("filtroCondicao").value = "";
+      document.getElementById("filtroModelo").value = "";
+      document.getElementById("filtroData").value = "";
+      document.getElementById("filtroBusca").value = "";
+      document.getElementById("flagHistorico").checked = false;
+      document.getElementById("flagSeguro").checked = false;
+      document.getElementById("flagMostrarSinistro").checked = false;
+      renderizar();
+    });
+
+    for (const id of [
+      "filtroLeiloeiro", "filtroEstado", "filtroCondicao",
+      "filtroModelo", "filtroData", "filtroBusca",
+      "flagHistorico", "flagSeguro", "flagMostrarSinistro"
+    ]) {
+      document.getElementById(id).addEventListener("input", renderizar);
+      document.getElementById(id).addEventListener("change", renderizar);
+    }
+
+    document.getElementById("btnFecharModal").addEventListener("click", () => {
+      document.getElementById("modalFoto").classList.remove("aberto");
+    });
+    document.getElementById("modalFoto").addEventListener("click", (e) => {
+      if (e.target.id === "modalFoto") e.currentTarget.classList.remove("aberto");
+    });
+
+    carregarLotesJson();
   </script>
 </body>
 </html>
