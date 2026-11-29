@@ -46,6 +46,14 @@
     .filtros-check { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px; font-size: 0.85rem; }
     .filtros-check label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 
+    .fontes-sidebar { display: flex; flex-direction: column; gap: 7px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; font-size: 0.82rem; }
+    .fontes-sidebar strong { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+    .fontes-sidebar a {
+      color: var(--accent); text-decoration: none; background: rgba(56, 189, 248, 0.1);
+      padding: 6px 10px; border-radius: 5px; display: block;
+    }
+    .fontes-sidebar a:hover { background: rgba(56, 189, 248, 0.2); text-decoration: underline; }
+
     .stats { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
@@ -161,6 +169,12 @@
           <div class="filtros-check">
             <label><input type="checkbox" id="so-historico" onchange="renderizar()" /> Histórico conferido</label>
             <label><input type="checkbox" id="so-seguro" onchange="renderizar()" /> Seguro aceito</label>
+          </div>
+          <div class="fontes-sidebar">
+            <strong>Buscas diretas:</strong>
+            <a href="https://www.superbid.net/categorias/carros-motos/motos/motocicletas/sao-paulo-sp?searchType=opened&pageNumber=1&pageSize=30&orderBy=score:desc" target="_blank">Superbid (Motos SP)</a>
+            <a href="https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22%23PhysicalYardNo:2%22%5D%7D" target="_blank">Copart Embu (Financiamento)</a>
+            <a href="https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22%23PhysicalYardNo:46%22%5D%7D" target="_blank">Copart Itaquaquecetuba (Financiamento)</a>
           </div>
         </div>
       </aside>
@@ -391,21 +405,33 @@
       if (/financiamento|retomada|banco|aliena[cç][aã]o|financeira|cons[oó]rcio/.test(texto)) {
         return "financiamento";
       }
+      if (/frota|uso normal/.test(texto)) {
+        return "uso_normal";
+      }
       return "indefinida";
     }
 
     function calcularNota(l, origem) {
-      if (typeof l.nota === "number") return l.nota;
       let nota = 50;
-      if (origem === "financiamento") nota += 20;
-      if (origem === "sinistro") nota -= 50;
+      const condTexto = `${l.condicao || ""} ${l.descricao || ""}`.toLowerCase();
+
+      if (origem === "financiamento") {
+        nota += 20;
+      } else if (origem === "sinistro") {
+        nota -= 50;
+      } else if (origem === "uso_normal" || /\bfrota\b|uso normal/.test(condTexto)) {
+        nota += 12;
+      }
+
       if (l.fipe > 0 && l.lance > 0 && l.lance < l.fipe) {
         const desc = ((l.fipe - l.lance) / l.fipe) * 100;
-        nota += Math.min(25, Math.round(desc * 0.6));
+        nota += Math.min(35, Math.round(desc * 0.8));
       }
+
       if (l.ano >= 2022) nota += 5;
       if (l.km > 0 && l.km < 25000) nota += 5;
       if ((l.descricao || "").toLowerCase().includes("motor dá partida e engrena")) nota += 5;
+
       return Math.max(0, Math.min(100, nota));
     }
 
