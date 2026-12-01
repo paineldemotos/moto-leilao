@@ -555,6 +555,13 @@
       return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
+    function converterDataBr(dataStr) {
+      const m = String(dataStr || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}:\d{2}))?$/);
+      if (!m) return String(dataStr || "").trim();
+      const diaBr = `${m[3]}-${m[2]}-${m[1]}`;
+      return m[4] ? `${diaBr} ${m[4]}` : diaBr;
+    }
+
     function formatarEpochBrasilia(ms) {
       const d = new Date(ms);
       if (Number.isNaN(d.getTime())) return "";
@@ -568,7 +575,7 @@
         hour12: false
       }).formatToParts(d);
       const get = (tipo) => (partes.find(p => p.type === tipo) || {}).value || "";
-      const dia = `${get("year")}-${get("month")}-${get("day")}`;
+      const dia = `${get("day")}-${get("month")}-${get("year")}`;
       const hora = `${get("hour")}:${get("minute")}`;
       return hora && hora !== "00:00" ? `${dia} ${hora}` : dia;
     }
@@ -582,7 +589,29 @@
       if (/^\d{10}$/.test(s)) {
         return formatarEpochBrasilia(Number(s) * 1000);
       }
-      return s.replace("T", " ").slice(0, 16).trim();
+      const limpo = s.replace("T", " ").slice(0, 16).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(limpo)) {
+        return converterDataBr(limpo);
+      }
+      return limpo;
+    }
+
+    function dataIsoParaFiltro(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      if (/^\d{13}$/.test(s)) {
+        const d = new Date(Number(s));
+        return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
+      }
+      if (/^\d{10}$/.test(s)) {
+        const d = new Date(Number(s) * 1000);
+        return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
+      }
+      const mIso = s.match(/^(\d{4}-\d{2}-\d{2})/);
+      if (mIso) return mIso[1];
+      const mBr = s.match(/^(\d{2})-(\d{2})-(\d{4})/);
+      if (mBr) return `${mBr[3]}-${mBr[2]}-${mBr[1]}`;
+      return "";
     }
 
     function extrairUF(l) {
@@ -642,7 +671,7 @@
       if (dataNorm.length > 10) return dataNorm;
       const desc = String(l.descricao || "");
       const m = desc.match(/Encerramento:\s*([^\s•—]+(?:\s+\d{2}:\d{2})?)/i);
-      return m ? m[1] : "";
+      return m ? converterDataBr(m[1]) : "";
     }
 
     function limparDescricaoCard(desc) {
@@ -694,8 +723,8 @@
           if (estado && extrairUF(l) !== estado) return false;
           if (condicao && l._cond !== condicao) return false;
           if (modelo && !(l.titulo || "").toLowerCase().includes(modelo)) return false;
-          const dataLeilaoNorm = normalizarDataLeilao(l.data_leilao);
-          if (dataLimite && dataLeilaoNorm && dataLeilaoNorm.slice(0, 10) > dataLimite) return false;
+          const dataIso = dataIsoParaFiltro(l.data_leilao);
+          if (dataLimite && dataIso && dataIso > dataLimite) return false;
           if (busca) {
             const alvo = `${l.lote || ""} ${l.titulo || ""} ${l.local || ""} ${l.comitente || ""} ${l.descricao || ""}`.toLowerCase();
             if (!alvo.includes(busca)) return false;
