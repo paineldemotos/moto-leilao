@@ -584,10 +584,20 @@
       return Math.max(0, Math.min(99, Math.round(score)));
     }
 
-    function extrairEncerraEm(desc) {
-      if (!desc) return "";
+    function extrairEncerraEm(l) {
+      const dataStr = String(l.data_leilao || "").trim();
+      if (dataStr.length > 10) return dataStr;
+      const desc = String(l.descricao || "");
       const m = desc.match(/Encerramento:\s*([^\s•—]+(?:\s+\d{2}:\d{2})?)/i);
       return m ? m[1] : "";
+    }
+
+    function limparDescricaoCard(desc) {
+      if (!desc) return "";
+      return String(desc)
+        .replace(/Encerramento:\s*[^\s•—]+(?:\s+\d{2}:\d{2})?\s*•\s*/gi, "")
+        .replace(/Encerramento:\s*[^\s•—]+(?:\s+\d{2}:\d{2})?\s*—?\s*/gi, "")
+        .trim();
     }
 
     function popularFiltros() {
@@ -631,7 +641,7 @@
           if (estado && extrairUF(l) !== estado) return false;
           if (condicao && l._cond !== condicao) return false;
           if (modelo && !(l.titulo || "").toLowerCase().includes(modelo)) return false;
-          if (dataLimite && l.data_leilao && l.data_leilao > dataLimite) return false;
+          if (dataLimite && l.data_leilao && l.data_leilao.slice(0, 10) > dataLimite) return false;
           if (busca) {
             const alvo = `${l.lote || ""} ${l.titulo || ""} ${l.local || ""} ${l.comitente || ""} ${l.descricao || ""}`.toLowerCase();
             if (!alvo.includes(busca)) return false;
@@ -675,7 +685,9 @@
           ? l.fotos
           : (l.foto_url ? [l.foto_url] : []);
         const fotoCapa = fotos[0] || "";
-        const encerraHora = extrairEncerraEm(l.descricao || "");
+        const dataLeilaoDia = String(l.data_leilao || "").slice(0, 10);
+        const encerraHora = extrairEncerraEm(l);
+        const descLimpa = limparDescricaoCard(l.descricao || "");
 
         const galeriaHtml = fotos.length ? `
           <div class="galeria" data-card-idx="${idx}">
@@ -731,11 +743,12 @@
 
             <div class="meta">
               <div><strong>Local:</strong> ${l.local || "—"}</div>
-              <div><strong>Data do leilão:</strong> ${l.data_leilao || "—"}${encerraHora ? ` • <strong>Encerra em:</strong> ${encerraHora}` : ""}</div>
-              ${l.km ? `<div><strong>KM:</strong> ${Number(l.km).toLocaleString("pt-BR")} km</div>` : ""} ${l.comitente ? `<div><strong>Comitente:</strong> ${l.comitente}</div>` : ""}
+              <div><strong>Data do leilão:</strong> ${dataLeilaoDia || "—"}${encerraHora ? ` • <strong>Encerra em:</strong> ${encerraHora}` : ""}</div>
+              ${l.km ? `<div><strong>KM:</strong> ${Number(l.km).toLocaleString("pt-BR")} km</div>` : ""}
+              ${l.comitente ? `<div><strong>Comitente:</strong> ${l.comitente}</div>` : ""}
             </div>
 
-            ${l.descricao ? `<div class="descricao">${l.descricao}</div>` : ""}
+            ${descLimpa ? `<div class="descricao">${descLimpa}</div>` : ""}
 
             <div class="checklist">
               <label>
