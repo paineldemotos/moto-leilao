@@ -1,0 +1,21 @@
+name: Backup do projeto
+
+on:
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório principal
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Enviar espelho para o repositório de backup
+        env:
+          BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git push --force "https://x-access-token:${BACKUP_TOKEN}@github.com/norbertodeguchiboaz/moto-leilao-backup.git" "HEAD:refs/heads/main"
