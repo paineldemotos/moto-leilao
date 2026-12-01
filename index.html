@@ -401,11 +401,10 @@
   <header>
     <h1>🏍️ Moto de Leilão - Analise</h1>
     <div class="header-actions">
-      <button id="btnRecarregar" class="primary">↻ Recarregar lotes.json</button>
+      <button id="btnRecarregar" class="primary">↻ Recarregar</button>
       <a class="btn-link btn-fav-header" href="./favoritos.html" id="linkFavoritos">
         <span class="star-red">★</span> Favoritos (<span id="qtdFavoritos">0</span>)
       </a>
-      <button id="btnExemplo">🧪 Ver exemplo</button>
     </div>
   </header>
 
@@ -928,12 +927,6 @@
     }
 
     document.getElementById("btnRecarregar").addEventListener("click", carregarLotesJson);
-    document.getElementById("btnExemplo").addEventListener("click", () => {
-      todosLotes = EXEMPLO_LOTES;
-      popularFiltros();
-      renderizar();
-      document.getElementById("statusAtualizacao").textContent = "Modo exemplo ativo";
-    });
 
     document.getElementById("btnLimpar").addEventListener("click", () => {
       document.getElementById("filtroLeiloeiro").value = "";
