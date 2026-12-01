@@ -483,14 +483,32 @@ def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes):
                     const r = await fetch(`/lot/${lote}`);
                     if (!r.ok) return "";
                     const html = await r.text();
-                    const m = html.match(/https?:\\/\\/erp\\.copart\\.com\\.br\\/DocsSite\\/CondicoesEspecificas\\.aspx\\?[^"'\\s<>]+/i);
-                    if (m) return m[0].replace(/&amp;/g, "&");
+
+                    const regexList = [
+                        /https?:\\/\\/[^"'\\s<>]*condicoes[_-]?especificas[^"'\\s<>]*/i,
+                        /\\/[^"'\\s<>]*condicoes[_-]?especificas[^"'\\s<>]*/i,
+                        /https?:\\/\\/erp\\.copart\\.com\\.br\\/DocsSite\\/[^"'\\s<>]+/i
+                    ];
+                    for (const rx of regexList) {
+                        const m = html.match(rx);
+                        if (m && m[0]) return m[0].replace(/&amp;/g, "&");
+                    }
+
                     const doc = new DOMParser().parseFromString(html, "text/html");
-                    for (const a of doc.querySelectorAll("a[href], a[ng-href]")) {
-                        const href = (a.getAttribute("href") || a.getAttribute("ng-href") || "").trim();
-                        const txt = (a.textContent || "").toLowerCase();
-                        if (href.toLowerCase().includes("condicoesespecificas") || txt.includes("condições específicas") || txt.includes("condicoes especificas")) {
-                            return href.replace(/&amp;/g, "&");
+                    const attrs = ["href", "ng-href", "data-url", "data-href", "ng-click", "onclick"];
+                    for (const el of doc.querySelectorAll("a, button, span, div")) {
+                        const txt = (el.textContent || "").toLowerCase().replace(/\\s+/g, " ").trim();
+                        const matchTxt = txt.includes("condições específicas") || txt.includes("condicoes especificas");
+                        for (const attr of attrs) {
+                            const val = (el.getAttribute(attr) || "").trim();
+                            if (!val) continue;
+                            if (val.toLowerCase().includes("condicoes") || matchTxt) {
+                                const urlMatch = val.match(/(?:https?:\\/\\/|\\/)[^"'\\s()]+/i);
+                                if (urlMatch) return urlMatch[0].replace(/&amp;/g, "&");
+                                if (matchTxt && (val.startsWith("http") || val.startsWith("/"))) {
+                                    return val.replace(/&amp;/g, "&");
+                                }
+                            }
                         }
                     }
                     return "";
@@ -498,7 +516,7 @@ def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes):
                 num_lote,
             )
             if isinstance(encontrado, str) and encontrado.strip():
-                url_doc = encontrado.strip()
+                url_doc = encontrado.strip().strip("'\"")
         except Exception:
             url_doc = ""
 
