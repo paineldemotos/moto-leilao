@@ -306,13 +306,35 @@
       color: var(--text);
       font-weight: 600;
     }
-    .descricao {
+    .descricao-box {
       font-size: 0.83rem;
       color: #cbd5e1;
       background: rgba(15, 23, 42, 0.35);
       border-radius: 8px;
       padding: 8px 10px;
       word-break: break-word;
+    }
+    .descricao-texto.colapsada {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .btn-ler-mais {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      padding: 4px 0 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-ler-mais:hover {
+      background: transparent;
+      text-decoration: underline;
     }
     .checklist {
       display: flex;
@@ -500,6 +522,7 @@
     let todosLotes = [];
     let marcasUsuario = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     let favoritosUsuario = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "{}");
+    let descricoesExpandidas = {};
 
     const UFS_VALIDAS = new Set([
       "AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG",
@@ -668,6 +691,7 @@
         const kEsc = k.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         const m = marcasUsuario[k] || {};
         const ehFav = Boolean(favoritosUsuario[k]);
+        const expandido = Boolean(descricoesExpandidas[k]);
         const lance = Number(l.lance || 0);
         const fipe = Number(l.fipe || 0);
         const descPct = (fipe > 0 && lance > 0) ? Math.round(((fipe - lance) / fipe) * 100) : null;
@@ -688,6 +712,7 @@
         const dataLeilaoDia = String(l.data_leilao || "").slice(0, 10);
         const encerraHora = extrairEncerraEm(l);
         const descLimpa = limparDescricaoCard(l.descricao || "");
+        const precisaExpandir = descLimpa.length > 220;
 
         const galeriaHtml = fotos.length ? `
           <div class="galeria" data-card-idx="${idx}">
@@ -748,7 +773,16 @@
               ${l.comitente ? `<div><strong>Comitente:</strong> ${l.comitente}</div>` : ""}
             </div>
 
-            ${descLimpa ? `<div class="descricao">${descLimpa}</div>` : ""}
+            ${descLimpa ? `
+              <div class="descricao-box">
+                <div class="descricao-texto ${(!expandido && precisaExpandir) ? "colapsada" : ""}">${descLimpa}</div>
+                ${precisaExpandir ? `
+                  <button type="button" class="btn-ler-mais" onclick="toggleDescricao('${kEsc}')">
+                    ${expandido ? "▴ Mostrar menos" : "▾ Ler mais"}
+                  </button>
+                ` : ""}
+              </div>
+            ` : ""}
 
             <div class="checklist">
               <label>
@@ -771,6 +805,11 @@
         `;
       }).join("");
     }
+
+    window.toggleDescricao = function(chave) {
+      descricoesExpandidas[chave] = !Boolean(descricoesExpandidas[chave]);
+      renderizar();
+    };
 
     window.trocarFoto = function(cardIdx, url, elThumb) {
       const gal = document.querySelector(`.galeria[data-card-idx="${cardIdx}"]`);
