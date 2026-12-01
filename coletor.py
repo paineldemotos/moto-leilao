@@ -239,6 +239,48 @@ def _fotos_superbid(offer):
     return fotos[:8]
 
 
+def _descricao_completa_superbid(offer, url_oferta=""):
+    """Reúne os campos de descrição da API e faz fallback na página da oferta se vier curto."""
+    prod = offer.get("product") or {}
+    partes = []
+    for raw in (
+        (offer.get("offerDescription") or {}).get("offerDescription"),
+        offer.get("description"),
+        prod.get("longDesc"),
+        prod.get("description"),
+        offer.get("additionalInfo"),
+    ):
+        limpo = _limpar_html(str(raw or ""))
+        if limpo and limpo not in partes:
+            partes.append(limpo)
+
+    texto = " ".join(partes).strip()
+
+    if len(texto) < 320 and url_oferta:
+        try:
+            r = requests.get(url_oferta, headers=HEADERS, timeout=20)
+            if r.ok:
+                soup = BeautifulSoup(r.text, "html.parser")
+                for tag in soup.find_all(["div", "section", "p", "article"]):
+                    txt = re.sub(r"\s+", " ", tag.get_text(" ", strip=True) or "").strip()
+                    if (
+                        len(txt) > len(texto)
+                        and len(txt) <= 4000
+                        and re.search(
+                            r"(Marca/Modelo|OBSERVA[ÇC][ÕO]ES|Chassi|Motor|visita[çc][ãa]o|P[áa]tio)",
+                            txt,
+                            re.IGNORECASE,
+                        )
+                        and "ALERTA DE SEGURANÇA" not in txt
+                    ):
+                        texto = txt
+                        break
+        except Exception:
+            pass
+
+    return texto
+
+
 def _documento_superbid(offer, url_oferta=""):
     for fonte in (offer.get("product") or {}, offer):
         for lista_key in ("attachments", "documents", "files"):
@@ -312,8 +354,8 @@ def adaptador_superbid(max_paginas=15, page_size=30):
 
             titulo = ((o.get("product") or {}).get("shortDesc") or "").strip()
             desc_raw = (o.get("offerDescription") or {}).get("offerDescription") or ""
-            desc_limpa = _limpar_html(desc_raw)
-            texto_analise = f"{titulo} {desc_limpa}"
+            desc_api = _limpar_html(desc_raw)
+            texto_analise = f"{titulo} {desc_api}"
 
             lance = float(o.get("price") or 0)
             if BLOQUEIO_SUPERBID_RE.search(texto_analise) or lance < LANCE_MINIMO_SUPERBID:
@@ -336,16 +378,18 @@ def adaptador_superbid(max_paginas=15, page_size=30):
             auction_desc = (auction.get("desc") or "Superbid").strip()
             seller_name = ((o.get("seller") or {}).get("name") or auction_desc).strip()
 
+            url_oferta = (
+                f"https://www.superbid.net/oferta/{_slug_superbid(titulo)}-{offer_id}"
+            )
+            desc_completa = _descricao_completa_superbid(o, url_oferta=url_oferta)
+
             partes_data = []
             if start_date:
                 partes_data.append(f"Abertura: {start_date[:16].replace('T', ' ')}")
             partes_data.append(f"Leilão: {auction_desc}")
             cabecalho = " • ".join(partes_data)
-            descricao_final = f"{cabecalho} — {desc_limpa[:2000]}".strip(" —")
+            descricao_final = f"{cabecalho} — {desc_completa}".strip(" —")
 
-            url_oferta = (
-                f"https://www.superbid.net/oferta/{_slug_superbid(titulo)}-{offer_id}"
-            )
             fotos = _fotos_superbid(o)
             doc_url, doc_nome = _documento_superbid(o, url_oferta=url_oferta)
 
@@ -353,7 +397,7 @@ def adaptador_superbid(max_paginas=15, page_size=30):
                 "leiloeiro": "Superbid",
                 "lote": str(o.get("lotNumber") or offer_id),
                 "titulo": titulo,
-                "ano": _ano_texto(titulo, desc_limpa),
+                "ano": _ano_texto(titulo, desc_completa),
                 "km": None,
                 "lance": lance,
                 "fipe": 0,
