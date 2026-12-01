@@ -555,6 +555,36 @@
       return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
+    function formatarEpochBrasilia(ms) {
+      const d = new Date(ms);
+      if (Number.isNaN(d.getTime())) return "";
+      const partes = new Intl.DateTimeFormat("sv-SE", {
+        timeZone: "America/Sao_Paulo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(d);
+      const get = (tipo) => (partes.find(p => p.type === tipo) || {}).value || "";
+      const dia = `${get("year")}-${get("month")}-${get("day")}`;
+      const hora = `${get("hour")}:${get("minute")}`;
+      return hora && hora !== "00:00" ? `${dia} ${hora}` : dia;
+    }
+
+    function normalizarDataLeilao(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      if (/^\d{13}$/.test(s)) {
+        return formatarEpochBrasilia(Number(s));
+      }
+      if (/^\d{10}$/.test(s)) {
+        return formatarEpochBrasilia(Number(s) * 1000);
+      }
+      return s.replace("T", " ").slice(0, 16).trim();
+    }
+
     function extrairUF(l) {
       const loc = (l.local || "").toUpperCase();
       const mHifen = loc.match(/[-/]\s*([A-Z]{2})\b/);
@@ -608,8 +638,8 @@
     }
 
     function extrairEncerraEm(l) {
-      const dataStr = String(l.data_leilao || "").trim();
-      if (dataStr.length > 10) return dataStr;
+      const dataNorm = normalizarDataLeilao(l.data_leilao);
+      if (dataNorm.length > 10) return dataNorm;
       const desc = String(l.descricao || "");
       const m = desc.match(/Encerramento:\s*([^\s•—]+(?:\s+\d{2}:\d{2})?)/i);
       return m ? m[1] : "";
@@ -664,7 +694,8 @@
           if (estado && extrairUF(l) !== estado) return false;
           if (condicao && l._cond !== condicao) return false;
           if (modelo && !(l.titulo || "").toLowerCase().includes(modelo)) return false;
-          if (dataLimite && l.data_leilao && l.data_leilao.slice(0, 10) > dataLimite) return false;
+          const dataLeilaoNorm = normalizarDataLeilao(l.data_leilao);
+          if (dataLimite && dataLeilaoNorm && dataLeilaoNorm.slice(0, 10) > dataLimite) return false;
           if (busca) {
             const alvo = `${l.lote || ""} ${l.titulo || ""} ${l.local || ""} ${l.comitente || ""} ${l.descricao || ""}`.toLowerCase();
             if (!alvo.includes(busca)) return false;
@@ -709,7 +740,8 @@
           ? l.fotos
           : (l.foto_url ? [l.foto_url] : []);
         const fotoCapa = fotos[0] || "";
-        const dataLeilaoDia = String(l.data_leilao || "").slice(0, 10);
+        const dataLeilaoNorm = normalizarDataLeilao(l.data_leilao);
+        const dataLeilaoDia = dataLeilaoNorm.slice(0, 10);
         const encerraHora = extrairEncerraEm(l);
         const descLimpa = limparDescricaoCard(l.descricao || "");
         const precisaExpandir = descLimpa.length > 220;
