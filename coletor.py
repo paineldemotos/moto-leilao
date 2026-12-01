@@ -429,11 +429,42 @@ PATIOS_COPART = {
 }
 CONDICOES_COPART = ("FINANCIAMENTO", "FROTA", "USO NORMAL")
 SINISTRO_COPART = ("COLISÃO", "ROUBO/FURTO", "ENCHENTE", "QUEIMADO", "SINISTRADO")
+MAX_VISITAS_DOM_COPART = 25
 
 JS_BUSCA_COPART = """async ([url, corpo]) => {
   const r = await fetch(url, {method: 'POST',
     headers: {'Content-Type': 'application/json'}, body: corpo});
   return await r.json();
+}"""
+
+JS_EXTRAIR_CONDICOES_DOM = """() => {
+  const regexList = [
+    /https?:\\/\\/[^"'\\s<>]*condicoes[_-]?especificas[^"'\\s<>]*/i,
+    /\\/[^"'\\s<>]*condicoes[_-]?especificas[^"'\\s<>]*/i,
+    /https?:\\/\\/erp\\.copart\\.com\\.br\\/DocsSite\\/[^"'\\s<>]+/i
+  ];
+  const html = document.documentElement ? document.documentElement.innerHTML : "";
+  for (const rx of regexList) {
+    const m = html.match(rx);
+    if (m && m[0]) return m[0].replace(/&amp;/g, "&");
+  }
+  const attrs = ["href", "ng-href", "data-url", "data-href", "ng-click", "onclick"];
+  for (const el of document.querySelectorAll("a, button, span, div")) {
+    const txt = (el.textContent || "").toLowerCase().replace(/\\s+/g, " ").trim();
+    const matchTxt = txt.includes("condições específicas") || txt.includes("condicoes especificas");
+    for (const attr of attrs) {
+      const val = (el.getAttribute(attr) || "").trim();
+      if (!val) continue;
+      if (val.toLowerCase().includes("condicoes") || matchTxt) {
+        const urlMatch = val.match(/(?:https?:\\/\\/|\\/)[^"'\\s()]+/i);
+        if (urlMatch) return urlMatch[0].replace(/&amp;/g, "&");
+        if (matchTxt && (val.startsWith("http") || val.startsWith("/"))) {
+          return val.replace(/&amp;/g, "&");
+        }
+      }
+    }
+  }
+  return "";
 }"""
 
 
@@ -469,7 +500,7 @@ def _detalhes_lote_copart(pg, num_lote):
     return {}
 
 
-def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes):
+def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes, visitas_dom=None):
     if not num_lote:
         return ""
     if num_lote in cache_condicoes:
@@ -520,6 +551,21 @@ def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes):
         except Exception:
             url_doc = ""
 
+        if not url_doc and visitas_dom is not None and visitas_dom["count"] < MAX_VISITAS_DOM_COPART:
+            visitas_dom["count"] += 1
+            try:
+                pg.goto(
+                    f"https://www.copart.com.br/lot/{num_lote}",
+                    wait_until="domcontentloaded",
+                    timeout=35000,
+                )
+                pg.wait_for_timeout(3500)
+                dom_url = pg.evaluate(JS_EXTRAIR_CONDICOES_DOM)
+                if isinstance(dom_url, str) and dom_url.strip():
+                    url_doc = dom_url.strip().strip("'\"")
+            except Exception:
+                pass
+
     if url_doc and url_doc.startswith("/"):
         url_doc = "https://www.copart.com.br" + url_doc
 
@@ -547,7 +593,7 @@ def _fotos_copart(c, det):
     return fotos[:8]
 
 
-def converter_lote_copart(c, pg=None, cache_condicoes=None):
+def converter_lote_copart(c, pg=None, cache_condicoes=None, visitas_dom=None):
     cache_condicoes = cache_condicoes if cache_condicoes is not None else {}
     numero_lote = str(c.get("lotNumberStr") or c.get("ln") or "").strip()
     det = _detalhes_lote_copart(pg, numero_lote)
@@ -581,7 +627,9 @@ def converter_lote_copart(c, pg=None, cache_condicoes=None):
     if merged.get("snotes") or merged.get("notes"):
         partes_desc.append(f"Notas: {merged.get('snotes') or merged.get('notes')}")
 
-    doc_url = _buscar_condicoes_especificas_copart(pg, numero_lote, cache_condicoes)
+    doc_url = _buscar_condicoes_especificas_copart(
+        pg, numero_lote, cache_condicoes, visitas_dom=visitas_dom
+    )
     fotos = _fotos_copart(c, det)
 
     return {
@@ -613,6 +661,7 @@ def adaptador_copart(max_paginas=5):
 
     respostas, pedidos, lotes, vistos = [], [], [], set()
     cache_condicoes = {}
+    visitas_dom = {"count": 0}
     with sync_playwright() as p:
         nav = p.chromium.launch(headless=True)
         pg = nav.new_page(user_agent=HEADERS["User-Agent"])
@@ -676,7 +725,14 @@ def adaptador_copart(max_paginas=5):
                 if not chave or chave in vistos:
                     continue
                 vistos.add(chave)
-                lotes.append(converter_lote_copart(c, pg=pg, cache_condicoes=cache_condicoes))
+                lotes.append(
+                    converter_lote_copart(
+                        c,
+                        pg=pg,
+                        cache_condicoes=cache_condicoes,
+                        visitas_dom=visitas_dom,
+                    )
+                )
             print(f"[copart] {nome}: {len(conteudo)} lotes lidos de {total}")
         nav.close()
     return lotes
