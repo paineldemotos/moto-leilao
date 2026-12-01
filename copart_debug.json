@@ -25,9 +25,9 @@
       "nome": "sodre_santoro_listagem",
       "url": "https://www.sodresantoro.com.br/veiculos/lotes?lot_category=motos",
       "titulo": "Azion - Default error page",
-      "texto": "Forbidden\n\nError Details\n\n2026-12-01 03:19:19\n\nwww.sodresantoro.com.br/veiculos/lotes?lot_category=motos\n\nYour IP\n52.159.141.231\n\nRequest ID\n9d29bbcca593afcec3a95a54fd4a8054\n\nStatus Code\n403\n\nEdge Location\nIAD",
+      "texto": "Forbidden\n\nError Details\n\n2026-12-01 03:33:35\n\nwww.sodresantoro.com.br/veiculos/lotes?lot_category=motos\n\nYour IP\n20.163.246.216\n\nRequest ID\nee515981607ef1e6140b7ce7a00e673c\n\nStatus Code\n403\n\nEdge Location\nIAD",
       "sodre_titulo": "Azion - Default error page",
-      "sodre_trecho": "Forbidden Error Details 2026-12-01 03:19:19 www.sodresantoro.com.br/veiculos/lotes?lot_category=motos Your IP 52.159.141.231 Request ID 9d29bbcca593afcec3a95a54fd4a8054 Status Code 403 Edge Location IAD"
+      "sodre_trecho": "Forbidden Error Details 2026-12-01 03:33:35 www.sodresantoro.com.br/veiculos/lotes?lot_category=motos Your IP 20.163.246.216 Request ID ee515981607ef1e6140b7ce7a00e673c Status Code 403 Edge Location IAD"
     }
   ],
   "respostas_copart": [
