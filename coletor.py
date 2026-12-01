@@ -2,7 +2,7 @@
 Coletor de lotes de motos de leilão -> gera lotes.json para o painel.
 
 Fontes integradas:
-    - Superbid Exchange (API JSON de ofertas de motocicletas)
+    - Superbid Exchange (API JSON de ofertas de motocicletas + fallback na página da oferta)
     - Copart Brasil (Playwright: FINANCIAMENTO, FROTA e USO NORMAL)
     - Sodré Santoro (Playwright via /api/search-lots no contexto do navegador + fallback DOM)
 
@@ -239,19 +239,43 @@ def _fotos_superbid(offer):
     return fotos[:8]
 
 
-def _documento_superbid(offer):
-    for lista_key in ("attachments", "documents", "files"):
-        for doc in offer.get(lista_key) or []:
-            if isinstance(doc, dict):
-                u = doc.get("url") or doc.get("link") or doc.get("fileUrl") or ""
-                nome = doc.get("name") or doc.get("title") or "Documento_Lote.pdf"
-                if isinstance(u, str) and u.startswith("http"):
-                    return u, nome
-    auction = offer.get("auction") or {}
-    for k in ("editalUrl", "documentUrl", "termsUrl"):
-        u = auction.get(k) or offer.get(k) or ""
-        if isinstance(u, str) and u.startswith("http"):
-            return u, "Edital_Condicoes.pdf"
+def _documento_superbid(offer, url_oferta=""):
+    for fonte in (offer.get("product") or {}, offer):
+        for lista_key in ("attachments", "documents", "files"):
+            for doc in fonte.get(lista_key) or []:
+                if isinstance(doc, dict):
+                    u = (
+                        doc.get("link")
+                        or doc.get("url")
+                        or doc.get("fileUrl")
+                        or ""
+                    ).strip()
+                    nome = (
+                        doc.get("originalFileName")
+                        or doc.get("name")
+                        or doc.get("title")
+                        or doc.get("fileName")
+                        or "Documento_Lote.pdf"
+                    ).strip()
+                    if u.startswith("http"):
+                        return u, nome
+
+    if url_oferta:
+        try:
+            r = requests.get(url_oferta, headers=HEADERS, timeout=20)
+            if r.ok:
+                encontrados = re.findall(
+                    r"https?://s\.superbid\.net/attachment/[^\s\"'<>]+\.pdf",
+                    r.text,
+                    re.IGNORECASE,
+                )
+                for u in encontrados:
+                    if "/politicas-institucionais/" not in u and "/event/" not in u:
+                        nome_arq = u.split("/")[-1] or "Documento_Lote.pdf"
+                        return u, nome_arq
+        except Exception:
+            pass
+
     return "", ""
 
 
@@ -321,8 +345,11 @@ def adaptador_superbid(max_paginas=15, page_size=30):
             cabecalho = " • ".join(partes_data)
             descricao_final = f"{cabecalho} — {desc_limpa[:260]}".strip(" —")
 
+            url_oferta = (
+                f"https://www.superbid.net/oferta/{_slug_superbid(titulo)}-{offer_id}"
+            )
             fotos = _fotos_superbid(o)
-            doc_url, doc_nome = _documento_superbid(o)
+            doc_url, doc_nome = _documento_superbid(o, url_oferta=url_oferta)
 
             lotes.append({
                 "leiloeiro": "Superbid",
@@ -336,7 +363,7 @@ def adaptador_superbid(max_paginas=15, page_size=30):
                 "descricao": descricao_final,
                 "local": _local_superbid(o, texto_analise),
                 "data_leilao": end_date[:10],
-                "url": f"https://www.superbid.net/oferta/{_slug_superbid(titulo)}-{offer_id}",
+                "url": url_oferta,
                 "foto_url": fotos[0] if fotos else "",
                 "fotos": fotos,
                 "doc_url": doc_url,
@@ -893,6 +920,7 @@ def adaptador_sodre_santoro(per_page=100, max_paginas=25):
 
     print(f"[sodre_santoro] {len(lotes)} lotes coletados")
     return lotes
+
 
 ADAPTADORES = [
     adaptador_superbid,
