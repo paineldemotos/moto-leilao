@@ -341,7 +341,7 @@ def adaptador_superbid(max_paginas=15, page_size=30):
                 partes_data.append(f"Abertura: {start_date[:16].replace('T', ' ')}")
             partes_data.append(f"Leilão: {auction_desc}")
             cabecalho = " • ".join(partes_data)
-            descricao_final = f"{cabecalho} — {desc_limpa[:260]}".strip(" —")
+            descricao_final = f"{cabecalho} — {desc_limpa[:2000]}".strip(" —")
 
             url_oferta = (
                 f"https://www.superbid.net/oferta/{_slug_superbid(titulo)}-{offer_id}"
