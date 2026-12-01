@@ -2,9 +2,9 @@
 Coletor de lotes de motos de leilão -> gera lotes.json para o painel.
 
 Fontes integradas:
-    - Superbid Exchange (API JSON de ofertas de motocicletas + fallback na página da oferta)
-    - Copart Brasil (Playwright: FINANCIAMENTO, FROTA e USO NORMAL)
-    - Sodré Santoro (Playwright via /api/search-lots no contexto do navegador + fallback DOM)
+- Superbid Exchange (API JSON de ofertas de motocicletas + fallback na página da oferta)
+- Copart Brasil (Playwright: FINANCIAMENTO, FROTA e USO NORMAL)
+- Sodré Santoro (Playwright via /api/search-lots no contexto do navegador + fallback DOM)
 
 Uso:
     pip install requests beautifulsoup4 playwright
@@ -339,8 +339,6 @@ def adaptador_superbid(max_paginas=15, page_size=30):
             partes_data = []
             if start_date:
                 partes_data.append(f"Abertura: {start_date[:16].replace('T', ' ')}")
-            if end_date:
-                partes_data.append(f"Encerramento: {end_date[:16].replace('T', ' ')}")
             partes_data.append(f"Leilão: {auction_desc}")
             cabecalho = " • ".join(partes_data)
             descricao_final = f"{cabecalho} — {desc_limpa[:260]}".strip(" —")
@@ -362,7 +360,7 @@ def adaptador_superbid(max_paginas=15, page_size=30):
                 "comitente": seller_name,
                 "descricao": descricao_final,
                 "local": _local_superbid(o, texto_analise),
-                "data_leilao": end_date[:10],
+                "data_leilao": end_date[:16].replace("T", " "),
                 "url": url_oferta,
                 "foto_url": fotos[0] if fotos else "",
                 "fotos": fotos,
