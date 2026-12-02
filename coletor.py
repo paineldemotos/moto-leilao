@@ -1221,16 +1221,35 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
     from playwright.sync_api import sync_playwright
 
     lotes, vistos = [], set()
+    diag_freitas = {"nome": "freitas_leiloeiro_listagem", "url": URL_FREITAS_LISTAGEM}
+    DIAG.append(diag_freitas)
+
     with sync_playwright() as p:
         nav = p.chromium.launch(headless=True)
         pg = nav.new_page(user_agent=HEADERS["User-Agent"])
         try:
-            abrir(pg, URL_FREITAS_LISTAGEM, "freitas_leiloeiro_listagem")
+            pg.goto(URL_FREITAS_LISTAGEM, wait_until="domcontentloaded", timeout=60000)
+            pg.wait_for_timeout(6000)
             try:
-                pg.wait_for_load_state("networkidle", timeout=15000)
+                pg.wait_for_function(
+                    """() => {
+                        const txt = (document.body && document.body.innerText) || "";
+                        return txt.includes("R$") || document.querySelectorAll("a[href*='LoteDetalhes'], a[href*='lotedetalhes']").length > 0;
+                    }""",
+                    timeout=12000,
+                )
             except Exception:
                 pass
+            pg.wait_for_timeout(2000)
+
+            diag_freitas["titulo"] = pg.title()
+            body_txt = re.sub(r"\s+", " ", (pg.inner_text("body") or "")).strip()
+            diag_freitas["texto"] = body_txt[:800]
+            print(
+                f"[freitas_leiloeiro] página carregada: '{diag_freitas['titulo']}' | trecho: '{body_txt[:180]}'"
+            )
         except Exception as erro:
+            diag_freitas["erro"] = str(erro)[:300]
             print(f"[freitas_leiloeiro] falha ao abrir listagem: {erro}")
             nav.close()
             return lotes
@@ -1238,15 +1257,24 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
         cards = pg.evaluate(
             """() => {
                 const base = location.origin;
-                const links = [...document.querySelectorAll("a[href*='LoteDetalhes']")];
+                let links = [...document.querySelectorAll("a[href*='LoteDetalhes'], a[href*='lotedetalhes']")];
+                if (!links.length) {
+                    links = [...document.querySelectorAll("a[href]")].filter(a => {
+                        const h = (a.getAttribute("href") || "").toLowerCase();
+                        return h.includes("lote") && !h.includes("pesquisar");
+                    });
+                }
+
                 const containers = [];
                 const vistosBox = new Set();
 
                 for (const a of links) {
                     const box = a.closest(
-                        ".card, .lote-card, .box-lote, [class*='lote'], [class*='card'], article, li"
+                        ".card, .lote-card, .box-lote, [class*='lote'], [class*='card'], article, li, .col-md-4, .col-lg-3, .col-sm-6"
                     ) || a.parentElement;
                     if (!box || vistosBox.has(box)) continue;
+                    const txt = (box.innerText || "").trim();
+                    if (!txt.includes("R$") && !txt.toLowerCase().includes("lance")) continue;
                     vistosBox.add(box);
                     containers.push({ box, linkEl: a });
                 }
@@ -1286,6 +1314,9 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
             }"""
         )
 
+        diag_freitas["cards_encontrados"] = len(cards or [])
+        print(f"[freitas_leiloeiro] cards detectados na listagem: {len(cards or [])}")
+
         det_pg = nav.new_page(user_agent=HEADERS["User-Agent"])
         consultas_det = 0
 
@@ -1304,7 +1335,7 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
             if not num_lote and m_lote_url:
                 num_lote = m_lote_url.group(1)
 
-            chave_uniao = url_lote or f"{num_lote}__${' '.join(linhas[:3])}"
+            chave_uniao = url_lote or f"{num_lote}__{' '.join(linhas[:3])}"
             if chave_uniao in vistos:
                 continue
 
@@ -1318,12 +1349,19 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
                     continue
                 if re.match(r"^\d{2}/\d{2}/\d{4}", ln) or ln.startswith("R$"):
                     continue
-                if re.match(r"^(FINANCEIRA|FINANCIAMENTO|FROTA|USO NORMAL|SEGURO|SINISTRO|PARTICULAR|BANCO)", ln.upper()) and any(
-                    k in ln.upper() for k in ("BANCO", "DAYCOVAL", "PAN", "BV", "ITAU", "ITAÚ", "BRADESCO", "SANTANDER", "C6")
+                if re.match(
+                    r"^(FINANCEIRA|FINANCIAMENTO|FROTA|USO NORMAL|SEGURO|SINISTRO|PARTICULAR|BANCO)",
+                    ln.upper(),
+                ) and any(
+                    k in ln.upper()
+                    for k in ("BANCO", "DAYCOVAL", "PAN", "BV", "ITAU", "ITAÚ", "BRADESCO", "SANTANDER", "C6")
                 ):
                     comitente = ln
                     break
-                if len(ln) <= 45 and not re.search(r"\b(PLACA|GASOL|ALC|PRETA|BRANCA|VERMELHA|AZUL|CINZA|PRATA)\b", ln.upper()):
+                if len(ln) <= 45 and not re.search(
+                    r"\b(PLACA|GASOL|ALC|PRETA|BRANCA|VERMELHA|AZUL|CINZA|PRATA)\b",
+                    ln.upper(),
+                ):
                     comitente = ln
                     break
 
@@ -1348,7 +1386,11 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
             for ln in linhas:
                 if ln == num_lote or ln == comitente or ln == data_enc_raw:
                     continue
-                if ln.startswith("R$") or re.search(r"(lance\s*inicial|maior\s*lance|aberto\s*para\s*lances)", ln, re.IGNORECASE):
+                if ln.startswith("R$") or re.search(
+                    r"(lance\s*inicial|maior\s*lance|aberto\s*para\s*lances)",
+                    ln,
+                    re.IGNORECASE,
+                ):
                     continue
                 if condicao_card and ln.upper() == condicao_card:
                     continue
@@ -1373,7 +1415,7 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
             if url_lote and consultas_det < max_detalhes:
                 consultas_det += 1
                 det = _enriquecer_detalhes_freitas(det_pg, url_lote)
-                time.sleep(0.6)
+                time.sleep(0.5)
 
             lance_final = (
                 det["maior_lance"]
