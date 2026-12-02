@@ -1498,9 +1498,12 @@ def _tokens_modelo(texto):
     return expandidos
 
 
-def enriquecer_fipe(lotes, max_consultas=90):
+def enriquecer_fipe(lotes, max_consultas=260):
     """Preenche l['fipe'] via API pública Parallelum para lotes sem FIPE."""
-    pendentes = [l for l in lotes if not l.get("fipe") and l.get("titulo") and l.get("ano")]
+    pendentes = [
+        l for l in lotes
+        if not l.get("fipe") and l.get("titulo") and l.get("ano") and int(l.get("ano") or 0) >= 1990
+    ]
     if not pendentes:
         return lotes
 
