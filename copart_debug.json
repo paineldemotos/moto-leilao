@@ -18,16 +18,16 @@
       "nome": "copart_TODOS_OS_PÁTIOS",
       "url": "https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22condicao:%5C%22FROTA%5C%22%22,%22condicao:%5C%22USO%20NORMAL%5C%22%22%5D,%22sortByZip%22:false,%22buyerEnteredZip%22:null,%22milesAway%22:null%7D%20&displayStr=Motos,%5B2016%20TO%202027%5D,TODOS%20OS%20P%C3%81TIOS",
       "titulo": "Motos,[2016 TO 2027],TODOS OS PÁTIOS disponíveis na Copart",
-      "texto": "\t\nBuscar\nBRAZIL | Português\nRegistrar Entrar\nInício\nComo Funciona\nEncontrar um Veículo \nLeilões \nLocalizações\nSuporte \nVender Meu Carro\nCopart Select\nAchar Peças\n×\nVenda Seu Veículo De Forma Segura. Acesse o link e Saiba Mais ...>\nOpções de filtro\nLimpar tudo\nExcluir Vendas Futuras\nMarca\nLimpar\nHONDA (297)\nYAMAHA (63)\nSHINERAY (52)\nAVELLOZ (11)\nBAJAJ (7)\nTRIUMPH (3)\nBULL (2)\nDAFRA (2)\nBMW (1)\nDUCATI (1)\nModelo\nLimpar\nCG 160 (154)\nNXR 160 (42)\nBIZ (25)\nBIZ 125 (24)\nPOP (20)\nSHI (20)\nCB 300F (11)\nFZ15 (9)\nFZ25 FAZER (9)\nXY 125 (9)\nCategoria\nLimpar\nAutomóveis (941)\nMotos (444)\nSUV Pequenos (186)\nPicapes Grandes (148)\nSUV Grandes (98)\nPicapes Pequenas (74)\nCaminhões e Reboca... (70)\nUtilitários Grande... (23)\nTratores (9)\nUtilitários Pequen... (8)\nCond. de Funcionamento\nLimpar\nTipo de Monta\nLi",
+      "texto": "\t\nBuscar\nBRAZIL | Português\nRegistrar Entrar\nInício\nComo Funciona\nEncontrar um Veículo \nLeilões \nLocalizações\nSuporte \nVender Meu Carro\nCopart Select\nAchar Peças\n×\nVenda Seu Veículo De Forma Segura. Acesse o link e Saiba Mais ...>\nOpções de filtro\nLimpar tudo\nExcluir Vendas Futuras\nMarca\nLimpar\nHONDA (297)\nYAMAHA (63)\nSHINERAY (52)\nAVELLOZ (11)\nBAJAJ (7)\nTRIUMPH (3)\nBULL (2)\nDAFRA (2)\nBMW (1)\nDUCATI (1)\nModelo\nLimpar\nCG 160 (154)\nNXR 160 (42)\nBIZ (25)\nBIZ 125 (24)\nPOP (20)\nSHI (20)\nCB 300F (11)\nFZ15 (9)\nFZ25 FAZER (9)\nXY 125 (9)\nCategoria\nLimpar\nAutomóveis (938)\nMotos (444)\nSUV Pequenos (186)\nPicapes Grandes (147)\nSUV Grandes (98)\nPicapes Pequenas (74)\nCaminhões e Reboca... (70)\nUtilitários Grande... (22)\nTratores (9)\nUtilitários Pequen... (8)\nCond. de Funcionamento\nLimpar\nTipo de Monta\nLi",
       "total_copart": 444
     },
     {
       "nome": "sodre_santoro_listagem",
       "url": "https://www.sodresantoro.com.br/veiculos/lotes?lot_category=motos",
       "titulo": "Azion - Default error page",
-      "texto": "Forbidden\n\nError Details\n\n2026-12-02 02:50:38\n\nwww.sodresantoro.com.br/veiculos/lotes?lot_category=motos\n\nYour IP\n3.42.157.23\n\nRequest ID\n8c39b08fcbd1dc53d579afd80e4d7d5c\n\nStatus Code\n403\n\nEdge Location\nSJC",
+      "texto": "Forbidden\n\nError Details\n\n2026-12-02 03:10:33\n\nwww.sodresantoro.com.br/veiculos/lotes?lot_category=motos\n\nYour IP\n130.131.93.149\n\nRequest ID\n34aad98caa54aa652b4f697200dbf493\n\nStatus Code\n403\n\nEdge Location\nIAD",
       "sodre_titulo": "Azion - Default error page",
-      "sodre_trecho": "Forbidden Error Details 2026-12-02 02:50:38 www.sodresantoro.com.br/veiculos/lotes?lot_category=motos Your IP 3.42.157.23 Request ID 8c39b08fcbd1dc53d579afd80e4d7d5c Status Code 403 Edge Location SJC"
+      "sodre_trecho": "Forbidden Error Details 2026-12-02 03:10:33 www.sodresantoro.com.br/veiculos/lotes?lot_category=motos Your IP 130.131.93.149 Request ID 34aad98caa54aa652b4f697200dbf493 Status Code 403 Edge Location IAD"
     },
     {
       "nome": "freitas_leiloeiro_listagem",
