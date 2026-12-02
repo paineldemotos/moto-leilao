@@ -616,7 +616,7 @@ def _fotos_copart(c, det):
 
 
 def _lance_copart(merged):
-    for chave in ("hb", "currentBid", "highBid", "hbAmount", "bid", "startingBid", "minBid", "amount"):
+    for chave in ("currBid", "hb", "currentBid", "highBid", "hbAmount", "bid", "startingBid", "minBid", "amount"):
         val = merged.get(chave)
         parsed = num(val)
         if parsed > 0:
