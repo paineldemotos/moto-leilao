@@ -615,6 +615,15 @@ def _fotos_copart(c, det):
     return fotos[:8]
 
 
+def _lance_copart(merged):
+    for chave in ("hb", "currentBid", "highBid", "hbAmount", "bid", "startingBid", "minBid", "amount"):
+        val = merged.get(chave)
+        parsed = num(val)
+        if parsed > 0:
+            return parsed
+    return 0.0
+
+
 def converter_lote_copart(c, pg=None, cache_condicoes=None, visitas_dom=None):
     cache_condicoes = cache_condicoes if cache_condicoes is not None else {}
     numero_lote = str(c.get("lotNumberStr") or c.get("ln") or "").strip()
@@ -660,7 +669,7 @@ def converter_lote_copart(c, pg=None, cache_condicoes=None, visitas_dom=None):
         "titulo": f'{merged.get("mkn", "")} {merged.get("lm", "")}'.strip(),
         "ano": int(ano) if ano.isdigit() else 0,
         "km": km_val,
-        "lance": float(merged.get("hb") or 0),
+        "lance": _lance_copart(merged),
         "fipe": float(merged.get("la") or 0),
         "comitente": merged.get("sellerName") or "",
         "descricao": ". ".join(partes_desc).strip(),
