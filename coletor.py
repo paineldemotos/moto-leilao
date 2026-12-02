@@ -573,23 +573,45 @@ def _buscar_condicoes_especificas_copart(pg, num_lote, cache_condicoes, visitas_
     return url_doc
 
 
+def _melhorar_url_foto_copart(url):
+    if not isinstance(url, str):
+        return ""
+    u = url.strip()
+    if u.startswith("//"):
+        u = "https:" + u
+    if not u.startswith("http"):
+        return ""
+    if "brimages.copart.com.br" in u:
+        u = re.sub(
+            r"([?&])imageType=(thumbnail|small|thumb)\b",
+            r"\1imageType=full",
+            u,
+            flags=re.IGNORECASE,
+        )
+    return u
+
+
 def _fotos_copart(c, det):
     fotos = []
     for fonte in (det, c):
-        for k in ("images", "lotImages", "imgs"):
+        for k in ("images", "lotImages", "imgs", "lotImagesList"):
             for item in fonte.get(k) or []:
                 u = item if isinstance(item, str) else (
-                    item.get("url") or item.get("highResUrl") or item.get("fullUrl") or ""
+                    item.get("highResUrl")
+                    or item.get("fullUrl")
+                    or item.get("hdUrl")
+                    or item.get("url")
+                    or item.get("src")
+                    or ""
                 )
-                if isinstance(u, str) and u.startswith("//"):
-                    u = "https:" + u
-                if isinstance(u, str) and u.startswith("http") and u not in fotos:
-                    fotos.append(u)
-        thumb = fonte.get("tims") or fonte.get("thumbnail") or ""
-        if isinstance(thumb, str) and thumb.startswith("//"):
-            thumb = "https:" + thumb
-        if isinstance(thumb, str) and thumb.startswith("http") and thumb not in fotos:
-            fotos.append(thumb)
+                u_norm = _melhorar_url_foto_copart(u)
+                if u_norm and u_norm not in fotos:
+                    fotos.append(u_norm)
+    for fonte in (det, c):
+        for k in ("tims", "thumbnail", "thumbnailUrl"):
+            u_norm = _melhorar_url_foto_copart(fonte.get(k) or "")
+            if u_norm and u_norm not in fotos:
+                fotos.append(u_norm)
     return fotos[:8]
 
 
