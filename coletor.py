@@ -1382,7 +1382,7 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
                     condicao_card = up
                     break
 
-            titulo = ""
+            titulo_bruto = ""
             for ln in linhas:
                 if ln == num_lote or ln == comitente or ln == data_enc_raw:
                     continue
@@ -1395,11 +1395,14 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
                 if condicao_card and ln.upper() == condicao_card:
                     continue
                 if len(ln) >= 6:
-                    titulo = re.sub(r"\s+", " ", ln).strip()
+                    titulo_bruto = re.sub(r"\s+", " ", ln).strip()
                     break
 
-            if not titulo:
+            if not titulo_bruto:
                 continue
+
+            titulo_limpo = titulo_bruto.split(",", 1)[0].strip().upper()
+            comitente_final = comitente.strip().upper() or "Freitas Leiloeiro"
 
             lances_card = [num(x) for x in re.findall(r"R\$\s*([\d.]+(?:,\d{2})?)", bloco_texto)]
             lance_card = max(lances_card) if lances_card else 0.0
@@ -1441,12 +1444,12 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
             lotes.append({
                 "leiloeiro": "Freitas Leiloeiro",
                 "lote": num_lote,
-                "titulo": titulo.upper(),
-                "ano": _ano_texto(titulo, det["texto_bruto"]),
+                "titulo": titulo_limpo,
+                "ano": _ano_texto(titulo_bruto, det["texto_bruto"]),
                 "km": None,
                 "lance": lance_final,
                 "fipe": 0,
-                "comitente": comitente.upper(),
+                "comitente": comitente_final,
                 "descricao": " • ".join(p for p in partes_desc if p),
                 "local": local_final,
                 "data_leilao": data_enc_fmt,
@@ -1486,7 +1489,13 @@ def _tokens_modelo(texto):
     limpo = re.sub(r"\b(19|20)\d{2}(?:/\d{2,4})?\b", " ", _sem_acentos(texto).upper())
     limpo = re.sub(r"\b\d{2}/\d{2}\b", " ", limpo)
     limpo = re.sub(r"[^A-Z0-9]+", " ", limpo)
-    return [t for t in limpo.split() if t not in STOPWORDS_FIPE and len(t) >= 2]
+    tokens = [t for t in limpo.split() if t not in STOPWORDS_FIPE and len(t) >= 2]
+    expandidos = list(tokens)
+    for t in tokens:
+        m_split = re.fullmatch(r"([A-Z]{2,})(\d{2,4})", t)
+        if m_split:
+            expandidos.extend([m_split.group(1), m_split.group(2)])
+    return expandidos
 
 
 def enriquecer_fipe(lotes, max_consultas=90):
@@ -1514,6 +1523,7 @@ def enriquecer_fipe(lotes, max_consultas=90):
     cache_modelos = {}
     cache_valor = {}
     consultas = 0
+    erros_api = 0
 
     for lote in pendentes:
         if consultas >= max_consultas:
@@ -1538,7 +1548,10 @@ def enriquecer_fipe(lotes, max_consultas=90):
                 rm.raise_for_status()
                 cache_modelos[cod_marca] = rm.json().get("modelos") or []
                 consultas += 1
-            except Exception:
+            except Exception as erro:
+                erros_api += 1
+                if erros_api <= 3:
+                    print(f"[fipe] erro ao consultar modelos marca {cod_marca}: {erro}")
                 cache_modelos[cod_marca] = []
                 continue
 
@@ -1595,7 +1608,10 @@ def enriquecer_fipe(lotes, max_consultas=90):
                     cache_valor[chave_val] = num(rv.json().get("Valor"))
                 else:
                     cache_valor[chave_val] = 0.0
-            except Exception:
+            except Exception as erro:
+                erros_api += 1
+                if erros_api <= 3:
+                    print(f"[fipe] erro ao consultar valor ({cod_marca}/{melhor_cod_modelo}/{ano_alvo}): {erro}")
                 cache_valor[chave_val] = 0.0
 
         if cache_valor.get(chave_val, 0) > 0:
