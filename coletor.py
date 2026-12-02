@@ -15,7 +15,7 @@ import json
 import re
 import time
 import unicodedata
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urljoin
 
 import requests
 from bs4 import BeautifulSoup
@@ -1069,10 +1069,364 @@ def adaptador_sodre_santoro(per_page=100, max_paginas=25):
     return lotes
 
 
+# ============================================================ FREITAS LEILOEIRO
+URL_FREITAS_LISTAGEM = (
+    "https://www.freitasleiloeiro.com.br/Leiloes/Pesquisar"
+    "?Categoria=1&Nome=&TipoLoteId=3&AnoModeloMin=0&AnoModeloMax=0"
+    "&Condicao=inteiros&PatioId=0&FaixaValor=0"
+)
+
+
+def _formatar_data_hora_freitas(bruto):
+    s = re.sub(r"\s+", " ", str(bruto or "")).strip()
+    m = re.search(r"(\d{2})/(\d{2})/(\d{4})(?:\s+(\d{2}:\d{2}(?::\d{2})?))?", s)
+    if not m:
+        return s
+    dia_br = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    if m.group(4):
+        return f"{dia_br} {m.group(4)[:5]}"
+    return dia_br
+
+
+def _local_freitas(texto_detalhes, fallback_texto=""):
+    alvo = f"{texto_detalhes or ''} {fallback_texto or ''}"
+    m_visit = re.search(
+        rf"Visita[çc][ãa]o/Retirada:\s*[^\n\r]*?([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s\'-]{{1,40}}?)\s*/\s*({ESTADOS_BR})\b",
+        alvo,
+        re.IGNORECASE,
+    )
+    if m_visit:
+        cid = re.sub(r"\s+", " ", m_visit.group(1)).strip(" ,;-")
+        uf = m_visit.group(2).upper()
+        if cid:
+            return f"{cid.title()} - {uf}"
+
+    m_cid_uf = re.search(
+        rf"\b([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s\'-]{{1,35}}?)\s*/\s*({ESTADOS_BR})\b",
+        alvo,
+        re.IGNORECASE,
+    )
+    if m_cid_uf:
+        cid = re.sub(r"\s+", " ", m_cid_uf.group(1)).strip(" ,;-")
+        uf = m_cid_uf.group(2).upper()
+        if len(cid) >= 3:
+            return f"{cid.title()} - {uf}"
+
+    return _local_superbid({}, alvo)
+
+
+def _enriquecer_detalhes_freitas(pg, url_lote):
+    """Acessa LoteDetalhes para extrair fotos, maior/inicial lance, local e informações importantes."""
+    info = {
+        "fotos": [],
+        "maior_lance": 0.0,
+        "lance_inicial": 0.0,
+        "local": "",
+        "partes_extra": [],
+        "texto_bruto": "",
+    }
+    if not url_lote or pg is None:
+        return info
+
+    try:
+        pg.goto(url_lote, wait_until="domcontentloaded", timeout=45000)
+        pg.wait_for_timeout(2500)
+        dados = pg.evaluate(
+            """() => {
+                const imgs = [];
+                for (const el of document.querySelectorAll("img")) {
+                    const src = (
+                        el.getAttribute("data-src")
+                        || el.getAttribute("data-lazy")
+                        || el.getAttribute("src")
+                        || ""
+                    ).trim();
+                    if (!src) continue;
+                    const lower = src.toLowerCase();
+                    if (
+                        lower.includes("logo")
+                        || lower.includes("icon")
+                        || lower.includes("sprite")
+                        || lower.includes("avatar")
+                        || lower.includes("banner")
+                    ) {
+                        continue;
+                    }
+                    if (!imgs.includes(src)) imgs.push(src);
+                }
+                return {
+                    imgs,
+                    texto: (document.body ? document.body.innerText : "") || ""
+                };
+            }"""
+        )
+    except Exception:
+        return info
+
+    texto = re.sub(r"[ \t]+", " ", str((dados or {}).get("texto") or "")).strip()
+    info["texto_bruto"] = texto
+
+    for raw_u in (dados or {}).get("imgs") or []:
+        u = urljoin(url_lote, raw_u)
+        if u.startswith("http") and u not in info["fotos"]:
+            info["fotos"].append(u)
+    info["fotos"] = info["fotos"][:8]
+
+    m_maior = re.search(
+        r"Maior\s*lance[:\s]*R\$\s*([\d.]+(?:,\d{2})?)",
+        texto,
+        re.IGNORECASE,
+    )
+    if m_maior:
+        info["maior_lance"] = num(m_maior.group(1))
+
+    m_inic = re.search(
+        r"Lance\s*Inicial[:\s]*R\$\s*([\d.]+(?:,\d{2})?)",
+        texto,
+        re.IGNORECASE,
+    )
+    if m_inic:
+        info["lance_inicial"] = num(m_inic.group(1))
+
+    info["local"] = _local_freitas(texto)
+
+    for rotulo, padrao in (
+        ("Abertura", r"Abertura\s*p/\s*lances:\s*([^\n\r]+)"),
+        ("Leiloeiro", r"Leiloeiro:\s*([^\n\r]+)"),
+        ("Modalidade", r"Modalidade:\s*([^\n\r]+)"),
+        ("Visita/Retirada", r"Visita[çc][ãa]o/Retirada:\s*([^\n\r]+)"),
+    ):
+        m = re.search(padrao, texto, re.IGNORECASE)
+        if m:
+            val = re.sub(r"\s+", " ", m.group(1)).strip(" ;.")
+            if val:
+                info["partes_extra"].append(f"{rotulo}: {val}")
+
+    m_info = re.search(
+        r"Informa[çc][õo]es\s*importantes:\s*(.+?)(?=\n\s*(?:Abertura\s*p/\s*lances|VE[IÍ]CULO\s+VENDIDO|Área\s+de\s+lances|$))",
+        texto,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if m_info:
+        bloco_info = re.sub(r"\s*\n+\s*", " • ", m_info.group(1).strip())
+        bloco_info = re.sub(r"\s+", " ", bloco_info).strip(" •;")
+        if bloco_info:
+            info["partes_extra"].append(bloco_info[:360])
+
+    return info
+
+
+def adaptador_freitas_leiloeiro(max_detalhes=45):
+    """Freitas Leiloeiro via Playwright (listagem filtrada de motos + página LoteDetalhes)."""
+    from playwright.sync_api import sync_playwright
+
+    lotes, vistos = [], set()
+    with sync_playwright() as p:
+        nav = p.chromium.launch(headless=True)
+        pg = nav.new_page(user_agent=HEADERS["User-Agent"])
+        try:
+            abrir(pg, URL_FREITAS_LISTAGEM, "freitas_leiloeiro_listagem")
+            try:
+                pg.wait_for_load_state("networkidle", timeout=15000)
+            except Exception:
+                pass
+        except Exception as erro:
+            print(f"[freitas_leiloeiro] falha ao abrir listagem: {erro}")
+            nav.close()
+            return lotes
+
+        cards = pg.evaluate(
+            """() => {
+                const base = location.origin;
+                const links = [...document.querySelectorAll("a[href*='LoteDetalhes']")];
+                const containers = [];
+                const vistosBox = new Set();
+
+                for (const a of links) {
+                    const box = a.closest(
+                        ".card, .lote-card, .box-lote, [class*='lote'], [class*='card'], article, li"
+                    ) || a.parentElement;
+                    if (!box || vistosBox.has(box)) continue;
+                    vistosBox.add(box);
+                    containers.push({ box, linkEl: a });
+                }
+
+                return containers.map(({ box, linkEl }) => {
+                    const href = (linkEl.getAttribute("href") || "").trim();
+                    const fullUrl = href
+                        ? (href.startsWith("http") ? href : (base + (href.startsWith("/") ? "" : "/") + href))
+                        : "";
+                    const imgs = [];
+                    for (const im of box.querySelectorAll("img")) {
+                        const s = (
+                            im.getAttribute("data-src")
+                            || im.getAttribute("data-lazy")
+                            || im.getAttribute("src")
+                            || ""
+                        ).trim();
+                        if (!s) continue;
+                        const low = s.toLowerCase();
+                        if (
+                            low.includes("logo")
+                            || low.includes("icon")
+                            || low.includes("sprite")
+                            || low.includes("avatar")
+                        ) {
+                            continue;
+                        }
+                        const abs = s.startsWith("http") ? s : (base + (s.startsWith("/") ? "" : "/") + s);
+                        if (!imgs.includes(abs)) imgs.push(abs);
+                    }
+                    return {
+                        url: fullUrl,
+                        texto: (box.innerText || "").trim(),
+                        imgs
+                    };
+                });
+            }"""
+        )
+
+        det_pg = nav.new_page(user_agent=HEADERS["User-Agent"])
+        consultas_det = 0
+
+        for c in cards or []:
+            linhas = [x.strip() for x in str(c.get("texto") or "").splitlines() if x.strip()]
+            if not linhas:
+                continue
+
+            url_lote = (c.get("url") or "").strip()
+            m_lote_url = re.search(r"loteNumero=(\d+)", url_lote, re.IGNORECASE)
+            num_lote = ""
+            for ln in linhas[:3]:
+                if re.fullmatch(r"\d{1,5}", ln):
+                    num_lote = ln
+                    break
+            if not num_lote and m_lote_url:
+                num_lote = m_lote_url.group(1)
+
+            chave_uniao = url_lote or f"{num_lote}__${' '.join(linhas[:3])}"
+            if chave_uniao in vistos:
+                continue
+
+            bloco_texto = " | ".join(linhas)
+            if re.search(r"\b(sucata|inserv[ií]vel)\b", bloco_texto, re.IGNORECASE):
+                continue
+
+            comitente = ""
+            for ln in linhas[:4]:
+                if ln == num_lote:
+                    continue
+                if re.match(r"^\d{2}/\d{2}/\d{4}", ln) or ln.startswith("R$"):
+                    continue
+                if re.match(r"^(FINANCEIRA|FINANCIAMENTO|FROTA|USO NORMAL|SEGURO|SINISTRO|PARTICULAR|BANCO)", ln.upper()) and any(
+                    k in ln.upper() for k in ("BANCO", "DAYCOVAL", "PAN", "BV", "ITAU", "ITAÚ", "BRADESCO", "SANTANDER", "C6")
+                ):
+                    comitente = ln
+                    break
+                if len(ln) <= 45 and not re.search(r"\b(PLACA|GASOL|ALC|PRETA|BRANCA|VERMELHA|AZUL|CINZA|PRATA)\b", ln.upper()):
+                    comitente = ln
+                    break
+
+            data_enc_raw = ""
+            for ln in linhas:
+                m_dt = re.search(r"(\d{2}/\d{2}/\d{4}(?:\s+\d{2}:\d{2}(?::\d{2})?)?)", ln)
+                if m_dt:
+                    data_enc_raw = m_dt.group(1)
+                    break
+
+            condicao_card = ""
+            for ln in linhas:
+                up = ln.upper()
+                if re.fullmatch(
+                    r"(FINANCEIRA|FINANCIAMENTO|FROTA|USO NORMAL|SEGURO|SINISTRO|PARTICULAR|OUTROS)",
+                    up,
+                ):
+                    condicao_card = up
+                    break
+
+            titulo = ""
+            for ln in linhas:
+                if ln == num_lote or ln == comitente or ln == data_enc_raw:
+                    continue
+                if ln.startswith("R$") or re.search(r"(lance\s*inicial|maior\s*lance|aberto\s*para\s*lances)", ln, re.IGNORECASE):
+                    continue
+                if condicao_card and ln.upper() == condicao_card:
+                    continue
+                if len(ln) >= 6:
+                    titulo = re.sub(r"\s+", " ", ln).strip()
+                    break
+
+            if not titulo:
+                continue
+
+            lances_card = [num(x) for x in re.findall(r"R\$\s*([\d.]+(?:,\d{2})?)", bloco_texto)]
+            lance_card = max(lances_card) if lances_card else 0.0
+
+            det = {
+                "fotos": [],
+                "maior_lance": 0.0,
+                "lance_inicial": 0.0,
+                "local": "",
+                "partes_extra": [],
+                "texto_bruto": "",
+            }
+            if url_lote and consultas_det < max_detalhes:
+                consultas_det += 1
+                det = _enriquecer_detalhes_freitas(det_pg, url_lote)
+                time.sleep(0.6)
+
+            lance_final = (
+                det["maior_lance"]
+                if det["maior_lance"] > 0
+                else (det["lance_inicial"] if det["lance_inicial"] > 0 else lance_card)
+            )
+            if lance_final <= 0:
+                continue
+
+            vistos.add(chave_uniao)
+            data_enc_fmt = _formatar_data_hora_freitas(data_enc_raw)
+
+            partes_desc = []
+            if data_enc_fmt:
+                partes_desc.append(f"Encerramento: {data_enc_fmt}")
+            if condicao_card:
+                partes_desc.append(f"Origem: {condicao_card}")
+            partes_desc.extend(det["partes_extra"])
+
+            fotos = det["fotos"] or [u for u in (c.get("imgs") or []) if u.startswith("http")][:8]
+            local_final = det["local"] or _local_freitas(bloco_texto)
+
+            lotes.append({
+                "leiloeiro": "Freitas Leiloeiro",
+                "lote": num_lote,
+                "titulo": titulo.upper(),
+                "ano": _ano_texto(titulo, det["texto_bruto"]),
+                "km": None,
+                "lance": lance_final,
+                "fipe": 0,
+                "comitente": comitente.upper(),
+                "descricao": " • ".join(p for p in partes_desc if p),
+                "local": local_final,
+                "data_leilao": data_enc_fmt,
+                "url": url_lote or URL_FREITAS_LISTAGEM,
+                "foto_url": fotos[0] if fotos else "",
+                "fotos": fotos,
+                "doc_url": "",
+                "doc_nome": "",
+            })
+
+        det_pg.close()
+        nav.close()
+
+    print(f"[freitas_leiloeiro] {len(lotes)} lotes coletados")
+    return lotes
+
+
 ADAPTADORES = [
     adaptador_superbid,
     adaptador_copart,
     adaptador_sodre_santoro,
+    adaptador_freitas_leiloeiro,
 ]
 
 
