@@ -1181,12 +1181,13 @@ def _enriquecer_detalhes_freitas(pg, url_lote):
         info["maior_lance"] = num(m_maior.group(1))
 
     m_inic = re.search(
-        r"Lance\s*Inicial[:\s]*R\$\s*([\d.]+(?:,\d{2})?)",
+        r"R\$\s*([\d.]+(?:,\d{2})?)\s*(?:\r?\n|\s)+Lance\s*Inicial\b|Lance\s*Inicial[:\s]*R\$\s*([\d.]+(?:,\d{2})?)",
         texto,
         re.IGNORECASE,
     )
     if m_inic:
-        info["lance_inicial"] = num(m_inic.group(1))
+        val_inic = m_inic.group(1) or m_inic.group(2)
+        info["lance_inicial"] = num(val_inic)
 
     info["local"] = _local_freitas(texto)
 
@@ -1344,26 +1345,25 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
                 continue
 
             comitente = ""
-            for ln in linhas[:4]:
-                if ln == num_lote:
-                    continue
-                if re.match(r"^\d{2}/\d{2}/\d{4}", ln) or ln.startswith("R$"):
-                    continue
-                if re.match(
-                    r"^(FINANCEIRA|FINANCIAMENTO|FROTA|USO NORMAL|SEGURO|SINISTRO|PARTICULAR|BANCO)",
-                    ln.upper(),
-                ) and any(
-                    k in ln.upper()
-                    for k in ("BANCO", "DAYCOVAL", "PAN", "BV", "ITAU", "ITAÚ", "BRADESCO", "SANTANDER", "C6")
-                ):
-                    comitente = ln
-                    break
-                if len(ln) <= 45 and not re.search(
-                    r"\b(PLACA|GASOL|ALC|PRETA|BRANCA|VERMELHA|AZUL|CINZA|PRATA)\b",
-                    ln.upper(),
-                ):
-                    comitente = ln
-                    break
+            m_banco = re.search(
+                r"\b(Banco\s*[A-Za-zÀ-ÿ0-9]+|DAYCOVAL|PAN|BV|ITAU|ITAÚ|BRADESCO|SANTANDER|C6\s*BANK)\b",
+                bloco_texto,
+                re.IGNORECASE,
+            )
+            if m_banco:
+                comitente = re.sub(r"\s+", " ", m_banco.group(1)).strip()
+            else:
+                for ln in linhas[:4]:
+                    if ln == num_lote:
+                        continue
+                    if re.match(r"^\d{2}/\d{2}/\d{4}", ln) or ln.startswith("R$"):
+                        continue
+                    if len(ln) <= 45 and not re.search(
+                        r"\b(PLACA|GASOL|ALC|PRETA|BRANCA|VERMELHA|AZUL|CINZA|PRATA|ABERTO\s+PARA\s+LANCES)\b",
+                        ln.upper(),
+                    ):
+                        comitente = ln
+                        break
 
             data_enc_raw = ""
             for ln in linhas:
@@ -1420,7 +1420,7 @@ def adaptador_freitas_leiloeiro(max_detalhes=45):
             lance_final = (
                 det["maior_lance"]
                 if det["maior_lance"] > 0
-                else (det["lance_inicial"] if det["lance_inicial"] > 0 else lance_card)
+                else (lance_card if lance_card > 0 else det["lance_inicial"])
             )
             if lance_final <= 0:
                 continue
