@@ -651,7 +651,6 @@
             <div class="card-top">
               <div class="badges">
                 <span class="badge">${l.leiloeiro || "Leilão"}</span>
-                <span class="badge">Lote ${l.lote || "—"}</span>
                 <span class="badge ${badgeClass}">${l._cond}</span>
                 ${l._sinistro ? `<span class="badge sinistro">SINISTRO</span>` : ""}
               </div>
@@ -685,6 +684,7 @@
               <div><strong>Data do leilão:</strong> ${l.data_leilao || "—"}${encerraHora ? ` • <strong>Encerra em:</strong> ${encerraHora}` : ""}</div>
               ${l.km ? `<div><strong>KM:</strong> ${Number(l.km).toLocaleString("pt-BR")} km</div>` : ""}
               ${l.comitente ? `<div><strong>Comitente:</strong> ${l.comitente}</div>` : ""}
+              <div><strong>Lote:</strong> ${l.lote || "—"}</div>
             </div>
 
             ${l.descricao ? `<div class="descricao">${l.descricao}</div>` : ""}
