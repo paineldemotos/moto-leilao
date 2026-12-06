@@ -25,15 +25,15 @@
       "nome": "sodre_santoro_listagem",
       "url": "https://www.sodresantoro.com.br/veiculos/lotes?lot_category=motos",
       "titulo": "Azion - Default error page",
-      "texto": "Forbidden\n\nError Details\n\n2026-12-05 09:52:53\n\nwww.sodresantoro.com.br/veiculos/lotes?lot_category=motos\n\nYour IP\n13.83.162.33\n\nRequest ID\n60c37f3fd7b424f705cc4e14f4813d82\n\nStatus Code\n403\n\nEdge Location\nIAD",
+      "texto": "Forbidden\n\nError Details\n\n2026-12-06 09:50:54\n\nwww.sodresantoro.com.br/veiculos/lotes?lot_category=motos\n\nYour IP\n128.85.190.200\n\nRequest ID\na62935aa7057b6dd17429f722b9f5c28\n\nStatus Code\n403\n\nEdge Location\nIAD",
       "sodre_titulo": "Azion - Default error page",
-      "sodre_trecho": "Forbidden Error Details 2026-12-05 09:52:53 www.sodresantoro.com.br/veiculos/lotes?lot_category=motos Your IP 13.83.162.33 Request ID 60c37f3fd7b424f705cc4e14f4813d82 Status Code 403 Edge Location IAD"
+      "sodre_trecho": "Forbidden Error Details 2026-12-06 09:50:54 www.sodresantoro.com.br/veiculos/lotes?lot_category=motos Your IP 128.85.190.200 Request ID a62935aa7057b6dd17429f722b9f5c28 Status Code 403 Edge Location IAD"
     },
     {
       "nome": "freitas_leiloeiro_listagem",
       "url": "https://www.freitasleiloeiro.com.br/Leiloes/Pesquisar?Categoria=1&Nome=&TipoLoteId=3&AnoModeloMin=0&AnoModeloMax=0&Condicao=inteiros&PatioId=0&FaixaValor=0",
       "titulo": "Pesquisar em Leilões de Veículos | Freitas Leiloeiro - Site Oficial",
-      "texto": "Início Agenda Organização Cadastre-se Contato Serviços Login Refine sua busca: Tipo de veículo: Todos Veículos de Passeio (705) Motos (116) Desconto Desp. OPE (8) Isento Desp. OPE (1) Veículos Pesados (13) Modelo (de - até): Condição: Todos Inteiros Sinistros e Sucatas Pequena Monta Média Monta Sucatas Visitação/Retirada: Todos Pátio Utinga Pátio Santo André Pátio Santa Bárbara Faixa de valor: Todas Até R$ 10.000 R$ 10.000 Até R$ 25.000 R$ 25.000 Até R$ 50.000 R$ 50.000 Até R$ 100.000 R$ 100.000 Até R$ 200.000 Acima de R$ 200.000 Limpar filtros VEÍCULOS EM LEILÃO 004 07/12/2026 10:00 HONDA/BIZ EX, 25/26, PLACA: T__-___6, GASOL/ALC, BRANCA R$ 11.000,00 Maior lance FINANCEIRA ABERTO PARA LANCES 008 07/12/2026 10:00 YAMAHA/MT09 ABS, 19/20, PLACA: D__-___1, GASOLINA, AZUL R$ 30.000,00 Maior la",
+      "texto": "Início Agenda Organização Cadastre-se Contato Serviços Login Refine sua busca: Tipo de veículo: Todos Veículos de Passeio (705) Motos (116) Desconto Desp. OPE (8) Isento Desp. OPE (1) Veículos Pesados (13) Modelo (de - até): Condição: Todos Inteiros Sinistros e Sucatas Pequena Monta Média Monta Sucatas Visitação/Retirada: Todos Pátio Utinga Pátio Santo André Pátio Santa Bárbara Faixa de valor: Todas Até R$ 10.000 R$ 10.000 Até R$ 25.000 R$ 25.000 Até R$ 50.000 R$ 50.000 Até R$ 100.000 R$ 100.000 Até R$ 200.000 Acima de R$ 200.000 Limpar filtros VEÍCULOS EM LEILÃO 004 07/12/2026 10:00 HONDA/BIZ EX, 25/26, PLACA: T__-___6, GASOL/ALC, BRANCA R$ 11.400,00 Maior lance FINANCEIRA ABERTO PARA LANCES 008 07/12/2026 10:00 YAMAHA/MT09 ABS, 19/20, PLACA: D__-___1, GASOLINA, AZUL R$ 32.000,00 Maior la",
       "cards_encontrados": 12
     }
   ],
