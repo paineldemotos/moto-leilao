@@ -3,138 +3,36 @@
     {
       "nome": "copart_EMBÚ_DAS_ARTES_SP",
       "url": "https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22condicao:%5C%22FROTA%5C%22%22,%22condicao:%5C%22USO%20NORMAL%5C%22%22,%22%23PhysicalYardNo:2%22%5D,%22sortByZip%22:false,%22buyerEnteredZip%22:null,%22milesAway%22:null%7D%20&displayStr=Motos,%5B2016%20TO%202027%5D,EMB%C3%9A%20DAS%20ARTES%20-%20SP",
-      "titulo": "Motos,[2016 TO 2027],EMBÚ DAS ARTES - SP disponíveis na Copart",
-      "texto": "\t\nBuscar\nBRAZIL | Português\nRegistrar Entrar\nInício\nComo Funciona\nEncontrar um Veículo \nLeilões \nLocalizações\nSuporte \nVender Meu Carro\nCopart Select\nAchar Peças\n×\nAtenção: a unidade parceira de Ribeirão Preto/SP estará fechada de 24/12 a 03/01. | Venda Seu Veículo De Forma Segura. Acesse o link e Saiba Mais ...>\nOpções de filtro\nLimpar tudo\nExcluir Vendas Futuras\nMarca\nLimpar\nVOLTZ (4)\nModelo\nLimpar\nEVS (4)\nCategoria\nLimpar\nAutomóveis (16)\nMotos (4)\nCaminhões e Reboca... (2)\nUtilitários Grande... (2)\nSUV Pequenos (1)\nCond. de Funcionamento\nLimpar\nTipo de Monta\nLimpar\nTipo de Documento\nLimpar\nCondição\nLimpar\nPátio Veículo\nLimpar\nPátio do Leilão\nLimpar\nAno\nLimpar\nData Leilão\nLimpar\nChave\nLimpar\nBlindado\nLimpar\nTipo de Venda\nLimpar\nResultado da busca: Motos,[2016 TO 2027],EMBÚ DAS ARTES - SP",
-      "total_copart": 4
+      "titulo": "Veículos disponíveis na Copart",
+      "texto": "\t\nBuscar\nBRAZIL | Português\nRegistrar Entrar\nInício\nComo Funciona\nEncontrar um Veículo \nLeilões \nLocalizações\nSuporte \nVender Meu Carro\nCopart Select\nAchar Peças\n×\nAtenção: a unidade parceira de Ribeirão Preto/SP estará fechada de 24/12 a 03/01. | Venda Seu Veículo De Forma Segura. Acesse o link e Saiba Mais ...>\n×\nSession Expired\nYour session has expired. Please click OK to continue.\nOK"
     },
     {
       "nome": "copart_ITAQUAQUECETUBA_SP",
       "url": "https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22condicao:%5C%22FROTA%5C%22%22,%22condicao:%5C%22USO%20NORMAL%5C%22%22,%22%23PhysicalYardNo:46%22%5D,%22sortByZip%22:false,%22buyerEnteredZip%22:null,%22milesAway%22:null%7D%20&displayStr=Motos,%5B2016%20TO%202027%5D,ITAQUAQUECETUBA%20-%20SP",
-      "titulo": "Motos,[2016 TO 2027],ITAQUAQUECETUBA - SP disponíveis na Copart",
-      "texto": "\t\nBuscar\nBRAZIL | Português\nRegistrar Entrar\nInício\nComo Funciona\nEncontrar um Veículo \nLeilões \nLocalizações\nSuporte \nVender Meu Carro\nCopart Select\nAchar Peças\n×\nAtenção: a unidade parceira de Ribeirão Preto/SP estará fechada de 24/12 a 03/01. | Venda Seu Veículo De Forma Segura. Acesse o link e Saiba Mais ...>\nOpções de filtro\nLimpar tudo\nExcluir Vendas Futuras\nMarca\nLimpar\nHONDA (1)\nKYMCO (1)\nModelo\nLimpar\nDOWNTOWN (1)\nXRE 300 (1)\nCategoria\nLimpar\nAutomóveis (43)\nSUV Pequenos (9)\nPicapes Grandes (4)\nPicapes Pequenas (4)\nSUV Grandes (4)\nCaminhões e Reboca... (2)\nMotos (2)\nUtilitários Pequen... (2)\nUtilitários Grande... (1)\nCond. de Funcionamento\nLimpar\nTipo de Monta\nLimpar\nTipo de Documento\nLimpar\nCondição\nLimpar\nPátio Veículo\nLimpar\nPátio do Leilão\nLimpar\nAno\nLimpar\nData Leilão\nLimpar\n",
-      "total_copart": 2
+      "titulo": "",
+      "texto": ""
     },
     {
       "nome": "copart_TODOS_OS_PÁTIOS",
       "url": "https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22condicao:%5C%22FROTA%5C%22%22,%22condicao:%5C%22USO%20NORMAL%5C%22%22%5D,%22sortByZip%22:false,%22buyerEnteredZip%22:null,%22milesAway%22:null%7D%20&displayStr=Motos,%5B2016%20TO%202027%5D,TODOS%20OS%20P%C3%81TIOS",
-      "titulo": "Motos,[2016 TO 2027],TODOS OS PÁTIOS disponíveis na Copart",
-      "texto": "\t\nBuscar\nBRAZIL | Português\nRegistrar Entrar\nInício\nComo Funciona\nEncontrar um Veículo \nLeilões \nLocalizações\nSuporte \nVender Meu Carro\nCopart Select\nAchar Peças\n×\nAtenção: a unidade parceira de Ribeirão Preto/SP estará fechada de 24/12 a 03/01. | Venda Seu Veículo De Forma Segura. Acesse o link e Saiba Mais ...>\nOpções de filtro\nLimpar tudo\nExcluir Vendas Futuras\nMarca\nLimpar\nHONDA (288)\nYAMAHA (68)\nSHINERAY (62)\nAVELLOZ (12)\nBAJAJ (6)\nBULL (4)\nVOLTZ (4)\nHAOJUE (2)\nKAWASAKI (2)\nKYMCO (2)\nModelo\nLimpar\nCG 160 (152)\nNXR 160 (34)\nBIZ 125 (29)\nSHI (24)\nBIZ (22)\nPOP (15)\nCB 300F (12)\nXY 125 (12)\nXY 150 (12)\nFZ25 FAZER (11)\nCategoria\nLimpar\nAutomóveis (882)\nMotos (454)\nSUV Pequenos (168)\nPicapes Grandes (155)\nSUV Grandes (105)\nPicapes Pequenas (86)\nCaminhões e Reboca... (79)\nUtilitários Grande.",
-      "total_copart": 454
+      "titulo": "",
+      "texto": ""
     },
     {
       "nome": "sodre_santoro_listagem",
       "url": "https://www.sodresantoro.com.br/veiculos/lotes?lot_category=motos",
       "titulo": "Azion - Default error page",
-      "texto": "Forbidden\n\nError Details\n\n2026-12-26 09:33:23\n\nwww.sodresantoro.com.br/veiculos/lotes?lot_category=motos\n\nYour IP\n48.211.211.36\n\nRequest ID\n987b5e966caa3cb9a2b5763eed64e105\n\nStatus Code\n403\n\nEdge Location\nIAD",
+      "texto": "Forbidden\n\nError Details\n\n2026-12-27 09:32:39\n\nwww.sodresantoro.com.br/veiculos/lotes?lot_category=motos\n\nYour IP\n52.157.32.194\n\nRequest ID\n819dc0c5cf835380400e482060e4cd59\n\nStatus Code\n403\n\nEdge Location\nSJC",
       "sodre_titulo": "Azion - Default error page",
-      "sodre_trecho": "Forbidden Error Details 2026-12-26 09:33:23 www.sodresantoro.com.br/veiculos/lotes?lot_category=motos Your IP 48.211.211.36 Request ID 987b5e966caa3cb9a2b5763eed64e105 Status Code 403 Edge Location IAD"
+      "sodre_trecho": "Forbidden Error Details 2026-12-27 09:32:39 www.sodresantoro.com.br/veiculos/lotes?lot_category=motos Your IP 52.157.32.194 Request ID 819dc0c5cf835380400e482060e4cd59 Status Code 403 Edge Location SJC"
     },
     {
       "nome": "freitas_leiloeiro_listagem",
       "url": "https://www.freitasleiloeiro.com.br/Leiloes/Pesquisar?Categoria=1&Nome=&TipoLoteId=3&AnoModeloMin=0&AnoModeloMax=0&Condicao=inteiros&PatioId=0&FaixaValor=0",
       "titulo": "Pesquisar em Leilões de Veículos | Freitas Leiloeiro - Site Oficial",
-      "texto": "Início Agenda Organização Cadastre-se Contato Serviços Login Refine sua busca: Tipo de veículo: Todos Veículos de Passeio (108) Motos (5) Veículos Pesados (1) Modelo (de - até): Condição: Todos Inteiros Sinistros e Sucatas Pequena Monta Média Monta Sucatas Visitação/Retirada: Todos Pátio Utinga Pátio Santo André Pátio Santa Bárbara Faixa de valor: Todas Até R$ 10.000 R$ 10.000 Até R$ 25.000 R$ 25.000 Até R$ 50.000 R$ 50.000 Até R$ 100.000 R$ 100.000 Até R$ 200.000 Acima de R$ 200.000 Limpar filtros VEÍCULOS EM LEILÃO 019 05/01/2027 10:00 HONDA/CG 160 START, 24/24, PLACA: S__-___1, GASOLINA, PRETA R$ 7.600,00 Maior lance FINANCEIRA ABERTO PARA LANCES 069 06/01/2027 10:00 HONDA/CG 160 FAN, 22/22, PLACA: G__-___3, GASOL/ALC, VERMELHA R$ 7.600,00 Maior lance FINANCEIRA ABERTO PARA LANCES Carre",
+      "texto": "Início Agenda Organização Cadastre-se Contato Serviços Login Refine sua busca: Tipo de veículo: Todos Veículos de Passeio (108) Motos (5) Veículos Pesados (1) Modelo (de - até): Condição: Todos Inteiros Sinistros e Sucatas Pequena Monta Média Monta Sucatas Visitação/Retirada: Todos Pátio Utinga Pátio Santo André Pátio Santa Bárbara Faixa de valor: Todas Até R$ 10.000 R$ 10.000 Até R$ 25.000 R$ 25.000 Até R$ 50.000 R$ 50.000 Até R$ 100.000 R$ 100.000 Até R$ 200.000 Acima de R$ 200.000 Limpar filtros VEÍCULOS EM LEILÃO 019 05/01/2027 10:00 HONDA/CG 160 START, 24/24, PLACA: S__-___1, GASOLINA, PRETA R$ 9.000,00 Maior lance FINANCEIRA ABERTO PARA LANCES 069 06/01/2027 10:00 HONDA/CG 160 FAN, 22/22, PLACA: G__-___3, GASOL/ALC, VERMELHA R$ 8.800,00 Maior lance FINANCEIRA ABERTO PARA LANCES Carre",
       "cards_encontrados": 2
     }
   ],
-  "respostas_copart": [
-    {
-      "patio": "EMBÚ DAS ARTES - SP",
-      "total": 4,
-      "query": {
-        "query": [
-          "*"
-        ],
-        "filter": {
-          "MISC": [
-            "categoria:Motos",
-            "#LotYear:[2016 TO 2027]",
-            "condicao:\"FINANCIAMENTO\"",
-            "condicao:\"FROTA\"",
-            "condicao:\"USO NORMAL\"",
-            "#PhysicalYardNo:2"
-          ]
-        },
-        "sort": [
-          "auction_date_utc asc",
-          "brazil_default_sort asc"
-        ],
-        "page": 0,
-        "size": 20,
-        "start": 0,
-        "watchListOnly": false,
-        "freeFormSearch": false,
-        "hideImages": false,
-        "defaultSort": true,
-        "showUpComing": true,
-        "specificRowProvided": false,
-        "memberId": 0
-      }
-    },
-    {
-      "patio": "ITAQUAQUECETUBA - SP",
-      "total": 2,
-      "query": {
-        "query": [
-          "*"
-        ],
-        "filter": {
-          "MISC": [
-            "categoria:Motos",
-            "#LotYear:[2016 TO 2027]",
-            "condicao:\"FINANCIAMENTO\"",
-            "condicao:\"FROTA\"",
-            "condicao:\"USO NORMAL\"",
-            "#PhysicalYardNo:46"
-          ]
-        },
-        "sort": [
-          "auction_date_utc asc",
-          "brazil_default_sort asc"
-        ],
-        "page": 0,
-        "size": 20,
-        "start": 0,
-        "watchListOnly": false,
-        "freeFormSearch": false,
-        "hideImages": false,
-        "defaultSort": true,
-        "showUpComing": true,
-        "specificRowProvided": false,
-        "memberId": 0
-      }
-    },
-    {
-      "patio": "TODOS OS PÁTIOS",
-      "total": 454,
-      "query": {
-        "query": [
-          "*"
-        ],
-        "filter": {
-          "MISC": [
-            "categoria:Motos",
-            "#LotYear:[2016 TO 2027]",
-            "condicao:\"FINANCIAMENTO\"",
-            "condicao:\"FROTA\"",
-            "condicao:\"USO NORMAL\""
-          ]
-        },
-        "sort": [
-          "auction_date_utc asc",
-          "brazil_default_sort asc"
-        ],
-        "page": 0,
-        "size": 20,
-        "start": 0,
-        "watchListOnly": false,
-        "freeFormSearch": false,
-        "hideImages": false,
-        "defaultSort": true,
-        "showUpComing": true,
-        "specificRowProvided": false,
-        "memberId": 0
-      }
-    }
-  ]
+  "respostas_copart": []
 }
