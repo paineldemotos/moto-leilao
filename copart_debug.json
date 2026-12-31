@@ -4,13 +4,13 @@
       "nome": "copart_EMBÚ_DAS_ARTES_SP",
       "url": "https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22condicao:%5C%22FROTA%5C%22%22,%22condicao:%5C%22USO%20NORMAL%5C%22%22,%22%23PhysicalYardNo:2%22%5D,%22sortByZip%22:false,%22buyerEnteredZip%22:null,%22milesAway%22:null%7D%20&displayStr=Motos,%5B2016%20TO%202027%5D,EMB%C3%9A%20DAS%20ARTES%20-%20SP",
       "titulo": "Veículos disponíveis na Copart",
-      "texto": "\t\nBuscar\nBRAZIL | Português\nRegistrar Entrar\nInício\nComo Funciona\nEncontrar um Veículo \nLeilões \nLocalizações\nSuporte \nVender Meu Carro\nVenda Direta \nAchar Peças\n×\nSession Expired\nYour session has expired. Please click OK to continue.\nOK"
+      "texto": "\t\nBuscar\nBRAZIL | Português\nRegistrar Entrar\nInício\nComo Funciona\nEncontrar um Veículo \nLeilões \nLocalizações\nSuporte \nVender Meu Carro\nCopart Select\nAchar Peças\n×\nAtenção: a unidade parceira de Ribeirão Preto/SP estará fechada de 24/12 a 03/01. | Venda Seu Veículo De Forma Segura. Acesse o link e Saiba Mais ...>\n×\nSession Expired\nYour session has expired. Please click OK to continue.\nOK"
     },
     {
       "nome": "copart_ITAQUAQUECETUBA_SP",
       "url": "https://www.copart.com.br/vehicleFinderSearch/?searchStr=%7B%22MISC%22:%5B%22categoria:Motos%22,%22%23LotYear:%5B2016%20TO%202027%5D%22,%22condicao:%5C%22FINANCIAMENTO%5C%22%22,%22condicao:%5C%22FROTA%5C%22%22,%22condicao:%5C%22USO%20NORMAL%5C%22%22,%22%23PhysicalYardNo:46%22%5D,%22sortByZip%22:false,%22buyerEnteredZip%22:null,%22milesAway%22:null%7D%20&displayStr=Motos,%5B2016%20TO%202027%5D,ITAQUAQUECETUBA%20-%20SP",
-      "titulo": "",
-      "texto": ""
+      "titulo": "Veículos disponíveis na Copart",
+      "texto": "\t\nBuscar\nBRAZIL | Português\nRegistrar Entrar\nInício\nComo Funciona\nEncontrar um Veículo \nLeilões \nLocalizações\nSuporte \nVender Meu Carro\nCopart Select\nAchar Peças\n×\nAtenção: a unidade parceira de Ribeirão Preto/SP estará fechada de 24/12 a 03/01. | Venda Seu Veículo De Forma Segura. Acesse o link e Saiba Mais ...>\n×\nSession Expired\nYour session has expired. Please click OK to continue.\nOK"
     },
     {
       "nome": "copart_TODOS_OS_PÁTIOS",
@@ -22,15 +22,15 @@
       "nome": "sodre_santoro_listagem",
       "url": "https://www.sodresantoro.com.br/veiculos/lotes?lot_category=motos",
       "titulo": "Azion - Default error page",
-      "texto": "Forbidden\n\nError Details\n\n2026-12-30 16:53:58\n\nwww.sodresantoro.com.br/veiculos/lotes?lot_category=motos\n\nYour IP\n13.66.174.90\n\nRequest ID\na49891e964bcedfd6a2e409f5ea57901\n\nStatus Code\n403\n\nEdge Location\nSJC",
+      "texto": "Forbidden\n\nError Details\n\n2026-12-31 17:01:54\n\nwww.sodresantoro.com.br/veiculos/lotes?lot_category=motos\n\nYour IP\n20.80.95.97\n\nRequest ID\n62a3630d822984c42719d9f32fbdd5c5\n\nStatus Code\n403\n\nEdge Location\nIAD",
       "sodre_titulo": "Azion - Default error page",
-      "sodre_trecho": "Forbidden Error Details 2026-12-30 16:53:58 www.sodresantoro.com.br/veiculos/lotes?lot_category=motos Your IP 13.66.174.90 Request ID a49891e964bcedfd6a2e409f5ea57901 Status Code 403 Edge Location SJC"
+      "sodre_trecho": "Forbidden Error Details 2026-12-31 17:01:54 www.sodresantoro.com.br/veiculos/lotes?lot_category=motos Your IP 20.80.95.97 Request ID 62a3630d822984c42719d9f32fbdd5c5 Status Code 403 Edge Location IAD"
     },
     {
       "nome": "freitas_leiloeiro_listagem",
       "url": "https://www.freitasleiloeiro.com.br/Leiloes/Pesquisar?Categoria=1&Nome=&TipoLoteId=3&AnoModeloMin=0&AnoModeloMax=0&Condicao=inteiros&PatioId=0&FaixaValor=0",
       "titulo": "Pesquisar em Leilões de Veículos | Freitas Leiloeiro - Site Oficial",
-      "texto": "Início Agenda Organização Cadastre-se Contato Serviços Login Refine sua busca: Tipo de veículo: Todos Veículos de Passeio (616) Motos (60) Desconto Desp. OPE (10) Veículos Pesados (22) Modelo (de - até): Condição: Todos Inteiros Sinistros e Sucatas Pequena Monta Média Monta Sucatas Visitação/Retirada: Todos Pátio Utinga Pátio Santo André Pátio Santa Bárbara Faixa de valor: Todas Até R$ 10.000 R$ 10.000 Até R$ 25.000 R$ 25.000 Até R$ 50.000 R$ 50.000 Até R$ 100.000 R$ 100.000 Até R$ 200.000 Acima de R$ 200.000 Limpar filtros VEÍCULOS EM LEILÃO 019 05/01/2027 10:00 HONDA/CG 160 START, 24/24, PLACA: S__-___1, GASOLINA, PRETA R$ 10.200,00 Maior lance FINANCEIRA ABERTO PARA LANCES 025 05/01/2027 10:00 YAMAHA/YBR150 FACTOR ED, 24/24, PLACA: S__-___4, GASOL/ALC, VERMELHA R$ 6.400,00 Lance Inicial",
+      "texto": "Início Agenda Organização Cadastre-se Contato Serviços Login Refine sua busca: Tipo de veículo: Todos Veículos de Passeio (646) Motos (73) Desconto Desp. OPE (10) Veículos Pesados (28) Modelo (de - até): Condição: Todos Inteiros Sinistros e Sucatas Pequena Monta Média Monta Sucatas Visitação/Retirada: Todos Pátio Utinga Pátio Santo André Pátio Santa Bárbara Faixa de valor: Todas Até R$ 10.000 R$ 10.000 Até R$ 25.000 R$ 25.000 Até R$ 50.000 R$ 50.000 Até R$ 100.000 R$ 100.000 Até R$ 200.000 Acima de R$ 200.000 Limpar filtros VEÍCULOS EM LEILÃO 019 05/01/2027 10:00 HONDA/CG 160 START, 24/24, PLACA: S__-___1, GASOLINA, PRETA R$ 10.400,00 Maior lance FINANCEIRA ABERTO PARA LANCES 025 05/01/2027 10:00 YAMAHA/YBR150 FACTOR ED, 24/24, PLACA: S__-___4, GASOL/ALC, VERMELHA R$ 6.400,00 Lance Inicial",
       "cards_encontrados": 12
     }
   ],
